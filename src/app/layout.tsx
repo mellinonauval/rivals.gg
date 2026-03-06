@@ -28,8 +28,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${rajdhani.variable} ${orbitron.variable} dark`}>
       <body className="font-rajdhani bg-deep-black text-white antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-neon-yellow selection:text-black">
         <div className="fixed inset-0 pointer-events-none z-0">
-          {/* Subtle atmospheric vignette */}
+          {/* Atmospheric vignette with subtle orange tint at edge */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-deep-black/50 to-deep-black/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(255,106,0,0.04)_0%,_transparent_70%)]" />
         </div>
 
         {/* Navigation Wrapper */}

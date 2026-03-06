@@ -39,14 +39,15 @@ export function GlowingBorder({
             {...props}
         >
             <div className={cn(
-                "absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm mix-blend-screen",
-                isYellow ? "bg-neon-yellow/40" : isRed ? "bg-neon-red/40" : "bg-white/40",
+                "absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-400 blur-md mix-blend-screen",
+                isYellow ? "bg-neon-yellow/50" : isRed ? "bg-neon-red/40" : "bg-white/30",
             )} style={{ willChange: "opacity" }} />
             <div className={cn(
-                "relative h-full w-full bg-deep-panel/80 backdrop-blur-md border overflow-hidden transition-all duration-300",
+                "relative h-full w-full bg-deep-panel/80 border overflow-hidden transition-all duration-300",
                 glowBorderColor,
                 hoverGlowBorderColor,
-                clipClass
+                clipClass,
+                isYellow ? "group-hover:shadow-neon-orange" : isRed ? "group-hover:shadow-neon-red" : ""
             )}>
                 {/* Animated Inner Sweep */}
                 <div className="absolute inset-0 transform -translate-x-[150%] skew-x-[-15deg] group-hover:translate-x-[150%] transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/5 to-transparent z-0" />

@@ -8,12 +8,12 @@
   0%,
   100% {
     transform: translateY(0px);
-    opacity: 0.1;
+    opacity: 0.15;
   }
 
   50% {
     transform: translateY(-80px);
-    opacity: 0.45;
+    opacity: 0.55;
   }
 }
 
@@ -22,62 +22,127 @@
   will-change: transform, opacity;
 }
 
+/* Animated orange gradient for premium buttons / borders */
+@keyframes orange-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.4), 0 0 24px rgba(255, 106, 0, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(255, 154, 42, 0.7), 0 0 40px rgba(255, 106, 0, 0.35);
+  }
+}
+
+@keyframes gradient-border-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-orange-pulse {
+  animation: orange-pulse 2.5s ease-in-out infinite;
+}
+
+/* Premium gradient border utility */
+.gradient-border-orange {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.gradient-border-orange::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: linear-gradient(135deg, #FF6A00, #FF9A2A, #FF3C00);
+  background-size: 200% 200%;
+  animation: gradient-border-shift 3s ease infinite;
+}
+
+/* Glow text utilities */
+.text-glow-orange {
+  text-shadow: 0 0 12px rgba(255, 106, 0, 0.9), 0 0 28px rgba(255, 106, 0, 0.5);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 12px rgba(255, 154, 42, 0.9), 0 0 28px rgba(255, 154, 42, 0.5);
+}
+
+/* Keep old names as aliases for backward compat */
+.text-glow-yellow {
+  text-shadow: 0 0 12px rgba(255, 106, 0, 0.9), 0 0 28px rgba(255, 106, 0, 0.5);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Clip-path for angular, aggressive corners */
+.clip-angled {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.clip-angled-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+.clip-angled-tl {
+  clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+}
+
 @layer base {
   :root {
-    --background: #0a0a0a;
+    --background: #0B0B0B;
     --foreground: #ffffff;
+    --neon-orange: #FF6A00;
+    --neon-amber: #FF9A2A;
+    --neon-glow: #FF7A1A;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    /* Subtle grid pattern for esports feel */
+    /* Subtle grid for esports feel */
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(255, 106, 0, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 106, 0, 0.025) 1px, transparent 1px);
     background-size: 50px 50px;
   }
-}
 
-@layer utilities {
-  .text-glow-yellow {
-    text-shadow: 0 0 10px rgba(250, 204, 21, 0.8), 0 0 20px rgba(250, 204, 21, 0.4);
-  }
-
-  .text-glow-red {
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.4);
-  }
-
-  /* Clip-path for angular, aggressive corners reminiscent of FPS UI */
-  .clip-angled {
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  }
-
-  .clip-angled-br {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
-  }
-
-  .clip-angled-tl {
-    clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+  /* Orange text selection */
+  ::selection {
+    background-color: #FF6A00;
+    color: #000;
   }
 }
 
-/* Custom Scrollbar for a premium feel */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
-  border-left: 1px solid #1a1a1a;
+  background: #0B0B0B;
+  border-left: 1px solid #161616;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border-radius: 4px;
+  background: #2a1a0a;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #facc15;
+  background: #FF6A00;
 }

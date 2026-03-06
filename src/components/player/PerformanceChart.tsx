@@ -13,7 +13,8 @@ const MOCK_PERFORMANCE_DATA = [
 ];
 
 export const PerformanceChart = memo(function PerformanceChart({ color = "yellow" }: { color?: "yellow" | "red" }) {
-    const themeColor = color === "red" ? "#ef4444" : "#facc15";
+    const themeColor = color === "red" ? "#ef4444" : "#FF6A00";
+    const themeColorSecondary = color === "red" ? "#b91c1c" : "#FF9A2A";
 
     return (
         <div className="w-full h-full min-h-[300px]">
@@ -24,8 +25,8 @@ export const PerformanceChart = memo(function PerformanceChart({ color = "yellow
                 >
                     <defs>
                         <linearGradient id="colorRating" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor={themeColor} stopOpacity={0.5} />
-                            <stop offset="95%" stopColor={themeColor} stopOpacity={0} />
+                            <stop offset="5%" stopColor={themeColor} stopOpacity={0.55} />
+                            <stop offset="95%" stopColor={themeColorSecondary} stopOpacity={0.05} />
                         </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />

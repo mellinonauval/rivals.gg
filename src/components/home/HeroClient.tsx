@@ -13,14 +13,14 @@ const CLASS_DATA = {
         description: "High mobility, low health. Excels at hit-and-run tactics.",
         stats: { kd: 1.45, winRate: 48.2, dmg: 4500, score: 2100 },
         position: "object-left",
-        shadowColor: "rgba(255, 255, 0, 0.6)",
+        shadowColor: "rgba(255, 106, 0, 0.7)",
     },
     MEDIUM: {
         name: "MEDIUM",
         description: "Versatile support and consistent damage dealer.",
         stats: { kd: 1.15, winRate: 52.4, dmg: 6200, score: 4800 },
         position: "object-center",
-        shadowColor: "rgba(255, 255, 255, 0.6)",
+        shadowColor: "rgba(255, 154, 42, 0.6)",
     },
     HEAVY: {
         name: "HEAVY",

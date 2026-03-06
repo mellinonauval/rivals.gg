@@ -59,10 +59,20 @@ export function StatCard({
 }) {
     return (
         <div className={cn(
-            "relative bg-deep-panel/80 border p-3 flex flex-col justify-center backdrop-blur-md clip-angled-tl",
-            color === "yellow" ? "border-neon-yellow/30" : "border-neon-red/30"
+            "relative bg-deep-panel/80 border p-3 flex flex-col justify-center clip-angled-tl overflow-hidden group",
+            color === "yellow" ? "border-neon-yellow/30 hover:border-neon-yellow/60" : "border-neon-red/30 hover:border-neon-red/60",
+            "transition-all duration-300"
         )}>
-            <div className="absolute top-0 left-0 w-8 h-[1px] bg-gradient-to-r from-white/50 to-transparent" />
+            {/* Top-left corner accent */}
+            <div className={cn(
+                "absolute top-0 left-0 h-[2px] w-12",
+                color === "yellow" ? "bg-orange-primary" : "bg-gradient-to-r from-neon-red to-red-400"
+            )} />
+            {/* Subtle left glow bar */}
+            <div className={cn(
+                "absolute left-0 top-0 h-full w-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300",
+                color === "yellow" ? "bg-orange-primary" : "bg-gradient-to-b from-neon-red/80 to-transparent"
+            )} />
             <span className="text-white/50 font-rajdhani uppercase text-xs tracking-widest mb-1">{label}</span>
             <div className={cn(
                 "text-xl",

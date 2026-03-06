@@ -9,7 +9,7 @@ import { ChevronDown, ChevronUp, Crosshair, Package, Activity } from "lucide-rea
 
 const CLASS_STATS = [
     {
-        id: "LIGHT", themeColor: "yellow" as const, hexColor: "#facc15",
+        id: "LIGHT", themeColor: "yellow" as const, hexColor: "#FF6A00",
         stats: { pickRate: 18.5, winRate: 48.2, avgDmg: 3100, avgObj: 850, revives: 1.2, time: "1m 45s" },
         details: { weapons: ["XP-54", "V9S", "M11"], gadgets: ["Stun Gun", "Glitch Grenade", "Breach Charge"], playstyle: "Hit & Run / Flanker" }
     },
@@ -34,7 +34,7 @@ const RADAR_DATA = [
 ];
 
 const METRIC_DATA = [
-    { name: 'LGHT', winRate: 48.2, pickRate: 18.5, fill: '#facc15' },
+    { name: 'LGHT', winRate: 48.2, pickRate: 18.5, fill: '#FF6A00' },
     { name: 'MED', winRate: 52.4, pickRate: 52.4, fill: '#ffffff' },
     { name: 'HVY', winRate: 51.1, pickRate: 29.1, fill: '#ef4444' },
 ];
@@ -159,7 +159,7 @@ export default function ClassAnalytics() {
                                         <PolarGrid stroke="rgba(255,255,255,0.1)" />
                                         <PolarAngleAxis dataKey="subject" tick={{ fill: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-rajdhani)', fontSize: 11 }} />
                                         <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                                        <Radar name="Light" dataKey="LIGHT" stroke="#facc15" fill="#facc15" fillOpacity={0.3} />
+                                        <Radar name="Light" dataKey="LIGHT" stroke="#FF6A00" fill="#FF6A00" fillOpacity={0.25} />
                                         <Radar name="Medium" dataKey="MEDIUM" stroke="#ffffff" fill="#ffffff" fillOpacity={0.3} />
                                         <Radar name="Heavy" dataKey="HEAVY" stroke="#ef4444" fill="#ef4444" fillOpacity={0.3} />
                                         <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 0 }} />
@@ -206,7 +206,7 @@ export default function ClassAnalytics() {
                                     <XAxis dataKey="range" stroke="rgba(255,255,255,0.5)" tick={{ fontSize: 11 }} />
                                     <YAxis stroke="rgba(255,255,255,0.5)" tickFormatter={(v) => v + "%"} tick={{ fontSize: 11 }} />
                                     <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 0 }} />
-                                    <Area type="monotone" dataKey="LIGHT" stroke="#facc15" fillOpacity={1} fill="url(#colorL)" />
+                                    <Area type="monotone" dataKey="LIGHT" stroke="#FF6A00" strokeWidth={2} fillOpacity={1} fill="url(#colorL)" />
                                     <Area type="monotone" dataKey="MEDIUM" stroke="#ffffff" fillOpacity={1} fill="url(#colorM)" />
                                     <Area type="monotone" dataKey="HEAVY" stroke="#ef4444" fillOpacity={1} fill="url(#colorH)" />
                                 </AreaChart>
