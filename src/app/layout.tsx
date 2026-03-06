@@ -42,10 +42,9 @@ export default function RootLayout({
           {children}
         </main>
 
-        {/* Scanline overlay for that broadcast feel */}
-        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden mix-blend-overlay opacity-10">
+        {/* Static scanline overlay for broadcast feel — no animation to avoid constant repaints */}
+        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden mix-blend-overlay opacity-[0.06]">
           <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px]" />
-          <div className="absolute w-full h-[150%] animate-scanline bg-gradient-to-b from-transparent via-neon-yellow/10 to-transparent" />
         </div>
       </body>
     </html>

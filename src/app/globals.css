@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* GPU-composited particle float — replaces Framer Motion per-particle animation */
+@keyframes float-particle {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: translateY(-80px);
+    opacity: 0.45;
+  }
+}
+
+.animate-float-particle {
+  animation: float-particle linear infinite;
+  will-change: transform, opacity;
+}
+
 @layer base {
   :root {
     --background: #0a0a0a;
@@ -12,7 +32,7 @@
     background-color: var(--background);
     color: var(--foreground);
     /* Subtle grid pattern for esports feel */
-    background-image: 
+    background-image:
       linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 50px 50px;
@@ -23,7 +43,7 @@
   .text-glow-yellow {
     text-shadow: 0 0 10px rgba(250, 204, 21, 0.8), 0 0 20px rgba(250, 204, 21, 0.4);
   }
-  
+
   .text-glow-red {
     text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.4);
   }
@@ -32,11 +52,11 @@
   .clip-angled {
     clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   }
-  
+
   .clip-angled-br {
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
   }
-  
+
   .clip-angled-tl {
     clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
   }

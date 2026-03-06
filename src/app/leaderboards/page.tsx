@@ -46,15 +46,15 @@ export default function Leaderboards() {
             {/* Top 3 Spotlight */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-16 items-end">
                 {/* #2 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="order-2 sm:order-1 sm:h-[90%]">
+                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="order-2 sm:order-1 sm:h-[90%]">
                     <TopPlayerCard player={top3[1]} rank={2} color="yellow" />
                 </motion.div>
                 {/* #1 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="order-1 sm:order-2 sm:z-10 sm:-translate-y-4">
+                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="order-1 sm:order-2 sm:z-10 sm:-translate-y-4">
                     <TopPlayerCard player={top3[0]} rank={1} color="red" />
                 </motion.div>
                 {/* #3 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="order-3 sm:h-[85%]">
+                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 }} className="order-3 sm:h-[85%]">
                     <TopPlayerCard player={top3[2]} rank={3} color="yellow" />
                 </motion.div>
             </div>
@@ -76,8 +76,9 @@ export default function Leaderboards() {
                     <motion.div
                         key={p.id}
                         initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.05 * (idx % 10) }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                        transition={{ delay: 0.04 * Math.min(idx, 6) }}
                         className="flex items-center group relative border border-white/5 bg-deep-panel/30 hover:bg-white/5 transition-colors"
                     >
                         {/* Rank */}

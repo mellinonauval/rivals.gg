@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
 const CLASS_COLORS = {
@@ -14,7 +15,7 @@ const MOCK_CLASS_DATA = [
     { name: "HEAVY", value: 25 },
 ];
 
-export function ClassUsageChart() {
+export const ClassUsageChart = memo(function ClassUsageChart() {
     return (
         <div className="w-full h-full min-h-[250px] relative">
             <ResponsiveContainer width="100%" height="100%">
@@ -47,4 +48,4 @@ export function ClassUsageChart() {
             </div>
         </div>
     );
-}
+});

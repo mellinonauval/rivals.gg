@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { StatCard } from "@/components/ui/StatCard";
-import { GlowingBorder } from "@/components/ui/GlowingBorder";
 
 type ClassType = "LIGHT" | "MEDIUM" | "HEAVY" | null;
 
@@ -12,45 +12,67 @@ const CLASS_DATA = {
         name: "LIGHT",
         description: "High mobility, low health. Excels at hit-and-run tactics.",
         stats: { kd: 1.45, winRate: 48.2, dmg: 4500, score: 2100 },
-        color: "neon-yellow",
+        position: "object-left",
+        shadowColor: "rgba(255, 255, 0, 0.6)",
     },
     MEDIUM: {
         name: "MEDIUM",
         description: "Versatile support and consistent damage dealer.",
         stats: { kd: 1.15, winRate: 52.4, dmg: 6200, score: 4800 },
-        color: "white",
+        position: "object-center",
+        shadowColor: "rgba(255, 255, 255, 0.6)",
     },
     HEAVY: {
         name: "HEAVY",
         description: "High health pool, destructive capabilities. Slow but tanky.",
         stats: { kd: 1.25, winRate: 51.1, dmg: 8500, score: 3200 },
-        color: "neon-red",
-    }
+        position: "object-right",
+        shadowColor: "rgba(255, 50, 50, 0.7)",
+    },
 };
 
 const CLASS_HEIGHTS: Record<string, string> = {
-    LIGHT: "h-40 sm:h-56 md:h-[320px]",
-    MEDIUM: "h-52 sm:h-64 md:h-[360px]",
-    HEAVY: "h-56 sm:h-72 md:h-[400px]",
+    LIGHT: "h-[350px] sm:h-[450px] md:h-[550px]",
+    MEDIUM: "h-[400px] sm:h-[520px] md:h-[620px]",
+    HEAVY: "h-[380px] sm:h-[480px] md:h-[580px]",
 };
+
 const CLASS_WIDTHS: Record<string, string> = {
-    LIGHT: "w-24 sm:w-32 md:w-[180px]",
-    MEDIUM: "w-28 sm:w-36 md:w-[200px]",
-    HEAVY: "w-32 sm:w-40 md:w-[240px]",
+    LIGHT: "w-[120px] sm:w-[180px] md:w-[250px]",
+    MEDIUM: "w-[150px] sm:w-[220px] md:w-[300px]",
+    HEAVY: "w-[140px] sm:w-[200px] md:w-[280px]",
 };
+
+// Reduced to 8 particles with stable positions (no Math.random on render)
+const PARTICLE_DATA = [
+    { id: 0, size: 3, x: 8, y: 15, duration: 18, delay: 0 },
+    { id: 1, size: 2, x: 22, y: 70, duration: 24, delay: 2 },
+    { id: 2, size: 4, x: 38, y: 40, duration: 20, delay: 1 },
+    { id: 3, size: 2, x: 55, y: 85, duration: 22, delay: 3 },
+    { id: 4, size: 3, x: 68, y: 25, duration: 16, delay: 4 },
+    { id: 5, size: 2, x: 78, y: 60, duration: 26, delay: 1.5 },
+    { id: 6, size: 4, x: 88, y: 35, duration: 19, delay: 2.5 },
+    { id: 7, size: 2, x: 92, y: 78, duration: 23, delay: 0.5 },
+];
 
 export function HeroClient() {
     const [hoveredClass, setHoveredClass] = useState<ClassType>(null);
     const [selectedClass, setSelectedClass] = useState<ClassType>(null);
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-    const activeClass = hoveredClass ?? selectedClass;
+    // Throttle mousemove via requestAnimationFrame to prevent hundreds of re-renders/sec
+    const rafRef = useRef<number | null>(null);
+    const handleMouseMove = useCallback((e: React.MouseEvent) => {
+        if (rafRef.current !== null) return;
+        rafRef.current = requestAnimationFrame(() => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            setMousePos({ x, y });
+            rafRef.current = null;
+        });
+    }, []);
 
-    const handleMouseMove = (e: React.MouseEvent) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 20;
-        const y = (e.clientY / window.innerHeight - 0.5) * 20;
-        setMousePos({ x, y });
-    };
+    const activeClass = hoveredClass ?? selectedClass;
 
     const handleClassClick = (c: ClassType) => {
         setSelectedClass(prev => prev === c ? null : c);
@@ -62,139 +84,234 @@ export function HeroClient() {
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setHoveredClass(null)}
         >
-            {/* Dynamic Background Lighting */}
+            {/* Background Particles — CSS-driven animations, no JS per frame */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                {PARTICLE_DATA.map((p) => (
+                    <div
+                        key={p.id}
+                        className="absolute rounded-full bg-white/20 animate-float-particle"
+                        style={{
+                            width: p.size,
+                            height: p.size,
+                            left: `${p.x}%`,
+                            top: `${p.y}%`,
+                            animationDuration: `${p.duration}s`,
+                            animationDelay: `${p.delay}s`,
+                        }}
+                    />
+                ))}
+            </div>
+
+            {/* Dynamic Background Lighting — reduced blur for GPU perf */}
             <AnimatePresence>
                 {activeClass === "LIGHT" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.15 }} exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-neon-yellow blur-[150px] mix-blend-screen pointer-events-none" />
+                    <motion.div
+                        key="light-glow"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 0.2 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="absolute inset-0 bg-neon-yellow blur-[100px] mix-blend-screen pointer-events-none z-0"
+                        style={{ willChange: "opacity" }}
+                    />
                 )}
                 {activeClass === "HEAVY" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.15 }} exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-neon-red blur-[150px] mix-blend-screen pointer-events-none" />
+                    <motion.div
+                        key="heavy-glow"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 0.2 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="absolute inset-0 bg-neon-red blur-[100px] mix-blend-screen pointer-events-none z-0"
+                        style={{ willChange: "opacity" }}
+                    />
                 )}
                 {activeClass === "MEDIUM" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.05 }} exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-white blur-[150px] mix-blend-screen pointer-events-none" />
+                    <motion.div
+                        key="medium-glow"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 0.12 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="absolute inset-0 bg-white blur-[100px] mix-blend-screen pointer-events-none z-0"
+                        style={{ willChange: "opacity" }}
+                    />
                 )}
             </AnimatePresence>
 
             {/* Background Grid */}
             <motion.div
-                className="absolute inset-0 opacity-20 pointer-events-none hidden md:block"
-                animate={{ x: mousePos.x * -2, y: mousePos.y * -2 }}
+                className="absolute inset-0 opacity-20 pointer-events-none hidden md:block z-0"
+                animate={{ x: mousePos.x * -3, y: mousePos.y * -3 }}
                 style={{
-                    backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-                    backgroundSize: '100px 100px',
-                    transform: 'perspective(1000px) rotateX(60deg) translateY(-100px) translateZ(-200px)'
+                    backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+                    backgroundSize: "80px 80px",
+                    transform: "perspective(1000px) rotateX(60deg) translateY(-100px) translateZ(-250px)",
+                    willChange: "transform",
                 }}
             />
 
             {/* Title */}
-            <div className="relative z-20 text-center mb-8 md:mb-12 px-4">
+            <div className="relative z-20 text-center mb-0 md:mb-4 px-4 mt-8">
                 <motion.h1
-                    className="font-orbitron text-3xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter text-neon-yellow mb-4"
+                    className="font-orbitron text-3xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter text-neon-yellow mb-2"
                     initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    animate={{ opacity: activeClass ? 0.3 : 1, y: 0, scale: activeClass ? 0.95 : 1 }}
+                    transition={{ duration: 0.5 }}
                 >
                     Deploy to the Arena
                 </motion.h1>
                 <motion.p
-                    className="font-rajdhani text-base sm:text-xl md:text-2xl text-white/70 max-w-2xl mx-auto"
+                    className="font-rajdhani text-sm sm:text-lg md:text-xl text-white/70 max-w-2xl mx-auto"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
+                    animate={{ opacity: activeClass ? 0 : 1 }}
+                    transition={{ duration: 0.4, delay: 0.1 }}
                 >
-                    The ultimate stats and analytics command center for <span className="text-white font-bold">The Finals</span>.
-                    <span className="hidden sm:inline"> Select a class below to review current meta data.</span>
+                    Select a class to review current meta data.
                 </motion.p>
             </div>
 
-            {/* Class Silhouettes */}
-            <div className="relative z-30 flex items-end justify-center gap-3 sm:gap-6 md:gap-12 w-full max-w-2xl">
-                {(['LIGHT', 'MEDIUM', 'HEAVY'] as ClassType[]).map((c, index) => {
+            {/* Cinematic Character Select */}
+            <div className="relative z-30 flex items-end justify-center w-full max-w-5xl flex-1 pb-16 md:pb-24 pt-8">
+                {(["LIGHT", "MEDIUM", "HEAVY"] as ClassType[]).map((c, index) => {
                     const isHovered = hoveredClass === c;
                     const isSelected = selectedClass === c;
                     const isOtherActive = activeClass !== null && activeClass !== c;
+                    const charData = CLASS_DATA[c!];
+                    const isActive = isHovered || isSelected;
 
+                    const labelColor = c === "HEAVY"
+                        ? "text-neon-red drop-shadow-[0_0_10px_rgba(255,0,0,0.8)]"
+                        : c === "LIGHT"
+                            ? "text-neon-yellow drop-shadow-[0_0_10px_rgba(255,255,0,0.8)]"
+                            : "text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]";
 
+                    const silhouetteFilter = `brightness(0) contrast(1.5) drop-shadow(0 0 8px rgba(255,255,255,0.3))`;
+                    const revealFilter = `brightness(1.1) contrast(1.1) drop-shadow(0 0 25px ${charData.shadowColor})`;
 
                     return (
                         <motion.div
                             key={c}
-                            className={`relative ${CLASS_WIDTHS[c!]} cursor-pointer group flex flex-col justify-end`}
+                            className={[
+                                "relative cursor-pointer group flex flex-col items-center justify-end",
+                                "transition-colors duration-500 ease-out z-10 hover:z-20",
+                                CLASS_WIDTHS[c!],
+                                c === "MEDIUM" ? "mx-[-10px] md:mx-[-20px]" : "",
+                            ].join(" ")}
                             onMouseEnter={() => setHoveredClass(c)}
                             onClick={() => handleClassClick(c)}
+                            initial={{ y: 20, opacity: 0 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             animate={{
-                                x: mousePos.x * (index === 1 ? 0.5 : 1),
-                                y: mousePos.y * (index === 1 ? 0.5 : 1),
-                                scale: (isHovered || isSelected) ? 1.05 : isOtherActive ? 0.95 : 1,
-                                opacity: isOtherActive ? 0.3 : 1,
-                                filter: isOtherActive ? "blur(4px) grayscale(100%)" : "blur(0px) grayscale(0%)"
+                                x: mousePos.x * (index === 1 ? 0.8 : index === 0 ? 1.5 : 1.2),
+                                scale: isActive ? 1.1 : isOtherActive ? 0.9 : 1,
+                                opacity: isOtherActive ? 0.4 : 1,
                             }}
-                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                            transition={{
+                                scale: { type: "spring", stiffness: 300, damping: 25 },
+                                opacity: { duration: 0.4 },
+                            }}
+                            style={{ willChange: "transform" }}
                         >
-                            {/* Silhouette */}
-                            <GlowingBorder
-                                color={c === 'HEAVY' ? 'red' : 'yellow'}
-                                angles="tl-br"
-                                className={`w-full ${CLASS_HEIGHTS[c!]}`}
+                            {/* Floating Idle Motion Wrapper */}
+                            <motion.div
+                                className={`relative w-full ${CLASS_HEIGHTS[c!]}`}
+                                animate={{ y: [0, -10, 0] }}
+                                transition={{
+                                    duration: 4 + index,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                }}
+                                style={{ willChange: "transform" }}
                             >
-                                <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                                    <div className="absolute w-full h-[200%] bg-gradient-to-b from-transparent via-white/5 to-transparent animate-scanline" />
-                                    <span className="font-orbitron font-black text-2xl md:text-4xl text-white/10 transform -rotate-90 tracking-widest">{c}</span>
-                                    <motion.div
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: (isHovered || isSelected) ? 1 : 0 }}
-                                        className={`absolute inset-0 bg-gradient-to-t ${c === 'LIGHT' ? 'from-neon-yellow/20' : c === 'HEAVY' ? 'from-neon-red/20' : 'from-white/10'} to-transparent`}
-                                    />
-                                </div>
-                            </GlowingBorder>
+                                {/* Light Sweep Effect on Hover */}
+                                <AnimatePresence>
+                                    {isActive && (
+                                        <motion.div
+                                            key="sweep"
+                                            initial={{ top: "100%", opacity: 0 }}
+                                            animate={{ top: "-20%", opacity: 0.4 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ duration: 0.8, ease: "easeOut" }}
+                                            className="absolute left-0 right-0 h-32 bg-gradient-to-t from-transparent via-white to-transparent mix-blend-overlay z-20 pointer-events-none transform rotate-12"
+                                        />
+                                    )}
+                                </AnimatePresence>
 
-                            <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-center w-full">
-                                <span className={`font-rajdhani font-bold text-sm sm:text-lg md:text-2xl tracking-widest uppercase transition-colors ${(isHovered || isSelected) ? (c === 'HEAVY' ? 'text-neon-red' : 'text-neon-yellow') : 'text-white/50'}`}>
+                                {/* Character Image — next/image for WebP + LCP optimization */}
+                                <motion.div
+                                    className="w-full h-full"
+                                    animate={{
+                                        filter: isActive ? revealFilter : silhouetteFilter,
+                                        opacity: isActive ? 1 : 0.85,
+                                    }}
+                                    transition={{ duration: 0.5, ease: "easeOut" }}
+                                    style={{ willChange: "filter, opacity" }}
+                                >
+                                    <Image
+                                        src={"/images/tf" + (index + 1) + ".png"}
+                                        alt={c + " Class"}
+                                        fill
+                                        className="object-cover pointer-events-none select-none"
+                                        priority
+                                        sizes="(max-width: 640px) 140px, (max-width: 768px) 220px, 300px"
+                                    />
+                                </motion.div>
+                            </motion.div>
+
+                            {/* Class Label */}
+                            <motion.div
+                                className="absolute -bottom-10 md:-bottom-12 flex flex-col items-center"
+                                animate={{
+                                    opacity: isActive ? 1 : 0.4,
+                                    y: isActive ? 0 : -6,
+                                }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <span className={[
+                                    "font-rajdhani font-black text-xl sm:text-2xl md:text-4xl tracking-[0.3em] uppercase transition-colors duration-500",
+                                    isActive ? labelColor : "text-white/40",
+                                ].join(" ")}>
                                     {c}
                                 </span>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     );
                 })}
             </div>
 
-            {/* Tap hint for mobile */}
-            <motion.p
-                className="relative z-20 mt-12 sm:mt-16 font-rajdhani text-white/30 text-xs uppercase tracking-widest sm:hidden"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
-            >
-                Tap a class to view stats
-            </motion.p>
-
             {/* Floating Stat Panel */}
             <AnimatePresence>
                 {activeClass && (
                     <motion.div
-                        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                        key="stat-panel"
+                        initial={{ opacity: 0, y: 50, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        transition={{ type: "spring", bounce: 0.3 }}
-                        className="absolute bottom-4 sm:bottom-8 md:bottom-12 left-0 right-0 mx-4 md:mx-auto md:max-w-4xl z-40 pointer-events-none"
+                        exit={{ opacity: 0, y: 40, scale: 0.95 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        className="absolute bottom-6 sm:bottom-10 md:bottom-16 left-0 right-0 mx-4 md:mx-auto md:max-w-4xl z-50 pointer-events-none"
                     >
-                        <div className="bg-deep-panel/90 border border-white/10 backdrop-blur-xl p-4 md:p-6 clip-angled shadow-2xl flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center">
-                            <div className="flex-1">
-                                <h3 className="font-orbitron text-lg md:text-2xl font-bold uppercase tracking-wider mb-1">
-                                    <span className={activeClass === 'HEAVY' ? 'text-neon-red' : 'text-neon-yellow'}>
+                        <div className="bg-deep-panel/95 border border-white/10 backdrop-blur-xl p-5 md:p-8 clip-angled shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center relative overflow-hidden">
+                            {/* Static scanline */}
+                            <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.3)_50%)] bg-[length:100%_4px] opacity-20 pointer-events-none" />
+
+                            <div className="flex-1 relative z-10">
+                                <h3 className="font-orbitron text-xl md:text-3xl font-black uppercase tracking-widest mb-2 flex items-center gap-3">
+                                    <span className={activeClass === "HEAVY" ? "text-neon-red" : activeClass === "LIGHT" ? "text-neon-yellow" : "text-white"}>
                                         {activeClass}
-                                    </span> OVERVIEW
+                                    </span>
+                                    <span className="text-white/50 text-base md:text-xl font-medium tracking-wide">OVERVIEW</span>
                                 </h3>
-                                <p className="font-rajdhani text-white/70 text-sm md:text-base">
+                                <p className="font-rajdhani text-white/80 text-sm md:text-base leading-relaxed max-w-md">
                                     {CLASS_DATA[activeClass].description}
                                 </p>
                             </div>
-                            <div className="grid grid-cols-4 gap-2 w-full md:w-auto">
-                                <StatCard label="K/D" value={CLASS_DATA[activeClass].stats.kd} color={activeClass === 'HEAVY' ? 'red' : 'yellow'} />
-                                <StatCard label="Win%" value={CLASS_DATA[activeClass].stats.winRate} suffix="%" color={activeClass === 'HEAVY' ? 'red' : 'yellow'} />
-                                <StatCard label="Damage" value={CLASS_DATA[activeClass].stats.dmg} color={activeClass === 'HEAVY' ? 'red' : 'yellow'} />
-                                <StatCard label="Obj" value={CLASS_DATA[activeClass].stats.score} color={activeClass === 'HEAVY' ? 'red' : 'yellow'} />
+
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 w-full md:w-auto relative z-10">
+                                <StatCard label="K/D RATIO" value={CLASS_DATA[activeClass].stats.kd} color={activeClass === "HEAVY" ? "red" : "yellow"} />
+                                <StatCard label="WIN RATE" value={CLASS_DATA[activeClass].stats.winRate} suffix="%" color={activeClass === "HEAVY" ? "red" : "yellow"} />
+                                <StatCard label="AVG DMG" value={CLASS_DATA[activeClass].stats.dmg} color={activeClass === "HEAVY" ? "red" : "yellow"} />
+                                <StatCard label="OBJ SCORE" value={CLASS_DATA[activeClass].stats.score} color={activeClass === "HEAVY" ? "red" : "yellow"} />
                             </div>
                         </div>
                     </motion.div>

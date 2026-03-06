@@ -22,8 +22,9 @@ export function MatchHistory() {
                     <motion.div
                         key={match.id}
                         initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.1 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ delay: idx * 0.05 }}
                     >
                         <GlowingBorder color={isWin ? "yellow" : "red"} angles="tl-br" className="w-full">
                             <div className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4 bg-deep-panel/50">

@@ -41,7 +41,7 @@ export function GlowingBorder({
             <div className={cn(
                 "absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm mix-blend-screen",
                 isYellow ? "bg-neon-yellow/40" : isRed ? "bg-neon-red/40" : "bg-white/40",
-            )} />
+            )} style={{ willChange: "opacity" }} />
             <div className={cn(
                 "relative h-full w-full bg-deep-panel/80 backdrop-blur-md border overflow-hidden transition-all duration-300",
                 glowBorderColor,

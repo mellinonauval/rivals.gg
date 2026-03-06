@@ -1,14 +1,18 @@
 "use client";
 
-
+import { memo } from "react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
-const MOCK_PERFORMANCE_DATA = Array.from({ length: 14 }).map((_, i) => ({
-    day: `Day ${i + 1}`,
-    rating: Math.floor(Math.random() * 50) + 1500 + (i * 10),
-}));
+// Stable mock data — defined outside component so Math.random() never reruns on re-render
+const MOCK_PERFORMANCE_DATA = [
+    { day: "1", rating: 1510 }, { day: "2", rating: 1525 }, { day: "3", rating: 1518 },
+    { day: "4", rating: 1540 }, { day: "5", rating: 1555 }, { day: "6", rating: 1548 },
+    { day: "7", rating: 1570 }, { day: "8", rating: 1562 }, { day: "9", rating: 1590 },
+    { day: "10", rating: 1585 }, { day: "11", rating: 1608 }, { day: "12", rating: 1620 },
+    { day: "13", rating: 1615 }, { day: "14", rating: 1638 },
+];
 
-export function PerformanceChart({ color = "yellow" }: { color?: "yellow" | "red" }) {
+export const PerformanceChart = memo(function PerformanceChart({ color = "yellow" }: { color?: "yellow" | "red" }) {
     const themeColor = color === "red" ? "#ef4444" : "#facc15";
 
     return (
@@ -30,12 +34,11 @@ export function PerformanceChart({ color = "yellow" }: { color?: "yellow" | "red
                         stroke="rgba(255,255,255,0.3)"
                         fontSize={12}
                         tickMargin={10}
-                        tickFormatter={(val) => val.split(" ")[1]}
                     />
                     <YAxis
                         stroke="rgba(255,255,255,0.3)"
                         fontSize={12}
-                        domain={['dataMin - 50', 'dataMax + 50']}
+                        domain={["dataMin - 50", "dataMax + 50"]}
                         tickFormatter={(val) => Math.round(val).toString()}
                     />
                     <Tooltip
@@ -55,4 +58,4 @@ export function PerformanceChart({ color = "yellow" }: { color?: "yellow" | "red
             </ResponsiveContainer>
         </div>
     );
-}
+});
