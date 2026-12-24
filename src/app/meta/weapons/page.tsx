@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Weapons", description: "A tier list 
 export default function WeaponsPage() {
   return (
     <>
-      <MetaHeader title="Weapons">Read the name first: narrow lettering is a Light weapon, normal is Medium, wide is Heavy.</MetaHeader>
+      <MetaHeader title="Weapons">Narrow lettering is a Light weapon, normal is Medium, wide is Heavy.</MetaHeader>
       <TierList />
     </>
   );

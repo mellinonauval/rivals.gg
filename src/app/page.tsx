@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Stage } from "@/components/home/Stage";
 import { Banners, type Champion } from "@/components/home/Banners";
+import { KineticText } from "@/components/motion/KineticText";
+import { Reveal } from "@/components/motion/Reveal";
+import { Roll } from "@/components/motion/Roll";
 import { Unavailable } from "@/components/site/Unavailable";
 import { CURRENT_SEASON, RUBY_SPOTS, SEASONS, getBoard, num, playerHref, splitName, type Entry } from "@/lib/finals";
 
@@ -43,15 +46,16 @@ export default async function Home() {
       {cutoff > 0 && (
         <section className="on-paper bg-paper py-20 md:py-32">
           <div className="wrap grid gap-20 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
-            <div>
-              <h2 className="h2">The Ruby line sits at {num(cutoff)}</h2>
-              <p className="mt-4 max-w-[48ch] text-lg text-mute">Only the top {RUBY_SPOTS} hold Ruby. These eight are fighting over the last places.</p>
+            <Reveal>
+              <h2 className="d text-[clamp(1.8rem,2.8vw,3.2rem)]">The Ruby line sits at</h2>
+              <Roll value={num(cutoff)} className="d mt-2 text-[clamp(4.6rem,13vw,14rem)] text-studio [font-stretch:100%]" />
+              <p className="mt-6 max-w-[48ch] text-xl text-mute">Only the top {RUBY_SPOTS} hold Ruby. These eight are fighting over the last places.</p>
               <ol className="mt-10">
                 {line.map((e) => {
                   const safe = e.rank <= RUBY_SPOTS;
                   const gap = (e.rankScore ?? 0) - cutoff;
                   return (
-                    <li key={e.name} className={e.rank === RUBY_SPOTS ? "border-b-[6px] border-studio" : "border-b border-paper-dim"}>
+                    <li key={e.name} className={e.rank === RUBY_SPOTS ? "relative border-b border-transparent after:absolute after:inset-x-0 after:-bottom-1 after:h-1.5 after:bg-studio" : "border-b border-paper-dim"}>
                       <Link href={playerHref(e.name)} className={`flex items-baseline gap-4 py-3 hover:bg-cash ${safe ? "" : "text-mute hover:text-ink"}`}>
                         <span className="d w-14 text-xl [font-stretch:70%]">{e.rank}</span>
                         <span className="min-w-0 flex-1 truncate text-lg font-semibold">{splitName(e.name).name}</span>
@@ -62,9 +66,9 @@ export default async function Home() {
                   );
                 })}
               </ol>
-            </div>
-            <div>
-              <h2 className="h2">Up the most since yesterday</h2>
+            </Reveal>
+            <Reveal className="lg:pt-4">
+              <KineticText as="h2" rest={105} className="h2">Up the most since yesterday</KineticText>
               <ol className="mt-10 flex flex-col gap-6">
                 {climbers.map((e) => (
                   <li key={e.name}>
@@ -74,7 +78,7 @@ export default async function Home() {
                         <span className="shrink-0 text-mute">{num(e.rank + e.change!)} to {num(e.rank)}</span>
                       </span>
                       <span className="mt-1.5 flex items-center gap-3">
-                        <span className="h-5 bg-studio group-hover:bg-ink" style={{ width: `${Math.max(3, (e.change! / most) * 78)}%` }} />
+                        <span data-grow className="led h-8 bg-studio group-hover:bg-ink" style={{ width: `${Math.max(3, (e.change! / most) * 78)}%` }} />
                         <span className="d text-xl [font-stretch:80%]">{num(e.change!)}</span>
                       </span>
                     </Link>
@@ -82,15 +86,15 @@ export default async function Home() {
                 ))}
               </ol>
               <p className="mt-6 text-sm text-mute">Places gained in 24 hours, among the current top 1,000.</p>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
 
       {champions.length > 0 && (
-        <section className="bg-studio text-white">
+        <section className="led bg-studio text-white">
           <div className="wrap pb-12 pt-20 md:pt-28">
-            <h2 className="h2">Every season’s number one</h2>
+            <KineticText as="h2" rest={105} className="d text-[clamp(2.2rem,6vw,6.5rem)]">Every season’s number one</KineticText>
             <p className="mt-4 max-w-[52ch] text-lg">
               {record
                 ? `${record.name} has the most, with ${record.wins}. Yellow banners belong to anyone who has done it more than once.`

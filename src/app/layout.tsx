@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Stinger } from "@/components/motion/Stinger";
 import "./globals.css";
 
 const display = localFont({
@@ -34,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <SmoothScroll />
+        <Stinger />
       </body>
     </html>
   );

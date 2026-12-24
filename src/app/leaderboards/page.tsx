@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { KineticText } from "@/components/motion/KineticText";
+import { Podium } from "@/components/site/Podium";
 import { Unavailable } from "@/components/site/Unavailable";
 import { CURRENT_SEASON, RUBY_SPOTS, SEASONS, getBoard, hasRuby, num, playerHref, scoreOf, splitName } from "@/lib/finals";
 
@@ -38,38 +40,49 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
     return qs ? `/leaderboards?${qs}` : "/leaderboards";
   };
 
+  const podiumRows = podium ? rows.slice(0, 3) : [];
+  const listed = rows.slice(podiumRows.length);
+
   return (
-    <>
-      <div className="bg-studio text-white">
-        <div className="wrap pb-0 pt-12 md:pt-20">
-          <div className="flex flex-wrap items-end justify-between gap-8">
+    <div className="on-paper">
+      <div className="led bg-studio text-white">
+        <div className="wrap grid grid-cols-1 gap-x-16 gap-y-8 pt-10 md:pt-14 xl:grid-cols-[minmax(360px,1fr)_1.9fr]">
+          <div className="flex flex-col justify-between gap-8 pb-10">
             <div>
-              <h1 className="d text-[clamp(2.2rem,7vw,6.5rem)] [font-stretch:130%]">Leaderboard</h1>
-              <p className="mt-4 text-lg">
+              <KineticText rest={100} max={130} className="d text-[clamp(2.3rem,4.4vw,5.2rem)]">Leaderboard</KineticText>
+              <p className="mt-4 text-xl">
                 {live ? `Season ${season}, live.` : `Season ${season}, final standings.`}
                 {cutoff ? ` Ruby ${live ? "takes" : "took"} ${num(cutoff)}.` : ""}
               </p>
             </div>
-            <form action="/leaderboards" className="flex w-full max-w-md">
+            <form action="/leaderboards" className="flex w-full">
               {!live && <input type="hidden" name="season" value={season} />}
               <label htmlFor="q" className="sr-only">Filter by name</label>
               <input id="q" name="q" defaultValue={q} placeholder={`Name in Season ${season}`} className="h-14 min-w-0 flex-1 bg-white px-4 text-ink placeholder:text-mute" />
               <button className="h-14 bg-ink px-6 font-semibold hover:bg-cash hover:text-ink">Filter</button>
             </form>
           </div>
-          <nav aria-label="Season" className="-mx-4 mt-10 flex overflow-x-auto px-4 md:mx-0 md:px-0">
-            {SEASONS.map((s) => (
-              <Link key={s} href={href({ season: s })} aria-current={s === season ? "page" : undefined}
-                className={cn("d min-w-14 shrink-0 px-3 py-4 text-center text-xl md:flex-1", s === season ? "bg-paper text-ink" : "hover:bg-studio-deep")}>
-                <span className="sr-only">Season </span>{s}
-              </Link>
-            ))}
-          </nav>
+          {podiumRows.length === 3 && (
+            <Podium places={podiumRows.map((e) => ({
+              rank: e.rank, name: splitName(e.name).name, href: playerHref(e.name), club: e.clubTag,
+              score: scoreOf(e) === undefined ? undefined : num(scoreOf(e)!),
+            }))} key={season} />
+          )}
         </div>
       </div>
 
+      <nav aria-label="Season" className="sticky top-16 z-20 bg-ink text-white">
+        <div className="wrap flex items-stretch overflow-x-auto">
+          <span className="flex shrink-0 items-center pr-5 font-semibold">Season</span>
+          {SEASONS.map((s) => (
+            <Link key={s} href={href({ season: s })} aria-label={`Season ${s}`} aria-current={s === season ? "page" : undefined}
+              className={cn("d min-w-14 shrink-0 px-3 py-4 text-center text-xl md:flex-1", s === season ? "bg-paper text-ink" : "hover:bg-ink-soft")}>{s}</Link>
+          ))}
+        </div>
+      </nav>
+
       {!board ? <Unavailable /> : (
-        <div className="on-paper wrap pb-24 pt-8">
+        <div className="wrap pb-24 pt-6">
           {!rows.length ? (
             <div className="py-16">
               <h2 className="h2">No match for “{q}”</h2>
@@ -82,23 +95,22 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
                 <tr className="border-b-2 border-ink">
                   <th className="w-16 py-3 font-medium md:w-24">Rank</th>
                   <th className="py-3 font-medium">Player</th>
-                  <th className="hidden w-32 py-3 font-medium md:table-cell">Club</th>
-                  <th className="hidden w-36 py-3 font-medium sm:table-cell">League</th>
-                  {live && <th className="w-16 py-3 text-right font-medium md:w-28"><abbr title="Places gained or lost in 24 hours" className="no-underline">24h</abbr></th>}
-                  {scored && <th className="w-[84px] py-3 text-right font-medium md:w-32">{season === 1 ? "Fame" : "Score"}</th>}
+                  <th className="hidden w-[16%] py-3 font-medium md:table-cell">Club</th>
+                  <th className="hidden w-36 py-3 font-medium sm:table-cell md:w-[16%]">League</th>
+                  {live && <th className="w-16 py-3 text-right font-medium md:w-[12%]"><abbr title="Places gained or lost in 24 hours" className="no-underline">24h</abbr></th>}
+                  {scored && <th className="w-[84px] py-3 text-right font-medium md:w-[14%]">{season === 1 ? "Fame" : "Score"}</th>}
                 </tr>
               </thead>
               <tbody>
-                {rows.map((e) => {
+                {listed.map((e) => {
                   const { name, tag } = splitName(e.name);
-                  const big = podium && e.rank <= 3;
                   const change = e.change ?? 0;
                   return (
                     <tr key={e.rank + e.name} className={cn("relative border-b border-paper-dim hover:bg-cash", !q && hasRuby(season) && e.rank === RUBY_SPOTS && "border-b-[5px] border-studio")}>
-                      <td className={cn("d py-3 [font-stretch:75%]", big ? "text-3xl md:text-5xl" : "text-lg md:text-xl")}>{num(e.rank)}</td>
+                      <td className={"d py-3.5 text-xl [font-stretch:85%] md:text-2xl"}>{num(e.rank)}</td>
                       <td className="py-3 pr-3">
                         <Link href={playerHref(e.name)} className="block truncate after:absolute after:inset-0">
-                          <span className={big ? "d text-xl [font-stretch:75%] sm:text-2xl md:text-5xl md:[font-stretch:125%]" : "text-lg font-semibold"}>{name}</span>
+                          <span className="text-lg font-bold md:text-xl">{name}</span>
                           <span className="ml-1 hidden text-sm text-mute md:inline">{tag}</span>
                         </Link>
                       </td>
@@ -113,7 +125,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
                           )}
                         </td>
                       )}
-                      {scored && <td className="d py-3 text-right text-lg [font-stretch:80%] md:text-xl">{num(scoreOf(e) ?? 0)}</td>}
+                      {scored && <td className="d py-3 text-right text-lg [font-stretch:85%] md:text-2xl">{num(scoreOf(e) ?? 0)}</td>}
                     </tr>
                   );
                 })}
@@ -129,6 +141,6 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }

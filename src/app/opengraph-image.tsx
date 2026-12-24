@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_RATIO, logoDataUri } from "@/lib/logo";
 
 export const runtime = "edge";
 export const alt = "rivals.gg: every contestant in THE FINALS, ranked";
@@ -10,7 +11,8 @@ export default async function Image() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#E5142D", color: "#fff", padding: 64, fontFamily: "Anybody" }}>
-        <div style={{ fontSize: 44 }}>rivals.gg</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src={logoDataUri()} height={64} width={64 * LOGO_RATIO} />
         <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: "-0.02em" }}>Every contestant in THE FINALS, ranked</div>
       </div>
     ),

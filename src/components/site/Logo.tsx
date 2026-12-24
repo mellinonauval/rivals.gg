@@ -1,11 +1,18 @@
-/** The wordmark widens letter by letter, from Light to Heavy. */
-export function Logo() {
-  const letters = "rivals.gg".split("");
+import { LOGO } from "@/lib/logo";
+
+/** Hover the logo and the two blades of the V pull apart, then strike again. */
+export function Logo({ className = "h-7 md:h-[30px]" }: { className?: string }) {
   return (
-    <span className="d text-[26px]" aria-label="rivals.gg">
-      {letters.map((c, i) => (
-        <span key={i} aria-hidden style={{ fontStretch: `${50 + (i * 100) / (letters.length - 1)}%` }}>{c}</span>
-      ))}
-    </span>
+    <svg role="img" aria-label="rivals.gg" viewBox={LOGO.viewBox} className={`logo w-auto overflow-visible ${className}`}>
+      <g transform="skewX(-10)">
+        <path fill="#fff" d={LOGO.letters} />
+        <g transform={`translate(${LOGO.vx} 0)`}>
+          <path data-blade="white" fill="#fff" d={LOGO.white} />
+          <path data-blade="yellow" fill="#FFC700" d={LOGO.yellow} />
+        </g>
+        <path fill="#FFC700" d={LOGO.plate} />
+        <path fill="#17122B" transform={LOGO.ggAt} d={LOGO.gg} />
+      </g>
+    </svg>
   );
 }

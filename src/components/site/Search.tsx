@@ -79,7 +79,7 @@ export function Search({ up = false, autoFocus = false, onNavigate }: {
         />
       </div>
       {show && (
-        <div className={cn("absolute inset-x-0 z-30 max-h-[min(440px,50svh)] overflow-y-auto bg-white text-ink shadow-[0_24px_60px_rgba(23,18,43,.35)]", up ? "bottom-full mb-2" : "top-full mt-2")}>
+        <div data-lenis-prevent className={cn("absolute inset-x-0 z-30 max-h-[min(440px,50svh)] overflow-y-auto bg-white text-ink shadow-[0_24px_60px_rgba(23,18,43,.35)]", up ? "bottom-full mb-2" : "top-full mt-2")}>
           <ul id={`${id}-list`} role="listbox" aria-label="Players">
             {hits.map((h, i) => (
               <li key={h.name + h.rank} id={`${id}-${i}`} role="option" aria-selected={i === active}

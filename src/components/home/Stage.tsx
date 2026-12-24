@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search } from "@/components/site/Search";
 import { num, playerHref, scoreOf, splitName, type Entry } from "@/lib/finals";
+import { KineticText } from "@/components/motion/KineticText";
+import { calm, gsap, useGSAP } from "@/components/motion/gsap";
 import type { Segment, Wall } from "./wall";
 
 const CONTESTANTS = [
@@ -128,7 +130,7 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
           ? top.slice(0, 8).flatMap((e) => [
               { text: `${e.rank} `, color: "#FFC700" },
               { text: `${splitName(e.name).name} `, color: "#FFFFFF" },
-              { text: `${num(scoreOf(e) ?? 0)}     `, color: "#FF9DAC" },
+              { text: `${num(scoreOf(e) ?? 0)}     `, color: "#FFC700" },
             ])
           : [{ text: "rivals.gg     ", color: "#FFFFFF" }];
         w.setText(liveText.current);
@@ -146,6 +148,18 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
       wall.current?.dispose(); wall.current = null;
     };
   }, [top]);
+
+  // Contestants walk on; afterwards they shift with the pointer, nearest one the most.
+  useGSAP(() => {
+    if (calm()) return;
+    const people = gsap.utils.toArray<HTMLElement>("[data-cast]");
+    gsap.from(people, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.12, delay: 0.15 });
+    if (!matchMedia("(hover: hover)").matches) return;
+    const shift = people.map((el) => gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }));
+    const move = (e: PointerEvent) => shift.forEach((to, i) => to((e.clientX / innerWidth - 0.5) * -(14 + i * 14)));
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, { scope: section });
 
   const at = (e: React.PointerEvent) => {
     const r = canvas.current!.getBoundingClientRect();
@@ -169,22 +183,24 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
         <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
 
         <div ref={hero} className="stage-hero absolute inset-0 text-white">
+          {/* Quiets the LEDs behind the headline */}
+          <div aria-hidden className="absolute inset-0 hidden bg-[radial-gradient(ellipse_55%_75%_at_8%_88%,#C70E25_45%,transparent)] lg:block" />
           <div ref={cast} className="absolute inset-x-0 bottom-0 flex origin-bottom items-end justify-center gap-[1vw] lg:left-auto lg:right-[3vw] lg:gap-[1.5vw]">
             {CONTESTANTS.map((c) => (
               <Link key={c.id} href={`/meta/classes?class=${c.id.toLowerCase()}`} aria-label={`${c.name} class`}
                 onPointerEnter={(e) => e.pointerType === "mouse" && feature(c)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && feature(null)}
-                className="group relative flex flex-col items-center">
-                <Image src={`/images/contestant-${c.id.toLowerCase()}.webp`} alt="" width={c.w} height={c.h} priority
+                data-cast className="group relative flex flex-col items-center">
+                <Image src={`/images/contestant-${c.id.toLowerCase()}-hd.webp`} alt="" width={c.w} height={c.h} priority
                   sizes="(max-width:768px) 40vw, 30vw"
                   className={`${c.size} -mb-[2svh] w-auto max-w-none transition-transform duration-300 ease-out group-hover:-translate-y-3 group-focus-visible:-translate-y-3`} />
                 <span className={`d w-${c.id} contestant-word absolute bottom-5 text-[clamp(1.4rem,3.1vw,3.2rem)] drop-shadow-[0_2px_10px_rgba(60,0,12,.7)] group-hover:text-cash`}>{c.name}</span>
               </Link>
             ))}
           </div>
-          <div ref={copy} className="absolute inset-x-4 top-[88px] mx-auto max-w-xl lg:inset-x-auto lg:bottom-[9svh] lg:left-10 lg:top-auto lg:mx-0 lg:w-[min(32vw,500px)]">
-            <h1 className="d text-[clamp(2.1rem,3.7vw,4rem)]">Every contestant in THE FINALS, ranked</h1>
-            <p className="mt-4 hidden max-w-[38ch] text-lg lg:block">
+          <div ref={copy} className="absolute inset-x-4 top-[88px] mx-auto max-w-xl lg:inset-x-auto lg:bottom-[9svh] lg:left-[max(2.5rem,calc((100%-1840px)/2+3.5rem))] lg:top-auto lg:mx-0 lg:w-[min(33vw,600px)]">
+            <KineticText rest={100} max={128} className="d text-[clamp(2.1rem,3.7vw,4.4rem)]">Every contestant in THE FINALS, ranked</KineticText>
+            <p className="mt-4 hidden max-w-[36ch] text-xl lg:block">
               Search the top 10,000 of Season {season} and see how they placed in every season before it.
             </p>
             <div className="mt-6 hidden lg:block"><Search up /></div>

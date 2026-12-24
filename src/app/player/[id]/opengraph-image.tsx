@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_RATIO, logoDataUri } from "@/lib/logo";
 import { decodeName, getCareer, num, splitName } from "@/lib/finals";
 
 export const runtime = "edge";
@@ -19,7 +20,8 @@ export default async function Image({ params }: { params: { id: string } }) {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#E5142D", color: "#fff", padding: 64, fontFamily: "Anybody" }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 36 }}>
-          <span>rivals.gg</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="" src={logoDataUri()} height={52} width={52 * LOGO_RATIO} />
           <span>{latest ? `${latest.entry!.league}, Season ${latest.season}` : "THE FINALS"}</span>
         </div>
         <div style={{ fontSize: Math.min(170, 1050 / (Math.max(name.length, 4) * 0.86)), lineHeight: 1 }}>{name}</div>

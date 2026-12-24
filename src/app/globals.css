@@ -6,7 +6,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     @apply bg-paper font-body text-ink antialiased;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 500;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
   }
@@ -17,7 +18,7 @@
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1440px] px-4 md:px-10; }
+  .wrap { @apply mx-auto w-full max-w-[1840px] px-4 md:px-10 2xl:px-14; }
 
   /* Display type. Width carries meaning: narrow = Light, normal = Medium, wide = Heavy. */
   .d {
@@ -27,13 +28,28 @@
     letter-spacing: -0.02em;
   }
   .h2 { @apply d text-[clamp(2rem,4.6vw,4rem)]; }
-  .w-LIGHT { font-stretch: 55%; letter-spacing: 0; }
+  .w-LIGHT { font-stretch: 68%; letter-spacing: 0; }
   .w-MEDIUM { font-stretch: 100%; }
-  .w-HEAVY { font-stretch: 150%; }
+  .w-HEAVY { font-stretch: 145%; }
   .w-ALL { font-stretch: 100%; }
+
+  /* Unlit LEDs. Sits on red, ink or yellow and picks up the colour underneath. */
+  .led { background-image: radial-gradient(circle, rgba(23,18,43,.13) 38%, transparent 42%); background-size: 11px 11px; }
+  .led-light { background-image: radial-gradient(circle, rgba(255,255,255,.055) 38%, transparent 42%); background-size: 11px 11px; }
+
+  /* Full-bleed panels that still line up with .wrap */
+  @media (min-width: 768px) {
+    .bleed-l { padding-left: max(2.5rem, calc((100vw - 1840px) / 2 + 3.5rem)) !important; }
+    .bleed-r { padding-right: max(2.5rem, calc((100vw - 1840px) / 2 + 3.5rem)) !important; }
+  }
+  @media (max-width: 767px) { .bleed-l { padding-left: 1rem !important; } .bleed-r { padding-right: 1rem !important; } }
 
   .link { @apply underline decoration-2 underline-offset-4 hover:decoration-studio; }
 }
+
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
 
 /* Home stage --------------------------------------------------------------- */
 .stage { height: 340svh; background: #C70E25; }
@@ -52,6 +68,17 @@
 .banner { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 28px), 0 100%); }
 .banners .banner { transform: translateY(-104%); transition: transform .9s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 45ms); }
 .banners[data-in="true"] .banner { transform: none; }
+
+/* Logo: the blades draw back and strike */
+@keyframes blade-white { 35% { transform: translate(-9px, -6px); } 55% { transform: translate(2px, 2px); } }
+@keyframes blade-yellow { 35% { transform: translate(26px, -52px); } 55% { transform: translate(-3px, 5px); } }
+a:hover > .logo [data-blade="white"] { animation: blade-white .55s cubic-bezier(.3,0,.2,1); }
+a:hover > .logo [data-blade="yellow"] { animation: blade-yellow .55s cubic-bezier(.3,0,.2,1); }
+
+/* Gadgets fire when you point at them */
+.gadget-art [data-a], .gadget-art [data-b] { transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.3,1.8,.5,1); }
+.group\/tilt:hover .gadget-art [data-a] { transform: translateY(-10%) scale(1.1); }
+.group\/tilt:hover .gadget-art [data-b] { transform: translateY(-10%) scale(1.1); transition-delay: .06s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

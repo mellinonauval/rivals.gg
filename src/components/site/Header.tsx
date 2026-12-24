@@ -50,14 +50,14 @@ export function Header() {
   }, []);
 
   return (
-    <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-transparent" : "bg-ink")}>
+    <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-gradient-to-b from-[#5A0412]/85 to-transparent" : "bg-ink")}>
       <div className="wrap flex h-16 items-center gap-8">
-        <Link href="/" className="shrink-0"><Logo /></Link>
-        <span className="hidden text-sm text-white/85 lg:block">THE FINALS</span>
-        <nav aria-label="Main" className="ml-auto hidden gap-7 md:flex">
+        <Link href="/" aria-label="rivals.gg home" className="shrink-0"><Logo /></Link>
+        <span className="hidden text-base font-semibold lg:block">THE FINALS</span>
+        <nav aria-label="Main" className="ml-auto hidden gap-7 md:flex lg:gap-9">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}
-              className={cn("border-b-[3px] border-transparent py-1 font-medium hover:border-white", pathname.startsWith(l.href) && "border-cash hover:border-cash")}>
+              className={cn("border-b-[3px] border-transparent py-1 text-[1.1rem] font-semibold hover:border-white", pathname.startsWith(l.href) && "border-cash hover:border-cash")}>
               {l.name}
             </Link>
           ))}
@@ -72,7 +72,7 @@ export function Header() {
         </div>
       </div>
 
-      <dialog ref={dialog} onClose={() => setPanel(null)} aria-label={panel === "menu" ? "Menu" : "Find a player"}
+      <dialog data-lenis-prevent ref={dialog} onClose={() => setPanel(null)} aria-label={panel === "menu" ? "Menu" : "Find a player"}
         onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-ink/95 p-0 text-white backdrop:bg-transparent">
         <div className="wrap flex h-16 items-center justify-between">

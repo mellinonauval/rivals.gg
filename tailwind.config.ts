@@ -10,9 +10,10 @@ const config: Config = {
         ink: { DEFAULT: "#17122B", soft: "#2A2347" },
         cash: "#FFC700",
         paper: { DEFAULT: "#F3F3F7", dim: "#DFDEE8" },
-        mute: "#635D78",
-        haze: "#B5AFCB", // muted text on ink
+        mute: "#544E69",
+        haze: "#C6C1D8", // muted text on ink
       },
+      fontSize: { sm: ["1rem", "1.45"] },
       fontFamily: {
         display: ["var(--font-display)", "Impact", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],

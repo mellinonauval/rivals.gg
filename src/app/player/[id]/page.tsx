@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CareerChart } from "@/components/player/CareerChart";
+import { KineticText } from "@/components/motion/KineticText";
+import { Reveal } from "@/components/motion/Reveal";
+import { Roll } from "@/components/motion/Roll";
 import { Search } from "@/components/site/Search";
 import { Unavailable } from "@/components/site/Unavailable";
 import { CURRENT_SEASON, decodeName, getBoard, getCareer, num, playerHref, scoreOf, splitName } from "@/lib/finals";
@@ -41,34 +44,35 @@ export default async function Player({ params }: Props) {
 
   return (
     <>
-      <div className="overflow-hidden bg-studio text-white">
-        <div className="wrap pb-12 pt-12 md:pb-16 md:pt-20">
-          <p className="text-lg">
-            {e.clubTag && <span className="mr-3 bg-ink px-2 py-0.5 font-semibold">{e.clubTag}</span>}
-            {e.league}{active ? "" : `, last ranked in Season ${latest.season}`}
-          </p>
-          <h1 className="d mt-4 whitespace-nowrap [font-stretch:125%]"
-            style={{ fontSize: `min(11rem, ${(88 / (Math.max(name.length, 4) * 0.92)).toFixed(2)}vw)` }}>
-            {name}<span className="sr-only">{tag}</span>
-          </h1>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-14 md:flex md:gap-16">
-            <Fact label={active ? "Rank now" : `Rank in Season ${latest.season}`} value={num(e.rank)}
-              note={active ? (change === 0 ? "No change since yesterday" : `${change > 0 ? "Up" : "Down"} ${num(Math.abs(change))} since yesterday`) : undefined} />
-            {scoreOf(e) !== undefined && <Fact label={latest.season === 1 ? "Fame" : "Rank score"} value={num(scoreOf(e)!)} />}
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+        <section className="flex flex-col justify-between gap-12 led bg-studio px-4 py-10 text-white md:px-10 bleed-l lg:min-h-[calc(100svh-64px)] ">
+          <div style={{ containerType: "inline-size" }}>
+            <p className="text-xl font-semibold">
+              {e.clubTag && <span className="mr-3 bg-ink px-2.5 py-1">{e.clubTag}</span>}
+              {e.league}{active ? "" : `, last ranked in Season ${latest.season}`}
+            </p>
+            <KineticText rest={105} max={125} className="d mt-5 whitespace-nowrap pb-[.1em]"
+              style={{ fontSize: `min(8rem, ${(100 / (Math.max(name.length, 4) * 0.84)).toFixed(2)}cqw)` }}>{name}</KineticText>
+            <p className="text-lg text-white/85">{tag}</p>
+          </div>
+          <div>
+            <p className="text-lg">{active ? "Rank now" : `Rank in Season ${latest.season}`}</p>
+            <Roll value={num(e.rank)} className="d text-[clamp(6rem,17vw,19rem)] text-cash [font-stretch:90%]" />
+            {active && <p className="mt-4 text-lg">{change === 0 ? "No change since yesterday" : `${change > 0 ? "Up" : "Down"} ${num(Math.abs(change))} since yesterday`}</p>}
+          </div>
+          <dl className="grid grid-cols-3 gap-4 border-t-2 border-white/40 pt-6">
+            {scoreOf(e) !== undefined ? <Fact label={latest.season === 1 ? "Fame" : "Rank score"} value={num(scoreOf(e)!)} /> : <Fact label="Seasons ranked" value={String(played.length)} />}
             <Fact label="Best finish" value={num(best.entry!.rank)} note={`Season ${best.season}`} />
-            <Fact label="Seasons in Ruby" value={String(ruby)} note={`Ranked in ${played.length} of ${career.length}`} />
+            <Fact label="Seasons in Ruby" value={String(ruby)} note={`of ${career.length}`} />
           </dl>
-        </div>
+        </section>
+        <section className="flex min-w-0 flex-col led-light bg-ink px-4 py-10 text-white md:px-10 bleed-r">
+          <h2 className="d text-[clamp(1.7rem,2.6vw,2.8rem)]">Rank, season by season</h2>
+          <Reveal className="flex min-h-0 flex-1 flex-col"><CareerChart career={career} /></Reveal>
+        </section>
       </div>
 
-      <section className="bg-ink py-16 text-white md:py-24">
-        <div className="wrap">
-          <h2 className="h2">Rank, season by season</h2>
-          <CareerChart career={career} />
-        </div>
-      </section>
-
-      <div className="on-paper wrap grid gap-16 py-16 md:py-24 lg:grid-cols-2 lg:gap-24">
+      <div className="on-paper wrap grid gap-16 py-16 md:py-20 lg:grid-cols-2 lg:gap-20">
         {around && around.data.length > 1 && (
           <section>
             <h2 className="h2">Who’s close</h2>
@@ -78,9 +82,9 @@ export default async function Player({ params }: Props) {
                 const gap = (o.rankScore ?? 0) - (e.rankScore ?? 0);
                 return (
                   <li key={o.name} className="border-b border-paper-dim">
-                    <Link href={playerHref(o.name)} aria-current={me ? "true" : undefined} className={`flex items-baseline gap-4 px-2 py-3 ${me ? "bg-ink text-white" : "hover:bg-cash"}`}>
-                      <span className="d w-16 text-xl [font-stretch:70%]">{num(o.rank)}</span>
-                      <span className="min-w-0 flex-1 truncate text-lg font-semibold">{splitName(o.name).name}</span>
+                    <Link href={playerHref(o.name)} aria-current={me ? "true" : undefined} className={`flex items-baseline gap-4 px-3 py-3 ${me ? "bg-ink text-white" : "hover:bg-cash"}`}>
+                      <span className="d w-20 text-2xl [font-stretch:85%]">{num(o.rank)}</span>
+                      <span className="min-w-0 flex-1 truncate text-xl font-bold">{splitName(o.name).name}</span>
                       <span>{me ? num(e.rankScore ?? 0) : gap === 0 ? "level" : `${num(Math.abs(gap))} ${gap > 0 ? "ahead" : "behind"}`}</span>
                     </Link>
                   </li>
@@ -115,7 +119,7 @@ function Fact({ label, value, note }: { label: string; value: string; note?: str
   return (
     <div className="flex flex-col">
       <dt>{label}</dt>
-      <dd className="d mt-1 text-4xl [font-stretch:80%] md:text-6xl">{value}</dd>
+      <dd className="d mt-1 text-3xl [font-stretch:85%] md:text-5xl">{value}</dd>
       {note && <dd className="mt-2 text-sm">{note}</dd>}
     </div>
   );
