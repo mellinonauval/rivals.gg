@@ -49,7 +49,7 @@ export default async function TheFinals() {
         <section className="on-paper bg-paper py-20 md:py-32">
           <div className="wrap grid gap-20 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
             <Reveal>
-              <h2 className="d text-[clamp(1.8rem,2.8vw,3.2rem)]">The Ruby line sits at</h2>
+              <h2 className="d text-[clamp(1.6rem,2.8vw,3.2rem)]">The Ruby line sits at</h2>
               <Roll value={num(cutoff)} className="d mt-2 text-[clamp(4.6rem,13vw,14rem)] text-studio [font-stretch:100%]" />
               <p className="mt-6 max-w-[48ch] text-xl text-mute">Only the top {RUBY_SPOTS} hold Ruby. These eight are fighting over the last places.</p>
               <ol className="mt-10">

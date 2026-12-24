@@ -4,6 +4,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Stinger } from "@/components/motion/Stinger";
+import { Preloader } from "@/components/motion/Preloader";
+import { INTRO_SCRIPT } from "@/components/motion/intro";
 import "./globals.css";
 
 const display = localFont({
@@ -28,16 +30,18 @@ export const viewport: Viewport = { themeColor: "#E5142D" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} /></head>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only z-[100] bg-cash p-3 text-ink focus:not-sr-only focus:fixed">
           Skip to content
         </a>
         <Header valorantBoard={!!process.env.RIOT_API_KEY} />
-        <main id="main" className="flex-1">{children}</main>
+        <main id="main" className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
         <SmoothScroll />
         <Stinger />
+        <Preloader />
       </body>
     </html>
   );

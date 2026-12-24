@@ -57,10 +57,10 @@ export default async function Front() {
             <ol className="mt-10">
               {guns.map(({ g, t, shots }, i) => (
                 <li key={g.id}>
-                  <Link href="/valorant/weapons" className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 border-t-2 border-white/15 py-3 hover:bg-cash hover:px-4 hover:text-ink md:grid-cols-[2rem_1fr_150px_auto] md:gap-6">
+                  <Link href="/valorant/weapons" className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 border-t-2 border-white/15 py-3 hover:bg-cash hover:px-4 hover:text-ink md:grid-cols-[2rem_minmax(0,1fr)_110px_auto] xl:grid-cols-[2rem_minmax(0,1fr)_150px_auto] md:gap-6">
                     <span className="d text-2xl text-cash group-hover:text-ink">{i + 1}</span>
                     <span><span className="d block text-2xl md:text-4xl">{g.name}</span><span className="text-haze group-hover:text-ink">{shots} shots</span></span>
-                    <Image src={g.icon} alt="" width={420} height={128} className="hidden h-12 w-[150px] object-contain brightness-0 invert group-hover:invert-0 md:block" />
+                    <Image src={g.icon} alt="" width={420} height={128} className="hidden h-12 w-full object-contain brightness-0 invert group-hover:invert-0 md:block" />
                     <span className="d text-xl [font-stretch:88%] md:text-3xl">{t.toFixed(2)} s</span>
                   </Link>
                 </li>

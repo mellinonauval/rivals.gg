@@ -50,7 +50,7 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
 
   return (
     <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-gradient-to-b from-[#17060F]/85 to-transparent" : "bg-ink")}>
-      <div className="wrap flex h-16 items-center gap-8">
+      <div className="wrap flex h-16 items-center gap-3 md:gap-8">
         <Link href="/" aria-label="rivals.gg home" className="shrink-0"><Logo /></Link>
         <nav aria-label="Game" className="hidden md:flex">
           {GAMES.map((g) => (
@@ -58,7 +58,7 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
               className={cn("whitespace-nowrap px-3.5 py-1.5 text-[.95rem] font-bold", g.id === game?.id ? "bg-white text-ink" : "bg-black/25 text-white hover:bg-black/50")}>{g.name}</Link>
           ))}
         </nav>
-        <nav aria-label="Main" className="ml-auto hidden gap-7 lg:flex lg:gap-9">
+        <nav aria-label="Main" className="ml-auto hidden gap-7 lg:flex lg:gap-6 xl:gap-9">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined}
               className={cn("border-b-[3px] border-transparent py-1 text-[1.1rem] font-semibold hover:border-white", isOn(l.href) && "border-cash hover:border-cash")}>

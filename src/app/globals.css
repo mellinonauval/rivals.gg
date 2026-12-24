@@ -64,6 +64,20 @@ html.lenis { height: auto; }
 
 .contestant-word { transition: font-stretch .35s cubic-bezier(.2,.8,.2,1), color .2s; }
 
+/* Opening: only shown while <html data-intro> is set (see motion/intro.ts) */
+.intro { display: none; }
+[data-intro] .intro { display: block; }
+.intro-count {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: .8;
+  font-family: var(--font-display), Impact, sans-serif; font-weight: 900; font-stretch: 50%; font-size: 0;
+}
+/* The same split before the script has measured anything */
+.intro [data-cover="blade"] { clip-path: polygon(0 0, 0 0, 0 0); }
+.intro [data-cover="left"] { clip-path: polygon(0 0, 65% 0, var(--cut-x, 28%) 100%, 0 100%); }
+@media (max-width: 767px) {
+  .intro [data-cover="left"] { --s: max(560px, 100svh - 148px); clip-path: polygon(0 0, 100% 0, 100% calc(var(--s) * .44), 0 calc(var(--s) * .56)); }
+}
+
 /* Front page: two worlds divided by the logo's blade -------------------------
    --x is moved by script; the polygons all read it, so nothing re-renders. */
 .clash { --x: 50; --tilt: 15; --edge: .9; }

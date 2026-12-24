@@ -7,6 +7,7 @@ import { Search } from "@/components/site/Search";
 import { num, playerHref, scoreOf, splitName, type Entry } from "@/lib/finals";
 import { KineticText } from "@/components/motion/KineticText";
 import { calm, gsap, useGSAP } from "@/components/motion/gsap";
+import { onEnter } from "@/components/motion/intro";
 import type { Segment, Wall } from "./wall";
 
 const CONTESTANTS = [
@@ -153,12 +154,13 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
   useGSAP(() => {
     if (calm()) return;
     const people = gsap.utils.toArray<HTMLElement>("[data-cast]");
-    gsap.from(people, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.12, delay: 0.15 });
-    if (!matchMedia("(hover: hover)").matches) return;
+    const walk = gsap.from(people, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.12, delay: 0.15, paused: true });
+    const off = onEnter(() => { walk.play(); });
+    if (!matchMedia("(hover: hover)").matches) return off;
     const shift = people.map((el) => gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }));
     const move = (e: PointerEvent) => shift.forEach((to, i) => to((e.clientX / innerWidth - 0.5) * -(14 + i * 14)));
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    return () => { off(); window.removeEventListener("pointermove", move); };
   }, { scope: section });
 
   const at = (e: React.PointerEvent) => {

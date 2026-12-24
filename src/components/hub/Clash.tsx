@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { calm, gsap, useGSAP } from "@/components/motion/gsap";
+import { introOn, onEnter } from "@/components/motion/intro";
 import { Smoke } from "@/components/valorant/Smoke";
 import { tonesFor } from "@/lib/smoke";
 import type { Agent } from "@/lib/valorant";
@@ -40,11 +41,15 @@ export function Clash({ live, agents }: { live: Live[]; agents: Agent[] }) {
     push.current = (v) => { to(v); };
 
     // The strike: the blade comes down, the two worlds jolt apart.
-    gsap.timeline()
+    // After the opening, the blade is already down: join the timeline at the jolt.
+    const cut = introOn();
+    const strike = gsap.timeline({ paused: true })
       .fromTo("[data-blade]", { "--cut": 0 }, { "--cut": 1, duration: 0.42, ease: "power4.in" }, 0.1)
       .fromTo("[data-side=left] [data-shove]", { x: 90 }, { x: 0, duration: 1.1, ease: "elastic.out(1,0.5)" }, 0.5)
       .fromTo("[data-side=right] [data-shove]", { x: -90 }, { x: 0, duration: 1.1, ease: "elastic.out(1,0.5)" }, 0.5)
       .fromTo("[data-title]", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "expo.out", stagger: 0.08 }, 0.45);
+    if (cut) strike.time(0.53);
+    return onEnter(() => { strike.play(); });
   }, { scope: ref });
 
   const lean = (side: "left" | "right" | null) => push.current(side === "left" ? 63 : side === "right" ? 37 : 50);
