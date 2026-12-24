@@ -14,14 +14,14 @@ import { Search } from "./Search";
 export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
   const pathname = usePathname();
   const game = gameFor(pathname);
-  const NAV = game.id === "valorant" && valorantBoard ? [...game.nav, { name: "Leaderboard", href: "/valorant/leaderboards" }] : game.nav;
-  const isOn = (href: string) => (href === game.home ? pathname === href : pathname.startsWith(href));
-  const home = pathname === "/";
+  const NAV = !game ? [] : game.id === "valorant" && valorantBoard ? [...game.nav, { name: "Leaderboard", href: "/valorant/leaderboards" }] : game.nav;
+  const isOn = (href: string) => (href === game?.home ? pathname === href : pathname.startsWith(href));
+  const home = pathname === "/" || pathname === "/the-finals"; // pages that open on a full-screen stage
   const [overStage, setOverStage] = useState(true);
   const [panel, setPanel] = useState<"menu" | "search" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
-  // On the home page the header floats over the stage until the stage scrolls away.
+  // On stage pages the header floats over the stage until the stage scrolls away.
   useEffect(() => {
     if (!home) return;
     const onScroll = () => {
@@ -42,23 +42,23 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
   }, [panel]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (game.playerSearch && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPanel("search"); }
+      if (game?.playerSearch && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPanel("search"); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [game.playerSearch]);
+  }, [game?.playerSearch]);
 
   return (
-    <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-gradient-to-b from-[#5A0412]/85 to-transparent" : "bg-ink")}>
+    <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-gradient-to-b from-[#17060F]/85 to-transparent" : "bg-ink")}>
       <div className="wrap flex h-16 items-center gap-8">
         <Link href="/" aria-label="rivals.gg home" className="shrink-0"><Logo /></Link>
         <nav aria-label="Game" className="hidden md:flex">
           {GAMES.map((g) => (
-            <Link key={g.id} href={g.home} aria-current={g.id === game.id ? "true" : undefined}
-              className={cn("px-3.5 py-1.5 text-[.95rem] font-bold", g.id === game.id ? "bg-white text-ink" : "bg-black/25 text-white hover:bg-black/50")}>{g.name}</Link>
+            <Link key={g.id} href={g.home} aria-current={g.id === game?.id ? "true" : undefined}
+              className={cn("whitespace-nowrap px-3.5 py-1.5 text-[.95rem] font-bold", g.id === game?.id ? "bg-white text-ink" : "bg-black/25 text-white hover:bg-black/50")}>{g.name}</Link>
           ))}
         </nav>
-        <nav aria-label="Main" className="ml-auto hidden gap-7 md:flex lg:gap-9">
+        <nav aria-label="Main" className="ml-auto hidden gap-7 lg:flex lg:gap-9">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined}
               className={cn("border-b-[3px] border-transparent py-1 text-[1.1rem] font-semibold hover:border-white", isOn(l.href) && "border-cash hover:border-cash")}>
@@ -66,13 +66,13 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
-          {game.playerSearch && (
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          {game?.playerSearch && (
           <button onClick={() => setPanel("search")} className="grid size-11 place-items-center" aria-label="Find a player">
             <SearchIcon className="size-5" />
           </button>
           )}
-          <button onClick={() => setPanel("menu")} className="-mr-2 grid size-11 place-items-center md:hidden" aria-label="Open menu">
+          <button onClick={() => setPanel("menu")} className="-mr-2 grid size-11 place-items-center lg:hidden" aria-label="Open menu">
             <Menu className="size-6" />
           </button>
         </div>
@@ -87,14 +87,14 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
         </div>
         {panel === "search" && (
           <div className="mx-auto max-w-2xl px-4 pt-[10vh]">
-            {game.id === "valorant" ? <PlayerLookup autoFocus onNavigate={() => setPanel(null)} /> : <Search autoFocus onNavigate={() => setPanel(null)} />}
+            {game?.id === "valorant" ? <PlayerLookup autoFocus onNavigate={() => setPanel(null)} /> : <Search autoFocus onNavigate={() => setPanel(null)} />}
           </div>
         )}
         {panel === "menu" && (
           <div className="wrap pt-6">
           <nav aria-label="Game" className="grid grid-cols-2">
             {GAMES.map((g) => (
-              <Link key={g.id} href={g.home} onClick={() => setPanel(null)} aria-current={g.id === game.id ? "true" : undefined} className={cn("py-3 text-center font-bold", g.id === game.id ? "bg-white text-ink" : "bg-ink-soft")}>{g.name}</Link>
+              <Link key={g.id} href={g.home} onClick={() => setPanel(null)} aria-current={g.id === game?.id ? "true" : undefined} className={cn("py-3 text-center font-bold", g.id === game?.id ? "bg-white text-ink" : "bg-ink-soft")}>{g.name}</Link>
             ))}
           </nav>
           <nav aria-label="Menu" className="flex flex-col gap-3 pt-8">

@@ -9,7 +9,8 @@ export function HitMap({ portrait, head, body, legs }: { portrait: string; head:
   const most = Math.max(...rows.map((r) => r.pct));
   const mask = cutout(portrait, "auto 100%", "46% 50%");
   return (
-    <div className="relative mt-8 h-[520px]">
+    // Everything inside is placed in percent, so the height is set here rather than left to a class.
+    <div className="relative mt-8" style={{ height: "clamp(380px, 28vw, 540px)" }}>
       <div aria-hidden className="absolute inset-y-0 left-0 w-[58%]" style={mask}>
         <div className="absolute inset-0 bg-white/15" />
         {rows.map((r) => <div key={r.name} className="absolute inset-x-0 bg-cash" style={{ top: `${r.top}%`, height: `${r.end - r.top}%`, opacity: 0.18 + 0.82 * (r.pct / most) }} />)}

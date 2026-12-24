@@ -68,14 +68,14 @@ export default function Player({ params }: Props) {
       </section>
 
       <section className="bg-ink">
-        <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-24">
+        <div className="wrap grid grid-cols-1 gap-16 py-16 md:py-24 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-24">
           <Reveal>
             <h2 className="d text-[clamp(2rem,4.4vw,5rem)]">Agents</h2>
             <ul className="mt-8 flex flex-col gap-2">
               {p.agents.map(({ agent, line }, i) => (
-                <li key={agent.id} data-draw className={`relative flex items-center gap-5 overflow-hidden bg-white/[.06] pr-5 ${i ? "h-24" : "h-44"}`}>
-                  <span className={`relative h-full shrink-0 ${i ? "w-24" : "w-56"}`}><Image src={i ? agent.icon : agent.portrait} alt="" fill sizes="240px" className={i ? "object-cover" : "origin-top scale-[2.1] object-contain object-top"} /></span>
-                  <span className="min-w-0 flex-1"><span className={`d block ${i ? "text-2xl" : "text-5xl"}`}>{agent.name}</span><span className="text-haze">{line.games} games</span></span>
+                <li key={agent.id} data-draw className={`relative flex items-center gap-3 overflow-hidden bg-white/[.06] pr-3 md:gap-5 md:pr-5 ${i ? "h-24" : "h-44"}`}>
+                  <span className={`relative h-full shrink-0 ${i ? "w-20 md:w-24" : "w-28 md:w-56"}`}><Image unoptimized src={i ? agent.icon : agent.portrait} alt="" fill sizes="240px" className={i ? "object-cover" : "origin-top scale-[2.1] object-contain object-top"} /></span>
+                  <span className="min-w-0 flex-1"><span className={`d block ${i ? "text-xl md:text-2xl" : "text-2xl md:text-5xl"}`}>{agent.name}</span><span className="text-haze">{line.games} games</span></span>
                   <Cell v={`${winRate(line).toFixed(0)}%`} k="wins" /><Cell v={kd(line).toFixed(2)} k="K/D" /><Cell v={acs(line).toFixed(0)} k="score" hide />
                 </li>
               ))}
@@ -93,7 +93,7 @@ export default function Player({ params }: Props) {
         <ul className="grid sm:grid-cols-2 lg:flex lg:h-[420px]">
           {p.maps.map(({ map, line }) => (
             <li key={map.id} className="group relative flex h-52 items-end overflow-hidden p-5 transition-[flex-grow] duration-500 lg:h-full lg:flex-1 lg:hover:grow-[1.8]">
-              <Image src={map.splash} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover brightness-[.55] transition duration-500 group-hover:brightness-90" />
+              <Image unoptimized src={map.splash} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover brightness-[.55] transition duration-500 group-hover:brightness-90" />
               <span className="relative [text-shadow:0_2px_14px_rgba(0,0,0,.8)]"><span className="d block text-6xl [font-stretch:88%]">{winRate(line).toFixed(0)}%</span><span className="mt-2 block text-xl font-bold">{map.name}</span><span>{line.wins} of {line.games} won</span></span>
             </li>
           ))}
@@ -101,7 +101,7 @@ export default function Player({ params }: Props) {
       </section>
 
       <section className="bg-studio">
-        <Reveal className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.6fr]">
+        <Reveal className="wrap grid gap-10 py-16 md:py-24 grid-cols-1 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="d text-[clamp(2rem,4.4vw,5rem)]">Kills by gun</h2>
           <ul className="flex flex-col gap-4">
             {p.guns.slice(0, 6).map((g) => (
@@ -136,5 +136,5 @@ export default function Player({ params }: Props) {
 }
 
 function Cell({ v, k, hide = false }: { v: string; k: string; hide?: boolean }) {
-  return <span className={`w-16 shrink-0 text-right md:w-24 ${hide ? "hidden md:block" : ""}`}><span className="d block text-2xl [font-stretch:88%] md:text-4xl">{v}</span><span className="text-sm text-haze">{k}</span></span>;
+  return <span className={`w-14 shrink-0 text-right md:w-24 ${hide ? "hidden md:block" : ""}`}><span className="d block text-2xl [font-stretch:88%] md:text-4xl">{v}</span><span className="text-sm text-haze">{k}</span></span>;
 }

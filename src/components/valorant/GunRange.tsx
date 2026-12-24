@@ -9,7 +9,7 @@ import { cutout, hit, shotsToKill, timeToKill, bandAt, type Agent, type Gun, typ
 
 const CATEGORIES = [["Sidearm", "Sidearms"], ["SMG", "SMGs"], ["Shotgun", "Shotguns"], ["Rifle", "Rifles"], ["Sniper", "Snipers"], ["Heavy", "Machine guns"]] as const;
 const ARMOUR = [{ hp: 100, name: "No armour", short: "None" }, { hp: 125, name: "Light armour", short: "Light" }, { hp: 150, name: "Heavy armour", short: "Heavy" }];
-const RANGE = "https://media.valorant-api.com/maps/ee613ee9-28b7-4beb-9666-08db13bb2244/splash.png";
+const RANGE = "/valorant/maps/range.webp";
 /** Where KAY/O's head, body and legs start and end in his artwork, from the top. */
 const BANDS: Record<Zone, [number, number]> = { head: [8, 20], body: [20, 52], legs: [52, 99] };
 const fmt = (n: number) => String(Math.round(n * 10) / 10);
@@ -92,7 +92,7 @@ export function GunRange({ guns, target }: { guns: Gun[]; target: Agent }) {
         <div ref={scene} onPointerDown={press} onPointerMove={(e) => { aim.current = { x: e.clientX, y: e.clientY }; }}
           className="relative h-[62svh] cursor-crosshair touch-manipulation select-none overflow-hidden lg:h-auto">
           {/* The practice range, pushed into one ink-and-red duotone so the target reads */}
-          <Image src={RANGE} alt="" fill priority sizes="100vw" className="object-cover object-[50%_60%] grayscale" />
+          <Image unoptimized src={RANGE} alt="" fill priority sizes="100vw" className="object-cover object-[50%_60%] grayscale" />
           <div aria-hidden className="absolute inset-0 bg-[#D3122B] mix-blend-multiply" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#120E22] via-[#120E22]/25 to-[#120E22]/70" />
 
@@ -105,10 +105,10 @@ export function GunRange({ guns, target }: { guns: Gun[]; target: Agent }) {
             </AnimatePresence>
           </div>
 
-          <motion.div className="pointer-events-none absolute left-[70%] h-[104%] origin-bottom" initial={false} animate={{ scale: near, bottom: `${-6 + (1 - near) * 44}%` }} transition={{ type: "spring", stiffness: 130, damping: 20 }} style={{ aspectRatio: "2048/1860", x: "-50%" }}>
+          <motion.div className="pointer-events-none absolute left-[64%] h-[76%] origin-bottom md:left-[70%] md:h-[104%]" initial={false} animate={{ scale: near, bottom: `${-6 + (1 - near) * 44}%` }} transition={{ type: "spring", stiffness: 130, damping: 20 }} style={{ aspectRatio: "2048/1860", x: "-50%" }}>
             <motion.div ref={dummy} className="absolute inset-0" initial={false} animate={result ? { rotate: 78, y: "12%", opacity: 0.25 } : { rotate: 0, y: 0, opacity: 1 }} transition={result ? { duration: 0.45, ease: "easeIn" } : { duration: 0.25 }} style={{ originY: 1 }}>
               <div data-dummy className="absolute inset-0">
-                <Image src={target.portrait} alt={`Practice target at ${metres} metres`} fill sizes="60vw" className="object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" draggable={false} />
+                <Image unoptimized decoding="sync" src={target.portrait} alt={`Practice target at ${metres} metres`} fill sizes="60vw" className="object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" draggable={false} />
                 <motion.div aria-hidden className="absolute inset-0 bg-cash opacity-60 mix-blend-hard-light" initial={false} animate={{ clipPath: `inset(${BANDS[zone][0]}% 0% ${100 - BANDS[zone][1]}% 0%)` }} transition={{ duration: 0.2 }} style={cutout(target.portrait)} />
               </div>
             </motion.div>

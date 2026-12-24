@@ -23,7 +23,7 @@ export const hsRate = (l: Line) => { const t = l.head + l.body + l.legs; return 
 export interface Played { id: string; at: number; map?: ValMap; agent?: Agent; tier: number; won: boolean; ours: number; theirs: number; line: Line; rounds: boolean[] }
 export interface Profile { total: Line; tier: number; agents: { agent: Agent; line: Line }[]; maps: { map: ValMap; line: Line }[]; guns: { name: string; icon: string; kills: number }[]; matches: Played[] }
 
-const agentBy = new Map(VALORANT.agents.map((a) => [uuidOf(a.portrait), a]));
+const agentBy = new Map(VALORANT.agents.map((a) => [uuidOf(a.icon), a]));
 const mapBy = new Map(VALORANT.maps.map((m) => [m.path, m]));
 const gunBy = new Map(VALORANT.weapons.map((w) => [uuidOf(w.icon), w]));
 

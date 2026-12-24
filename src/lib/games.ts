@@ -2,7 +2,7 @@ export interface Game { id: string; name: string; home: string; nav: { name: str
 
 export const GAMES: Game[] = [
   {
-    id: "the-finals", name: "THE FINALS", home: "/", playerSearch: true,
+    id: "the-finals", name: "THE FINALS", home: "/the-finals", playerSearch: true,
     nav: [
       { name: "Leaderboard", href: "/the-finals/leaderboards" },
       { name: "Classes", href: "/the-finals/classes" },
@@ -20,4 +20,5 @@ export const GAMES: Game[] = [
   },
 ];
 
-export const gameFor = (pathname: string) => GAMES.find((g) => g.home !== "/" && pathname.startsWith(g.home)) ?? GAMES[0];
+/** The front page belongs to no game. */
+export const gameFor = (pathname: string) => GAMES.find((g) => pathname.startsWith(g.home));

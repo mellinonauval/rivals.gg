@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, u
 import { cn } from "@/lib/utils";
 import { KineticText } from "@/components/motion/KineticText";
 import { css, tonesFor } from "@/lib/smoke";
-import { cutout, viaNext, type Agent } from "@/lib/valorant";
+import { cutout, type Agent } from "@/lib/valorant";
 import { Smoke } from "./Smoke";
 
 const ROLES = ["Duelist", "Initiator", "Controller", "Sentinel"];
@@ -20,6 +20,7 @@ export function AgentStage({ agents, start }: { agents: Agent[]; start: string }
   const stage = useRef<HTMLElement>(null);
   const roster = useRef<HTMLDivElement>(null);
   const from = useRef<[number, number]>([0.5, 0.1]);
+  const switched = useRef(false); // the first agent is simply there; only changes animate
   const a = agents.find((x) => x.id === id) ?? agents[0];
   const tones = tonesFor(a);
   const accent = css(tones[4]);
@@ -40,11 +41,12 @@ export function AgentStage({ agents, start }: { agents: Agent[]; start: string }
       const r = el.getBoundingClientRect(), s = stage.current.getBoundingClientRect();
       from.current = [(r.left + r.width / 2 - s.left) / s.width, 1 - (r.top - s.top) / s.height];
     }
+    switched.current = true;
     setId(next);
     window.history.replaceState(null, "", `/valorant?agent=${next}`);
   };
   // Fetch the big artwork while the pointer is still on its way to the click.
-  const warm = (x: Agent) => { new window.Image().src = viaNext(x.portrait, window.innerWidth * window.devicePixelRatio * (window.innerWidth <= 1024 ? 1.2 : 0.75), 90); };
+  const warm = (x: Agent) => { new window.Image().src = x.portrait; };
   const step = (d: number) => {
     const list = role ? agents.filter((x) => x.role === role) : agents;
     const next = list[(list.findIndex((x) => x.id === a.id) + d + list.length) % list.length];
@@ -84,7 +86,7 @@ export function AgentStage({ agents, start }: { agents: Agent[]; start: string }
             ))}
             <motion.div style={{ x: nearX, y: nearY }} className="absolute inset-0">
               <motion.div className="absolute inset-0" initial={still ? false : { x: "-30%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-                <Image src={a.portrait} alt="" fill priority quality={90} sizes="(max-width:1024px) 120vw, 75vw" className="object-contain" />
+                <Image unoptimized decoding="sync" src={a.portrait} alt="" fill priority quality={90} sizes="(max-width:1024px) 120vw, 75vw" className="object-contain" />
               </motion.div>
             </motion.div>
           </motion.div>
@@ -94,7 +96,7 @@ export function AgentStage({ agents, start }: { agents: Agent[]; start: string }
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]" style={{ background: `linear-gradient(to top, ${css(tones[0], 0.96)} 18%, ${css(tones[0], 0.55)} 52%, transparent)` }} />
 
       <div className="wrap relative mt-auto grid gap-x-10 gap-y-8 pb-6 lg:grid-cols-[minmax(0,430px)_1fr_minmax(0,430px)] lg:items-end">
-        <motion.div key={a.id} initial={still ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.5 }}>
+        <motion.div key={a.id} initial={still || !switched.current ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.5 }}>
           <p className="d inline-block -skew-x-[10deg] px-4 py-2 text-xl text-ink" style={{ background: accent }}><span className="inline-block skew-x-[10deg]">{a.role}</span></p>
           <p className="mt-4 text-lg leading-snug">{a.about}</p>
         </motion.div>

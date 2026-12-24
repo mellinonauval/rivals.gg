@@ -9,7 +9,7 @@ export function demoMatches(): RiotMatch[] {
   const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
   const between = (a: number, b: number) => a + rnd() * (b - a);
   const weighted = <T,>(list: [T, number][]) => { let r = rnd() * list.reduce((s, x) => s + x[1], 0); for (const [v, w] of list) if ((r -= w) <= 0) return v; return list[0][0]; };
-  const agent = (id: string) => uuidOf(VALORANT.agents.find((a) => a.id === id)!.portrait);
+  const agent = (id: string) => uuidOf(VALORANT.agents.find((a) => a.id === id)!.icon);
   const gun = (id: string) => uuidOf(VALORANT.weapons.find((w) => w.id === id)!.icon).toUpperCase();
   const pool = ["ascent", "haven", "lotus", "bind", "split", "sunset", "abyss"].map((id) => VALORANT.maps.find((m) => m.id === id)!);
   const start = Date.parse("2026-12-23T13:00:00Z");

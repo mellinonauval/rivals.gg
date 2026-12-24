@@ -1,10 +1,11 @@
 /**
- * Refreshes src/data/valorant.json from the community API at valorant-api.com.
+ * Refreshes src/data/valorant.json and the artwork in public/valorant from the community API at valorant-api.com.
  * Run after a VALORANT patch: npm run sync:valorant
  */
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 
 const API = "https://valorant-api.com/v1";
 const get = async (p) => {
@@ -12,6 +13,7 @@ const get = async (p) => {
   if (!res.ok) throw new Error(`${p}: HTTP ${res.status}`);
   return (await res.json()).data;
 };
+const slug = (x) => x.displayName.toLowerCase().replace(/[^a-z0-9]/g, "");
 const last = (s) => (s ? s.split("::").pop() : null);
 /** Descriptions carry the game's own colour tags, e.g. <debuffred>. */
 const plain = (s) => (s ?? "").replace(/<[^>]*>/g, "").replace(/\r/g, "").trim();
@@ -27,9 +29,9 @@ export async function sync(root = process.cwd()) {
     patch: version.branch.replace("release-", ""),
     synced: new Date().toISOString().slice(0, 10),
     agents: agents.map((a) => ({
-      id: a.displayName.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      id: slug(a),
       name: a.displayName, role: a.role?.displayName ?? "", about: plain(a.description),
-      portrait: a.fullPortrait, icon: a.displayIcon, art: a.background,
+      portrait: `/valorant/agents/${slug(a)}.webp`, icon: a.displayIcon,
       colors: (a.backgroundGradientColors ?? []).map((c) => `#${c.slice(0, 6)}`),
       abilities: a.abilities.filter((x) => x.displayIcon && x.slot !== "Passive")
         .map((x) => ({ slot: x.slot, name: x.displayName.trim(), about: plain(x.description), icon: x.displayIcon })),
@@ -42,13 +44,27 @@ export async function sync(root = process.cwd()) {
     })),
     maps: maps.filter((m) => m.displayIcon && m.tacticalDescription).map((m) => ({
       id: m.displayName.toLowerCase(), name: m.displayName, sites: m.tacticalDescription, about: m.narrativeDescription ?? "", coordinates: m.coordinates ?? "",
-      path: m.mapUrl, splash: m.splash, strip: m.listViewIconTall ?? m.splash, minimap: m.displayIcon,
+      path: m.mapUrl, splash: `/valorant/maps/${slug(m)}.webp`, strip: m.listViewIconTall ?? m.splash, minimap: m.displayIcon,
       callouts: (m.callouts ?? []).map((c) => ({
         name: c.regionName, area: c.superRegionName,
         x: round(c.location.y * m.xMultiplier + m.xScalarToAdd), y: round(c.location.x * m.yMultiplier + m.yScalarToAdd),
       })),
     })).sort((x, y) => x.name.localeCompare(y.name)),
   };
+  // The originals are 1 to 2 MB PNGs. Shrinking them here keeps the site quick.
+  const art = [
+    ...agents.map((a) => ["agents", slug(a), a.fullPortrait, 1600]),
+    ...maps.filter((m) => data.maps.some((x) => x.id === slug(m))).map((m) => ["maps", slug(m), m.splash, 1920]),
+    ["maps", "range", maps.find((m) => m.displayName === "The Range")?.splash, 1920],
+  ].filter(([, , url]) => url);
+  for (const [dir, name, url, width] of art) {
+    const out = path.join(root, "public", "valorant", dir);
+    await mkdir(out, { recursive: true });
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    await sharp(Buffer.from(await res.arrayBuffer())).resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(out, `${name}.webp`));
+  }
+
   const file = path.join(root, "src", "data", "valorant.json");
   await writeFile(file, JSON.stringify(data, null, 1));
   return { file, patch: data.patch, agents: data.agents.length, weapons: data.weapons.length, maps: data.maps.length };

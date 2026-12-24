@@ -23,6 +23,7 @@
     "react": "^18",
     "react-dom": "^18",
     "recharts": "^3.7.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.5.0",
     "three": "^0.169.0",
     "zustand": "^5.0.11"

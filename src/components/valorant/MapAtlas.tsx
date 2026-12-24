@@ -35,7 +35,7 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
           return (
             <button key={x.id} onClick={() => pick(x.id)} aria-pressed={on}
               className={cn("group relative h-56 w-40 shrink-0 snap-center overflow-hidden text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] md:h-full md:w-auto md:shrink md:basis-0 md:-skew-x-[6deg]", on ? "w-72 md:grow-[9]" : "md:grow md:hover:grow-[1.8]")}>
-              {on && <Image key="wide" src={x.splash} alt="" fill priority sizes="(max-width:768px) 80vw, 50vw" className="z-[1] object-cover md:skew-x-[6deg] md:scale-[1.12]" />}
+              {on && <Image unoptimized key="wide" src={x.splash} alt="" fill priority sizes="(max-width:768px) 80vw, 50vw" className="z-[1] object-cover md:skew-x-[6deg] md:scale-[1.12]" />}
               <Image unoptimized src={x.strip} alt="" fill className={cn("object-cover transition duration-700 md:skew-x-[6deg] md:scale-[1.35]", on ? "" : "brightness-50 saturate-50 group-hover:brightness-90 group-hover:saturate-100")} />
               <span className={cn("d absolute bottom-4 left-4 z-[2] whitespace-nowrap transition-all duration-500 md:bottom-6", on ? "text-4xl md:left-10 md:text-[clamp(3rem,5.6vw,6.8rem)] md:[font-stretch:120%]" : "text-2xl md:left-1/2 md:origin-left md:-rotate-90 md:text-[clamp(1.2rem,1.9vw,2.1rem)]", "[text-shadow:0_4px_24px_rgba(0,0,0,.55)]")}>{x.name}</span>
             </button>
@@ -45,7 +45,7 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
 
       <div className="relative isolate grid overflow-hidden bg-[#120E22] text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width - 0.5); py.set((e.clientY - r.top) / r.height - 0.5); }}>
-        <Image key={m.id + "bg"} src={m.splash} alt="" fill sizes="30vw" className="-z-10 scale-110 object-cover opacity-30 blur-2xl" />
+        <Image unoptimized key={m.id + "bg"} src={m.splash} alt="" fill sizes="30vw" className="-z-10 scale-110 object-cover opacity-30 blur-2xl" />
         <div className="bleed-l order-2 py-8 pr-4 md:py-14 lg:order-1">
           <KineticText key={m.id} as="h2" rest={100} className="d text-[clamp(2rem,3.4vw,4rem)]">{`${m.callouts.length} callouts`}</KineticText>
           <p className="mt-3 text-xl">{m.sites.replace(" Sites", " sites")} on {m.name}</p>

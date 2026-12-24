@@ -7,9 +7,8 @@
    "name": "Astra",
    "role": "Controller",
    "about": "Ghanaian Agent Astra harnesses the energies of the cosmos to reshape battlefields to her whim. With full command of her astral form and a talent for deep strategic foresight, she's always eons ahead of her enemy's next move.",
-   "portrait": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/fullportrait.png",
+   "portrait": "/valorant/agents/astra.webp",
    "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/background.png",
    "colors": [
     "#26146c",
     "#0f1923",
@@ -48,9 +47,8 @@
    "name": "Breach",
    "role": "Initiator",
    "about": "The bionic Swede Breach fires powerful, targeted kinetic blasts to aggressively clear a path through enemy ground. The damage and disruption he inflicts ensures no fight is ever fair.",
-   "portrait": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/fullportrait.png",
+   "portrait": "/valorant/agents/breach.webp",
    "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/background.png",
    "colors": [
     "#81331a",
     "#0f1923",
@@ -89,9 +87,8 @@
    "name": "Brimstone",
    "role": "Controller",
    "about": "Joining from the U.S.A., Brimstone's orbital arsenal ensures his squad always has the advantage. His ability to deliver utility precisely and safely make him the unmatched boots-on-the-ground commander.",
-   "portrait": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/fullportrait.png",
+   "portrait": "/valorant/agents/brimstone.webp",
    "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/background.png",
    "colors": [
     "#363c4f",
     "#0f1923",
@@ -130,9 +127,8 @@
    "name": "Chamber",
    "role": "Sentinel",
    "about": "Well-dressed and well-armed, French weapons designer Chamber expels aggressors with deadly precision. He leverages his custom arsenal to hold the line and pick off enemies from afar, with a contingency built for every plan.",
-   "portrait": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/fullportrait.png",
+   "portrait": "/valorant/agents/chamber.webp",
    "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/background.png",
    "colors": [
     "#20435b",
     "#0f1923",
@@ -171,9 +167,8 @@
    "name": "Clove",
    "role": "Controller",
    "about": "Scottish troublemaker Clove makes mischief for enemies in both the heat of combat and the cold of death. The young immortal keeps foes guessing, even from beyond the grave, their return to the living only ever a moment away.",
-   "portrait": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/fullportrait.png",
+   "portrait": "/valorant/agents/clove.webp",
    "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/background.png",
    "colors": [
     "#4b1d80",
     "#0f1923",
@@ -212,9 +207,8 @@
    "name": "Cypher",
    "role": "Sentinel",
    "about": "The Moroccan information broker, Cypher is a one-man surveillance network who keeps tabs on the enemy's every move. No secret is safe. No maneuver goes unseen. Cypher is always watching.",
-   "portrait": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/fullportrait.png",
+   "portrait": "/valorant/agents/cypher.webp",
    "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/background.png",
    "colors": [
     "#2f5078",
     "#0f1923",
@@ -253,9 +247,8 @@
    "name": "Deadlock",
    "role": "Sentinel",
    "about": "Norwegian operative Deadlock deploys an array of cutting-edge nanowire to secure the battlefield from even the most lethal assault. No one escapes her vigilant watch, nor survives her unyielding ferocity.",
-   "portrait": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/fullportrait.png",
+   "portrait": "/valorant/agents/deadlock.webp",
    "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/background.png",
    "colors": [
     "#425495",
     "#0f1923",
@@ -294,9 +287,8 @@
    "name": "Fade",
    "role": "Initiator",
    "about": "Turkish bounty hunter Fade unleashes the power of raw nightmare to seize enemy secrets. Attuned with terror itself, she hunts down targets and reveals their deepest fears - before crushing them in the dark.",
-   "portrait": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png",
+   "portrait": "/valorant/agents/fade.webp",
    "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/background.png",
    "colors": [
     "#1d2846",
     "#0f1923",
@@ -335,9 +327,8 @@
    "name": "Gekko",
    "role": "Initiator",
    "about": "Gekko the Angeleno leads a tight-knit crew of calamitous creatures. His buddies bound forward, scattering enemies out of the way, with Gekko chasing them down to regroup and go again.",
-   "portrait": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/fullportrait.png",
+   "portrait": "/valorant/agents/gekko.webp",
    "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/background.png",
    "colors": [
     "#371c5c",
     "#0f1923",
@@ -376,9 +367,8 @@
    "name": "Harbor",
    "role": "Controller",
    "about": "Hailing from India’s coast, Harbor storms the field wielding ancient technology with dominion over water. He unleashes frothing rapids and crushing waves to shield his allies, or pummel those that oppose him.",
-   "portrait": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/fullportrait.png",
+   "portrait": "/valorant/agents/harbor.webp",
    "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/background.png",
    "colors": [
     "#275146",
     "#0f1923",
@@ -417,9 +407,8 @@
    "name": "Hush",
    "role": "Duelist",
    "about": "Chinese operative Hush uses her telekinesis to close the most classified cases. Fighting with precision and finesse, she redirects her combat utility in midair to disrupt and displace the enemy team before suspending them helplessly for the killing blow.",
-   "portrait": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/fullportrait.png",
+   "portrait": "/valorant/agents/hush.webp",
    "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/background.png",
    "colors": [
     "#3d2c44",
     "#0f1923",
@@ -458,9 +447,8 @@
    "name": "Iso",
    "role": "Duelist",
    "about": "Chinese fixer for hire Iso falls into a flow state to dismantle the opposition. Reconfiguring ambient energy into bulletproof protection, he advances with focus towards his next duel to the death.",
-   "portrait": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/fullportrait.png",
+   "portrait": "/valorant/agents/iso.webp",
    "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/background.png",
    "colors": [
     "#30336e",
     "#0f1923",
@@ -499,9 +487,8 @@
    "name": "Jett",
    "role": "Duelist",
    "about": "Representing her home country of South Korea, Jett's agile and evasive fighting style lets her take risks no one else can. She runs circles around every skirmish, cutting enemies up before they even know what hit them.",
-   "portrait": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png",
+   "portrait": "/valorant/agents/jett.webp",
    "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/background.png",
    "colors": [
     "#25607a",
     "#0f1923",
@@ -540,9 +527,8 @@
    "name": "KAY/O",
    "role": "Initiator",
    "about": "KAY/O is a machine of war built for a single purpose: neutralizing radiants. His power to Suppress enemy abilities dismantles his opponents' capacity to fight back, securing him and his allies the ultimate edge.",
-   "portrait": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/fullportrait.png",
+   "portrait": "/valorant/agents/kayo.webp",
    "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/background.png",
    "colors": [
     "#1c2a69",
     "#0f1923",
@@ -581,9 +567,8 @@
    "name": "Killjoy",
    "role": "Sentinel",
    "about": "The genius of Germany, Killjoy effortlessly secures key battlefield positions with her arsenal of inventions. If their damage doesn't take her enemies out, the debuff her robots provide will make short work of them.",
-   "portrait": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/fullportrait.png",
+   "portrait": "/valorant/agents/killjoy.webp",
    "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/background.png",
    "colors": [
     "#522162",
     "#0f1923",
@@ -622,9 +607,8 @@
    "name": "Miks",
    "role": "Controller",
    "about": "Straight from Croatia, Miks takes the stage channeling pure sound energy. With his infectious passion and sonic powers, he rallies his squad to move as one as they set the tempo on the battlefield together.",
-   "portrait": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/fullportrait.png",
+   "portrait": "/valorant/agents/miks.webp",
    "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/background.png",
    "colors": [
     "#462b75",
     "#0f1923",
@@ -663,9 +647,8 @@
    "name": "Neon",
    "role": "Duelist",
    "about": "Filipino Agent Neon surges forward at shocking speeds, discharging bursts of bioelectric radiance as fast as her body generates it. She races ahead to catch enemies off guard then strikes them down quicker than lightning.",
-   "portrait": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/fullportrait.png",
+   "portrait": "/valorant/agents/neon.webp",
    "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/background.png",
    "colors": [
     "#413476",
     "#0f1923",
@@ -704,9 +687,8 @@
    "name": "Omen",
    "role": "Controller",
    "about": "A phantom of a memory, Omen hunts in the shadows. He renders enemies blind, teleports across the field, then lets paranoia take hold as his foe scrambles to uncover where he might strike next.",
-   "portrait": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png",
+   "portrait": "/valorant/agents/omen.webp",
    "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/background.png",
    "colors": [
     "#433178",
     "#0f1923",
@@ -745,9 +727,8 @@
    "name": "Phoenix",
    "role": "Duelist",
    "about": "Hailing from the U.K., Phoenix's star power shines through in his fighting style, igniting the battlefield with flash and flare. Whether he's got backup or not, he's rushing in to fight on his own terms.",
-   "portrait": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/fullportrait.png",
+   "portrait": "/valorant/agents/phoenix.webp",
    "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/background.png",
    "colors": [
     "#74321c",
     "#0f1923",
@@ -786,9 +767,8 @@
    "name": "Raze",
    "role": "Duelist",
    "about": "Raze explodes out of Brazil with her big personality and big guns. With her blunt-force-trauma playstyle, she excels at flushing entrenched enemies and clearing tight spaces with a generous dose of \"boom.\"",
-   "portrait": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png",
+   "portrait": "/valorant/agents/raze.webp",
    "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/background.png",
    "colors": [
     "#742e1e",
     "#0f1923",
@@ -827,9 +807,8 @@
    "name": "Reyna",
    "role": "Duelist",
    "about": "Forged in the heart of Mexico, Reyna dominates single combat, popping off with each kill she scores. Her capability is only limited by her raw skill, making her sharply dependent on performance.",
-   "portrait": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png",
+   "portrait": "/valorant/agents/reyna.webp",
    "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/background.png",
    "colors": [
     "#662d62",
     "#0f1923",
@@ -868,9 +847,8 @@
    "name": "Sage",
    "role": "Sentinel",
    "about": "The bastion of China, Sage creates safety for herself and her team wherever she goes. Able to revive fallen friends and stave off forceful assaults, she provides a calm center to a hellish battlefield.",
-   "portrait": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png",
+   "portrait": "/valorant/agents/sage.webp",
    "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/background.png",
    "colors": [
     "#1f5148",
     "#0f1923",
@@ -909,9 +887,8 @@
    "name": "Skye",
    "role": "Initiator",
    "about": "Hailing from Australia, Skye and her band of beasts trailblaze the way through hostile territory. With her creations hampering the enemy, and her power to heal others, the team is strongest and safest by Skye's side.",
-   "portrait": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/fullportrait.png",
+   "portrait": "/valorant/agents/skye.webp",
    "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/background.png",
    "colors": [
     "#436a51",
     "#0f1923",
@@ -950,9 +927,8 @@
    "name": "Sova",
    "role": "Initiator",
    "about": "Born from the eternal winter of Russia's tundra, Sova tracks, finds, and eliminates enemies with ruthless efficiency and precision. His custom bow and incredible scouting abilities ensure that even if you run, you cannot hide.",
-   "portrait": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/fullportrait.png",
+   "portrait": "/valorant/agents/sova.webp",
    "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/background.png",
    "colors": [
     "#355285",
     "#0f1923",
@@ -991,9 +967,8 @@
    "name": "Tejo",
    "role": "Initiator",
    "about": "A veteran intelligence consultant from Colombia, Tejo’s ballistic guidance system pressures the enemy to relinquish their ground - or their lives. His targeted strikes keep opponents off balance and under his heel.",
-   "portrait": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/fullportrait.png",
+   "portrait": "/valorant/agents/tejo.webp",
    "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/background.png",
    "colors": [
     "#80451b",
     "#0f1923",
@@ -1032,9 +1007,8 @@
    "name": "Veto",
    "role": "Sentinel",
    "about": "Empowered by an unstoppable DNA mutation, Senegalese enforcer Veto defies the rules of engagement by nullifying his opponent's powers and technology. On Veto's battlefield, gunplay is your only guarantee.",
-   "portrait": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/fullportrait.png",
+   "portrait": "/valorant/agents/veto.webp",
    "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/background.png",
    "colors": [
     "#1a5d65",
     "#0f1923",
@@ -1073,9 +1047,8 @@
    "name": "Viper",
    "role": "Controller",
    "about": "The American Chemist, Viper deploys an array of poisonous chemical devices to control the battlefield and choke the enemy's vision. If the toxins don't kill her prey, her mindgames surely will.",
-   "portrait": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/fullportrait.png",
+   "portrait": "/valorant/agents/viper.webp",
    "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/background.png",
    "colors": [
     "#1a5f46",
     "#0f1923",
@@ -1114,9 +1087,8 @@
    "name": "Vyse",
    "role": "Sentinel",
    "about": "Metallic mastermind Vyse unleashes liquid metal to isolate, trap, and disarm her enemies. Through cunning and manipulation, she forces all who oppose her to fear the battlefield itself.",
-   "portrait": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/fullportrait.png",
+   "portrait": "/valorant/agents/vyse.webp",
    "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/background.png",
    "colors": [
     "#492280",
     "#0f1923",
@@ -1155,9 +1127,8 @@
    "name": "Waylay",
    "role": "Duelist",
    "about": "Thailand's prismatic radiant Waylay transforms into light itself as she darts across the battlefield, striking down her targets through shards of light before flitting back to safety, all in the blink of an eye.",
-   "portrait": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/fullportrait.png",
+   "portrait": "/valorant/agents/waylay.webp",
    "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/background.png",
    "colors": [
     "#482e61",
     "#0f1923",
@@ -1196,9 +1167,8 @@
    "name": "Yoru",
    "role": "Duelist",
    "about": "Japanese native Yoru rips holes straight through reality to infiltrate enemy lines unseen. Using deception and aggression in equal measure, he gets the drop on each target before they know where to look.",
-   "portrait": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/fullportrait.png",
+   "portrait": "/valorant/agents/yoru.webp",
    "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png",
-   "art": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/background.png",
    "colors": [
     "#222b67",
     "#0f1923",
@@ -1788,7 +1758,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "70° 50' AJ\" N, 9° 00' VX\" W",
-   "splash": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/splash.png",
+   "splash": "/valorant/maps/abyss.webp",
    "minimap": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/displayicon.png",
    "callouts": [
     {
@@ -1939,7 +1909,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "45°26'BF'N,12°20'Q'E",
-   "splash": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+   "splash": "/valorant/maps/ascent.webp",
    "minimap": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png",
    "callouts": [
     {
@@ -2084,7 +2054,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "34°2'A'N,6°51'Z'W",
-   "splash": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png",
+   "splash": "/valorant/maps/bind.webp",
    "minimap": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/displayicon.png",
    "callouts": [
     {
@@ -2241,7 +2211,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "26°11'AG\"N 71°10'WY\"W",
-   "splash": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/splash.png",
+   "splash": "/valorant/maps/breeze.webp",
    "minimap": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/displayicon.png",
    "callouts": [
     {
@@ -2392,7 +2362,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "48° 38' FH\" N8, 1° 33' YV\" W8",
-   "splash": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/splash.png",
+   "splash": "/valorant/maps/corrode.webp",
    "minimap": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/displayicon.png",
    "callouts": [
     {
@@ -2531,7 +2501,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "35°48'BI\"N 106°08'YQ\"W",
-   "splash": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
+   "splash": "/valorant/maps/fracture.webp",
    "minimap": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
    "callouts": [
     {
@@ -2676,7 +2646,7 @@
    "sites": "A/B/C Sites",
    "about": "",
    "coordinates": "27°28'A'N,89°38'WZ'E",
-   "splash": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
+   "splash": "/valorant/maps/haven.webp",
    "minimap": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
    "callouts": [
     {
@@ -2815,7 +2785,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "76°44' A\"N 149°30' Z\"E",
-   "splash": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/splash.png",
+   "splash": "/valorant/maps/icebox.webp",
    "minimap": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/displayicon.png",
    "callouts": [
     {
@@ -2978,7 +2948,7 @@
    "sites": "A/B/C Sites",
    "about": "",
    "coordinates": "14°07'AD.4\"N8 74°53'XY\"E8",
-   "splash": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
+   "splash": "/valorant/maps/lotus.webp",
    "minimap": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
    "callouts": [
     {
@@ -3159,7 +3129,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "38°42'ED\"N8 9°08'XS\"W8",
-   "splash": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
+   "splash": "/valorant/maps/pearl.webp",
    "minimap": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
    "callouts": [
     {
@@ -3328,7 +3298,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "35°41'CD'N,139°41'WX'E",
-   "splash": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
+   "splash": "/valorant/maps/split.webp",
    "minimap": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
    "callouts": [
     {
@@ -3485,7 +3455,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "29° 18' FC\" N, 110° 25' ZQ\" E",
-   "splash": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/splash.png",
+   "splash": "/valorant/maps/summit.webp",
    "minimap": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/displayicon.png",
    "callouts": [
     {
@@ -3642,7 +3612,7 @@
    "sites": "A/B Sites",
    "about": "",
    "coordinates": "34° 2′ C″ N, 118° 12′ YT″ W",
-   "splash": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
+   "splash": "/valorant/maps/sunset.webp",
    "minimap": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
    "callouts": [
     {

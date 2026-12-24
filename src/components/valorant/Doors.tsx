@@ -28,7 +28,7 @@ export function Doors({ guns, maps }: { guns: Gun[]; maps: ValMap[] }) {
         <div className="wrap relative py-16 md:py-24">
           <h2 className="d text-[clamp(3rem,12vw,15rem)] leading-[.86] transition-[font-stretch] duration-500 [font-stretch:105%] group-hover:[font-stretch:140%]">Weapons</h2>
           <p className="mt-6 max-w-[34ch] text-xl md:text-2xl">Pick a gun, move the target, pull the trigger. See how many hits it takes and how fast.</p>
-          <div aria-hidden className="mt-12 flex flex-col gap-6 md:-mt-24">
+          <div aria-hidden className="mt-12 flex flex-col gap-6 md:mt-6">
             {guns.map((g, i) => (
               <Image key={g.id} data-gun src={g.icon} alt="" width={840} height={256} quality={90} className={`h-auto w-[78%] max-w-[760px] drop-shadow-[0_18px_24px_rgba(40,0,10,.5)] brightness-0 invert ${i % 2 ? "self-end" : "self-start md:ml-[24%]"}`} />
             ))}
