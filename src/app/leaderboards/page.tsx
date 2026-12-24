@@ -1,135 +1,134 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { Unavailable } from "@/components/site/Unavailable";
+import { CURRENT_SEASON, RUBY_SPOTS, SEASONS, getBoard, hasRuby, num, playerHref, scoreOf, splitName } from "@/lib/finals";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Loader2, TrendingUp } from "lucide-react";
-import { getLeaderboards } from "@/lib/api/leaderboards";
-import { type Player } from "@/lib/api/players";
-import { GlowingBorder } from "@/components/ui/GlowingBorder";
-import { PlayerCard } from "@/components/ui/PlayerCard";
+export const metadata: Metadata = {
+  title: "Leaderboard",
+  description: "The top 10,000 contestants in THE FINALS for every season so far.",
+};
 
-export default function Leaderboards() {
-    const [players, setPlayers] = useState<Player[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+const PER_PAGE = 50;
 
-    useEffect(() => {
-        async function load() {
-            const data = await getLeaderboards();
-            setPlayers(data);
-            setIsLoading(false);
-        }
-        load();
-    }, []);
+export default async function Leaderboards({ searchParams }: { searchParams: { season?: string; q?: string; page?: string } }) {
+  const asked = Number(searchParams.season);
+  const season = SEASONS.includes(asked) ? asked : CURRENT_SEASON;
+  const q = (searchParams.q ?? "").trim().slice(0, 40);
+  const page = Math.max(1, Math.floor(Number(searchParams.page)) || 1);
 
-    if (isLoading) {
-        return (
-            <div className="flex-1 flex items-center justify-center min-h-[50vh]">
-                <Loader2 className="w-12 h-12 text-neon-yellow animate-spin" />
+  const [board, ruby] = await Promise.all([
+    getBoard(season, { limit: PER_PAGE, offset: (page - 1) * PER_PAGE, name: q || undefined }),
+    hasRuby(season) ? getBoard(season, { limit: 1, offset: RUBY_SPOTS - 1 }) : null,
+  ]);
+  const rows = board?.data ?? [];
+  const pages = Math.max(1, Math.ceil((board?.count ?? 0) / PER_PAGE));
+  const cutoff = ruby?.data[0]?.rankScore;
+  const live = season === CURRENT_SEASON;
+  const scored = rows.some((e) => scoreOf(e) !== undefined);
+  const podium = page === 1 && !q;
+
+  const href = (next: { season?: number; page?: number }) => {
+    const p = new URLSearchParams();
+    const s = next.season ?? season;
+    if (s !== CURRENT_SEASON) p.set("season", String(s));
+    if (q) p.set("q", q);
+    if ((next.page ?? 1) > 1) p.set("page", String(next.page));
+    const qs = p.toString();
+    return qs ? `/leaderboards?${qs}` : "/leaderboards";
+  };
+
+  return (
+    <>
+      <div className="bg-studio text-white">
+        <div className="wrap pb-0 pt-12 md:pt-20">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <h1 className="d text-[clamp(2.2rem,7vw,6.5rem)] [font-stretch:130%]">Leaderboard</h1>
+              <p className="mt-4 text-lg">
+                {live ? `Season ${season}, live.` : `Season ${season}, final standings.`}
+                {cutoff ? ` Ruby ${live ? "takes" : "took"} ${num(cutoff)}.` : ""}
+              </p>
             </div>
-        );
-    }
-
-    const top3 = players.slice(0, 3);
-    const rest = players.slice(3);
-
-    return (
-        <div className="container mx-auto px-4 py-6 md:py-8">
-            <div className="mb-8 md:mb-12 text-center md:text-left">
-                <h1 className="font-orbitron font-black text-2xl sm:text-4xl md:text-6xl uppercase tracking-widest text-white mb-2">
-                    Global <span className="text-neon-yellow">Rankings</span>
-                </h1>
-                <p className="font-rajdhani text-white/50 text-base md:text-xl tracking-wider uppercase">
-                    Season 3 • Top Operators Worldwide
-                </p>
-            </div>
-
-            {/* Top 3 Spotlight */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-16 items-end">
-                {/* #2 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="order-2 sm:order-1 sm:h-[90%]">
-                    <TopPlayerCard player={top3[1]} rank={2} color="yellow" />
-                </motion.div>
-                {/* #1 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="order-1 sm:order-2 sm:z-10 sm:-translate-y-4">
-                    <TopPlayerCard player={top3[0]} rank={1} color="red" />
-                </motion.div>
-                {/* #3 */}
-                <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 }} className="order-3 sm:h-[85%]">
-                    <TopPlayerCard player={top3[2]} rank={3} color="yellow" />
-                </motion.div>
-            </div>
-
-            {/* Leaderboard Table */}
-            <div className="space-y-3 max-w-5xl mx-auto">
-                {/* Desktop Header */}
-                <div className="hidden md:flex items-center px-4 py-2 font-rajdhani text-white/50 uppercase tracking-widest text-sm border-b border-white/10">
-                    <div className="w-16">Rank</div>
-                    <div className="flex-1">Player</div>
-                    <div className="w-24 text-right">K/D</div>
-                    <div className="w-28 text-right flex items-center justify-end gap-1 text-neon-yellow cursor-pointer">
-                        Win Rate <TrendingUp className="w-4 h-4" />
-                    </div>
-                    <div className="w-24 text-right">Matches</div>
-                </div>
-
-                {rest.map((p, idx) => (
-                    <motion.div
-                        key={p.id}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.5 }}
-                        transition={{ delay: 0.04 * Math.min(idx, 6) }}
-                        className="flex items-center group relative border border-white/5 bg-deep-panel/30 hover:bg-white/5 transition-colors"
-                    >
-                        {/* Rank */}
-                        <div className="w-10 md:w-16 shrink-0 flex justify-center py-2 font-orbitron font-bold text-white/30 text-base md:text-xl">
-                            #{idx + 4}
-                        </div>
-
-                        {/* Player info */}
-                        <div className="flex-1 min-w-0 py-2">
-                            <PlayerCard player={p} />
-                        </div>
-
-                        {/* Stats (hidden on small mobile) */}
-                        <div className="hidden sm:flex items-center gap-2 md:gap-0 pr-4">
-                            <div className="w-16 md:w-24 text-right font-orbitron font-bold text-sm text-white/70">{p.stats.kd}</div>
-                            <div className="w-20 md:w-28 text-right font-orbitron font-bold text-sm text-neon-yellow">{p.stats.winRate}%</div>
-                            <div className="hidden md:block w-24 text-right font-rajdhani text-sm text-white/50">{p.stats.matches.toLocaleString()}</div>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
+            <form action="/leaderboards" className="flex w-full max-w-md">
+              {!live && <input type="hidden" name="season" value={season} />}
+              <label htmlFor="q" className="sr-only">Filter by name</label>
+              <input id="q" name="q" defaultValue={q} placeholder={`Name in Season ${season}`} className="h-14 min-w-0 flex-1 bg-white px-4 text-ink placeholder:text-mute" />
+              <button className="h-14 bg-ink px-6 font-semibold hover:bg-cash hover:text-ink">Filter</button>
+            </form>
+          </div>
+          <nav aria-label="Season" className="-mx-4 mt-10 flex overflow-x-auto px-4 md:mx-0 md:px-0">
+            {SEASONS.map((s) => (
+              <Link key={s} href={href({ season: s })} aria-current={s === season ? "page" : undefined}
+                className={cn("d min-w-14 shrink-0 px-3 py-4 text-center text-xl md:flex-1", s === season ? "bg-paper text-ink" : "hover:bg-studio-deep")}>
+                <span className="sr-only">Season </span>{s}
+              </Link>
+            ))}
+          </nav>
         </div>
-    );
-}
+      </div>
 
-function TopPlayerCard({ player, rank, color }: { player: Player, rank: number, color: "red" | "yellow" }) {
-    if (!player) return null;
-    return (
-        <GlowingBorder color={color} angles="all" className="w-full h-full flex flex-col p-4 md:p-6 items-center text-center relative overflow-hidden">
-            {/* Large background rank */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-orbitron font-black text-[100px] md:text-[200px] opacity-5 select-none text-white pointer-events-none">
-                {rank}
+      {!board ? <Unavailable /> : (
+        <div className="on-paper wrap pb-24 pt-8">
+          {!rows.length ? (
+            <div className="py-16">
+              <h2 className="h2">No match for “{q}”</h2>
+              <p className="mt-4 text-mute">They may have missed the top 10,000 in Season {season}. <Link href={`/leaderboards${live ? "" : `?season=${season}`}`} className="link text-ink">Clear the filter</Link> or pick another season.</p>
             </div>
-
-            <div className={`w-10 h-10 md:w-12 md:h-12 clip-angled mb-4 md:mb-6 flex items-center justify-center font-orbitron font-black text-xl md:text-2xl ${color === 'red' ? 'bg-neon-red text-black' : 'bg-neon-yellow text-black'}`}>
-                #{rank}
-            </div>
-
-            <h3 className="font-orbitron font-bold text-lg md:text-2xl tracking-wider mb-1 text-white">{player.name}</h3>
-            <span className="font-rajdhani uppercase text-xs md:text-sm tracking-widest text-white/50 mb-4 md:mb-6">{player.rank} • {player.region}</span>
-
-            <div className="w-full grid grid-cols-2 gap-2 mt-auto">
-                <div className="bg-black/40 p-2 clip-angled-tl border border-white/5">
-                    <span className="block text-[10px] md:text-xs text-white/50 uppercase font-rajdhani">Win Rate</span>
-                    <span className={`font-orbitron font-bold text-sm md:text-base ${color === 'red' ? 'text-neon-red' : 'text-neon-yellow'}`}>{player.stats.winRate}%</span>
-                </div>
-                <div className="bg-black/40 p-2 clip-angled-br border border-white/5">
-                    <span className="block text-[10px] md:text-xs text-white/50 uppercase font-rajdhani">K/D</span>
-                    <span className={`font-orbitron font-bold text-sm md:text-base ${color === 'red' ? 'text-neon-red' : 'text-neon-yellow'}`}>{player.stats.kd}</span>
-                </div>
-            </div>
-        </GlowingBorder>
-    );
+          ) : (
+            <table className="w-full table-fixed border-collapse text-left">
+              <caption className="sr-only">Season {season} ranked leaderboard, page {page} of {pages}</caption>
+              <thead className="text-sm text-mute">
+                <tr className="border-b-2 border-ink">
+                  <th className="w-16 py-3 font-medium md:w-24">Rank</th>
+                  <th className="py-3 font-medium">Player</th>
+                  <th className="hidden w-32 py-3 font-medium md:table-cell">Club</th>
+                  <th className="hidden w-36 py-3 font-medium sm:table-cell">League</th>
+                  {live && <th className="w-16 py-3 text-right font-medium md:w-28"><abbr title="Places gained or lost in 24 hours" className="no-underline">24h</abbr></th>}
+                  {scored && <th className="w-[84px] py-3 text-right font-medium md:w-32">{season === 1 ? "Fame" : "Score"}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((e) => {
+                  const { name, tag } = splitName(e.name);
+                  const big = podium && e.rank <= 3;
+                  const change = e.change ?? 0;
+                  return (
+                    <tr key={e.rank + e.name} className={cn("relative border-b border-paper-dim hover:bg-cash", !q && hasRuby(season) && e.rank === RUBY_SPOTS && "border-b-[5px] border-studio")}>
+                      <td className={cn("d py-3 [font-stretch:75%]", big ? "text-3xl md:text-5xl" : "text-lg md:text-xl")}>{num(e.rank)}</td>
+                      <td className="py-3 pr-3">
+                        <Link href={playerHref(e.name)} className="block truncate after:absolute after:inset-0">
+                          <span className={big ? "d text-xl [font-stretch:75%] sm:text-2xl md:text-5xl md:[font-stretch:125%]" : "text-lg font-semibold"}>{name}</span>
+                          <span className="ml-1 hidden text-sm text-mute md:inline">{tag}</span>
+                        </Link>
+                      </td>
+                      <td className="hidden truncate py-3 md:table-cell">{e.clubTag}</td>
+                      <td className="hidden py-3 sm:table-cell">{e.league}</td>
+                      {live && (
+                        <td className="py-3 text-right">
+                          {change === 0 ? <span className="text-mute">same</span> : (
+                            <span className={change > 0 ? "font-semibold" : "text-mute"}>
+                              <span aria-hidden>{change > 0 ? "▲" : "▼"} </span><span className="sr-only">{change > 0 ? "up" : "down"} </span>{num(Math.abs(change))}
+                            </span>
+                          )}
+                        </td>
+                      )}
+                      {scored && <td className="d py-3 text-right text-lg [font-stretch:80%] md:text-xl">{num(scoreOf(e) ?? 0)}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+          {pages > 1 && rows.length > 0 && (
+            <nav aria-label="Pages" className="mt-10 flex items-center justify-between gap-4">
+              {page > 1 ? <Link href={href({ page: page - 1 })} className="bg-ink px-6 py-3 font-semibold text-white hover:bg-studio">Previous {PER_PAGE}</Link> : <span />}
+              <span className="text-center text-mute">Page {page} of {pages}</span>
+              {page < pages ? <Link href={href({ page: page + 1 })} className="bg-ink px-6 py-3 font-semibold text-white hover:bg-studio">Next {PER_PAGE}</Link> : <span />}
+            </nav>
+          )}
+        </div>
+      )}
+    </>
+  );
 }

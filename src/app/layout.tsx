@@ -1,52 +1,39 @@
-import type { Metadata } from "next";
-import { Rajdhani, Inter, Orbitron } from "next/font/google";
-import { Header } from "@/components/layout/Header";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const rajdhani = Rajdhani({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-rajdhani"
+const display = localFont({
+  src: "./fonts/Anybody.woff2",
+  variable: "--font-display",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
 });
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  variable: "--font-orbitron"
+const body = localFont({
+  src: "./fonts/FamiljenGrotesk.woff2",
+  variable: "--font-body",
+  weight: "400 700",
 });
 
 export const metadata: Metadata = {
-  title: "RIVALS.GG | The Finals Esports Analytics",
-  description: "Premium esports analytics command center for The Finals.",
+  title: { default: "rivals.gg: ranks for THE FINALS", template: "%s | rivals.gg" },
+  description:
+    "Look up any ranked contestant in THE FINALS, follow the race for Ruby and see twelve seasons of leaderboards.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#E5142D" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${rajdhani.variable} ${orbitron.variable} dark`}>
-      <body className="font-rajdhani bg-deep-black text-white antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-neon-yellow selection:text-black">
-        <div className="fixed inset-0 pointer-events-none z-0">
-          {/* Atmospheric vignette with subtle orange tint at edge */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-deep-black/50 to-deep-black/90" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(255,106,0,0.04)_0%,_transparent_70%)]" />
-        </div>
-
-        {/* Navigation Wrapper */}
-        <div className="relative z-50">
-          <Header />
-        </div>
-
-        {/* Main Content Area */}
-        <main className="relative z-10 flex-grow flex flex-col">
-          {children}
-        </main>
-
-        {/* Static scanline overlay for broadcast feel — no animation to avoid constant repaints */}
-        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden mix-blend-overlay opacity-[0.06]">
-          <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px]" />
-        </div>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <a href="#main" className="sr-only z-[100] bg-cash p-3 text-ink focus:not-sr-only focus:fixed">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

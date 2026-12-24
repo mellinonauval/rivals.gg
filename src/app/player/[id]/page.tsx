@@ -1,146 +1,122 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CareerChart } from "@/components/player/CareerChart";
+import { Search } from "@/components/site/Search";
+import { Unavailable } from "@/components/site/Unavailable";
+import { CURRENT_SEASON, decodeName, getBoard, getCareer, num, playerHref, scoreOf, splitName } from "@/lib/finals";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
-import { getPlayer, type Player } from "@/lib/api/players";
-import { StatCard } from "@/components/ui/StatCard";
-import { GlowingBorder } from "@/components/ui/GlowingBorder";
-import { PerformanceChart } from "@/components/player/PerformanceChart";
-import { ClassUsageChart } from "@/components/player/ClassUsageChart";
-import { MatchHistory } from "@/components/player/MatchHistory";
+export const revalidate = 600;
 
-export default function PlayerProfile() {
-    const params = useParams();
-    const id = params.id as string;
+interface Props { params: { id: string } }
 
-    const [player, setPlayer] = useState<Player | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+export function generateMetadata({ params }: Props): Metadata {
+  const { name } = splitName(decodeName(params.id));
+  return { title: name, description: `${name}'s rank in every season of THE FINALS.` };
+}
 
-    useEffect(() => {
-        async function loadPlayer() {
-            setIsLoading(true);
-            const data = await getPlayer(id);
-            setPlayer(data);
-            setIsLoading(false);
-        }
-        loadPlayer();
-    }, [id]);
+export default async function Player({ params }: Props) {
+  const full = decodeName(params.id);
+  const career = await getCareer(full);
+  if (!career) return <Unavailable />;
 
-    if (isLoading) {
-        return (
-            <div className="flex-1 flex items-center justify-center min-h-[50vh]">
-                <Loader2 className="w-12 h-12 text-neon-yellow animate-spin" />
-            </div>
-        );
-    }
-
-    if (!player) {
-        return (
-            <div className="flex-1 flex flex-col items-center justify-center min-h-[50vh] text-center px-4">
-                <h1 className="font-orbitron font-bold text-3xl md:text-4xl text-neon-red mb-4">TARGET LOST</h1>
-                <p className="font-rajdhani text-white/50 text-lg md:text-xl">Could not retrieve operator data for ID: {id}</p>
-            </div>
-        );
-    }
-
-    const isHighRank = player.rank === "RUBY" || player.rank === "DIAMOND";
-    const themeColor = isHighRank ? "red" : "yellow";
-
+  const played = career.filter((c) => c.entry);
+  if (!played.length) {
     return (
-        <div className="container mx-auto px-4 py-6 md:py-8">
-            {/* Player Header Banner */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="relative w-full h-36 sm:h-48 md:h-64 mb-14 sm:mb-16 md:mb-20"
-            >
-                <GlowingBorder color={themeColor} angles="all" className="w-full h-full">
-                    {/* Background */}
-                    <div className="absolute inset-0 overflow-hidden">
-                        <div className="absolute inset-0 bg-deep-black/60 mix-blend-multiply z-10" />
-                        <div className={`absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] ${themeColor === 'red' ? 'from-neon-red via-deep-black to-deep-black' : 'from-neon-yellow via-deep-black to-deep-black'} z-0`} />
-                        <div className="w-full h-full bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:20px_20px]" />
-                    </div>
-
-                    <div className="relative z-20 h-full flex items-end p-4 md:p-10">
-                        {/* Avatar */}
-                        <div className="absolute -bottom-8 sm:-bottom-10 md:-bottom-12 left-4 md:left-10 w-16 h-16 sm:w-20 sm:h-20 md:w-32 md:h-32 bg-deep-panel border-2 border-white/20 clip-angled-tl flex items-center justify-center shadow-2xl shrink-0">
-                            <span className="font-orbitron text-2xl md:text-3xl text-white/20 font-bold">{player.name.charAt(0)}</span>
-                        </div>
-
-                        <div className="ml-20 sm:ml-24 md:ml-40 flex flex-col sm:flex-row sm:items-end justify-between w-full gap-2">
-                            <div>
-                                <h1 className="font-orbitron font-black text-xl sm:text-3xl md:text-5xl tracking-wider text-white mb-1 md:mb-2">
-                                    {player.name}
-                                </h1>
-                                <div className="flex gap-2 items-center flex-wrap">
-                                    <span className={`px-2 py-0.5 font-rajdhani text-xs font-bold uppercase tracking-widest clip-angled-br ${themeColor === 'red' ? 'bg-neon-red text-black' : 'bg-neon-yellow text-black'}`}>
-                                        {player.rank}
-                                    </span>
-                                    <span className="text-white/50 font-rajdhani uppercase tracking-widest text-xs border border-white/20 px-2 py-0.5">
-                                        {player.region}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="hidden sm:flex items-center gap-2 text-white/50 font-rajdhani uppercase text-xs tracking-widest">
-                                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse-glow" />
-                                <span>Status: Active</span>
-                            </div>
-                        </div>
-                    </div>
-                </GlowingBorder>
-            </motion.div>
-
-            {/* Core Stats Grid */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12"
-            >
-                <StatCard label="K/D Ratio" value={player.stats.kd} color={themeColor} />
-                <StatCard label="Win Rate" value={player.stats.winRate} suffix="%" color={themeColor} />
-                <StatCard label="Matches" value={player.stats.matches} color={themeColor} />
-                <StatCard label="Avg Damage" value={player.stats.damagePerMatch} color={themeColor} />
-            </motion.div>
-
-            {/* Main Dashboard Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-                <div className="lg:col-span-2 flex flex-col gap-6 md:gap-8">
-                    {/* Performance Chart */}
-                    <GlowingBorder color="yellow" angles="tl-br" className="w-full h-64 sm:h-80 md:h-96">
-                        <div className="p-4 md:p-6 h-full flex flex-col">
-                            <h3 className="font-rajdhani text-white/50 uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4">Performance Trend</h3>
-                            <div className="flex-1">
-                                <PerformanceChart color={themeColor} />
-                            </div>
-                        </div>
-                    </GlowingBorder>
-
-                    {/* Match History */}
-                    <GlowingBorder color="yellow" angles="none" className="w-full">
-                        <div className="p-4 md:p-6">
-                            <h3 className="font-rajdhani text-white/50 uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4">Combat History</h3>
-                            <MatchHistory />
-                        </div>
-                    </GlowingBorder>
-                </div>
-
-                <div className="flex flex-col gap-6 md:gap-8">
-                    {/* Class Usage */}
-                    <GlowingBorder color="yellow" angles="tl-br" className="w-full h-64 sm:h-72 md:h-80">
-                        <div className="p-4 md:p-6 h-full flex flex-col">
-                            <h3 className="font-rajdhani text-white/50 uppercase tracking-widest text-xs md:text-sm mb-3 md:mb-4">Class Distribution</h3>
-                            <div className="flex-1">
-                                <ClassUsageChart />
-                            </div>
-                        </div>
-                    </GlowingBorder>
-                </div>
-            </div>
-        </div>
+      <div className="on-paper wrap py-24">
+        <h1 className="h2">No ranks found for {full}</h1>
+        <p className="mb-8 mt-4 max-w-[52ch] text-lg text-mute">Only the top 10,000 of each season is published. If they changed their name, search for the new one.</p>
+        <div className="max-w-xl border-2 border-ink"><Search /></div>
+      </div>
     );
+  }
+
+  const latest = played[played.length - 1];
+  const e = latest.entry!;
+  const active = latest.season === CURRENT_SEASON;
+  const { name, tag } = splitName(e.name);
+  const best = played.reduce((a, b) => (b.entry!.rank < a.entry!.rank ? b : a));
+  const ruby = played.filter((c) => c.entry!.league === "Ruby").length;
+  const around = active ? await getBoard(CURRENT_SEASON, { offset: Math.max(0, e.rank - 4), limit: 7 }) : null;
+  const change = e.change ?? 0;
+
+  return (
+    <>
+      <div className="overflow-hidden bg-studio text-white">
+        <div className="wrap pb-12 pt-12 md:pb-16 md:pt-20">
+          <p className="text-lg">
+            {e.clubTag && <span className="mr-3 bg-ink px-2 py-0.5 font-semibold">{e.clubTag}</span>}
+            {e.league}{active ? "" : `, last ranked in Season ${latest.season}`}
+          </p>
+          <h1 className="d mt-4 whitespace-nowrap [font-stretch:125%]"
+            style={{ fontSize: `min(11rem, ${(88 / (Math.max(name.length, 4) * 0.92)).toFixed(2)}vw)` }}>
+            {name}<span className="sr-only">{tag}</span>
+          </h1>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-14 md:flex md:gap-16">
+            <Fact label={active ? "Rank now" : `Rank in Season ${latest.season}`} value={num(e.rank)}
+              note={active ? (change === 0 ? "No change since yesterday" : `${change > 0 ? "Up" : "Down"} ${num(Math.abs(change))} since yesterday`) : undefined} />
+            {scoreOf(e) !== undefined && <Fact label={latest.season === 1 ? "Fame" : "Rank score"} value={num(scoreOf(e)!)} />}
+            <Fact label="Best finish" value={num(best.entry!.rank)} note={`Season ${best.season}`} />
+            <Fact label="Seasons in Ruby" value={String(ruby)} note={`Ranked in ${played.length} of ${career.length}`} />
+          </dl>
+        </div>
+      </div>
+
+      <section className="bg-ink py-16 text-white md:py-24">
+        <div className="wrap">
+          <h2 className="h2">Rank, season by season</h2>
+          <CareerChart career={career} />
+        </div>
+      </section>
+
+      <div className="on-paper wrap grid gap-16 py-16 md:py-24 lg:grid-cols-2 lg:gap-24">
+        {around && around.data.length > 1 && (
+          <section>
+            <h2 className="h2">Who’s close</h2>
+            <ol className="mt-8 border-t-2 border-ink">
+              {around.data.map((o) => {
+                const me = o.name === e.name;
+                const gap = (o.rankScore ?? 0) - (e.rankScore ?? 0);
+                return (
+                  <li key={o.name} className="border-b border-paper-dim">
+                    <Link href={playerHref(o.name)} aria-current={me ? "true" : undefined} className={`flex items-baseline gap-4 px-2 py-3 ${me ? "bg-ink text-white" : "hover:bg-cash"}`}>
+                      <span className="d w-16 text-xl [font-stretch:70%]">{num(o.rank)}</span>
+                      <span className="min-w-0 flex-1 truncate text-lg font-semibold">{splitName(o.name).name}</span>
+                      <span>{me ? num(e.rankScore ?? 0) : gap === 0 ? "level" : `${num(Math.abs(gap))} ${gap > 0 ? "ahead" : "behind"}`}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+        <section>
+          <h2 className="h2">Record</h2>
+          <table className="mt-8 w-full table-fixed border-t-2 border-ink text-left">
+            <thead className="sr-only"><tr><th className="w-12">Season</th><th>Name used</th><th className="w-28">League</th><th className="w-20">Rank</th></tr></thead>
+            <tbody>
+              {[...played].reverse().map(({ season, entry }) => (
+                <tr key={season} className="border-b border-paper-dim">
+                  <td className="w-12 py-3 text-mute">S{season}</td>
+                  <td className="truncate py-3 pr-3 font-semibold">{splitName(entry!.name).name}</td>
+                  <td className="w-28 whitespace-nowrap py-3">{entry!.league}</td>
+                  <td className="d w-20 py-3 text-right text-xl [font-stretch:80%]">{num(entry!.rank)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-sm text-mute">Older names are matched by PSN or Xbox account. K/D and match history aren’t published for THE FINALS.</p>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function Fact({ label, value, note }: { label: string; value: string; note?: string }) {
+  return (
+    <div className="flex flex-col">
+      <dt>{label}</dt>
+      <dd className="d mt-1 text-4xl [font-stretch:80%] md:text-6xl">{value}</dd>
+      {note && <dd className="mt-2 text-sm">{note}</dd>}
+    </div>
+  );
 }
