@@ -101,7 +101,7 @@ export const splitName = (full: string) => {
   const i = full.lastIndexOf("#");
   return i > 0 ? { name: full.slice(0, i), tag: full.slice(i) } : { name: full, tag: "" };
 };
-export const playerHref = (full: string) => `/player/${encodeURIComponent(full)}`;
+export const playerHref = (full: string) => `/the-finals/player/${encodeURIComponent(full)}`;
 /** Next hands image routes a name that is encoded twice, pages one that is encoded once. */
 export const decodeName = (id: string) => {
   const once = decodeURIComponent(id);

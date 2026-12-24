@@ -19,9 +19,9 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "rivals.gg: ranks for THE FINALS", template: "%s | rivals.gg" },
+  title: { default: "rivals.gg: THE FINALS and VALORANT", template: "%s | rivals.gg" },
   description:
-    "Look up any ranked contestant in THE FINALS, follow the race for Ruby and see twelve seasons of leaderboards.",
+    "Ranks for THE FINALS, plus agents, weapon damage and map callouts for VALORANT.",
 };
 
 export const viewport: Viewport = { themeColor: "#E5142D" };
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only z-[100] bg-cash p-3 text-ink focus:not-sr-only focus:fixed">
           Skip to content
         </a>
-        <Header />
+        <Header valorantBoard={!!process.env.RIOT_API_KEY} />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <SmoothScroll />

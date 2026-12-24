@@ -45,7 +45,7 @@ export function Search({ up = false, autoFocus = false, onNavigate }: {
   const go = (hit: Hit) => {
     setOpen(false);
     onNavigate?.();
-    router.push(`/player/${encodeURIComponent(hit.name)}`);
+    router.push(`/the-finals/player/${encodeURIComponent(hit.name)}`);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {

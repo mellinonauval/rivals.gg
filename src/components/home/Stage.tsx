@@ -187,7 +187,7 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
           <div aria-hidden className="absolute inset-0 hidden bg-[radial-gradient(ellipse_55%_75%_at_8%_88%,#C70E25_45%,transparent)] lg:block" />
           <div ref={cast} className="absolute inset-x-0 bottom-0 flex origin-bottom items-end justify-center gap-[1vw] lg:left-auto lg:right-[3vw] lg:gap-[1.5vw]">
             {CONTESTANTS.map((c) => (
-              <Link key={c.id} href={`/meta/classes?class=${c.id.toLowerCase()}`} aria-label={`${c.name} class`}
+              <Link key={c.id} href={`/the-finals/classes?class=${c.id.toLowerCase()}`} aria-label={`${c.name} class`}
                 onPointerEnter={(e) => e.pointerType === "mouse" && feature(c)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && feature(null)}
                 data-cast className="group relative flex flex-col items-center">
@@ -212,7 +212,7 @@ export function Stage({ top, season }: { top: Entry[]; season: number }) {
           <div className="wrap flex h-full flex-col justify-center pb-[3svh] pt-20">
             <div className="mb-[2svh] flex flex-wrap items-baseline justify-between gap-x-8">
               <h2 className="text-xl font-semibold">Season {season}, right now</h2>
-              <Link href="/leaderboards" className="link">See all 10,000</Link>
+              <Link href="/the-finals/leaderboards" className="link">See all 10,000</Link>
             </div>
             <ol>
               {top.map((e, i) => {

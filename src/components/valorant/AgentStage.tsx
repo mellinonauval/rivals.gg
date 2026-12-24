@@ -1,0 +1,149 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { KineticText } from "@/components/motion/KineticText";
+import { css, tonesFor } from "@/lib/smoke";
+import { cutout, viaNext, type Agent } from "@/lib/valorant";
+import { Smoke } from "./Smoke";
+
+const ROLES = ["Duelist", "Initiator", "Controller", "Sentinel"];
+const KEY: Record<string, string> = { Ability1: "Q", Ability2: "E", Grenade: "C", Ultimate: "X" };
+const ORDER = ["Grenade", "Ability1", "Ability2", "Ultimate"];
+
+export function AgentStage({ agents, start }: { agents: Agent[]; start: string }) {
+  const [id, setId] = useState(start);
+  const [role, setRole] = useState<string | null>(null);
+  const [slot, setSlot] = useState("Ultimate");
+  const stage = useRef<HTMLElement>(null);
+  const roster = useRef<HTMLDivElement>(null);
+  const from = useRef<[number, number]>([0.5, 0.1]);
+  const a = agents.find((x) => x.id === id) ?? agents[0];
+  const tones = tonesFor(a);
+  const accent = css(tones[4]);
+  const abilities = ORDER.map((s) => a.abilities.find((x) => x.slot === s)).filter((x) => !!x);
+  const ability = abilities.find((x) => x.slot === slot) ?? abilities[0];
+
+  const still = useReducedMotion();
+  const px = useMotionValue(0), py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 70, damping: 18 }), sy = useSpring(py, { stiffness: 70, damping: 18 });
+  const k = still ? 0 : 1;
+  const nearX = useTransform(sx, (v) => v * -44 * k), nearY = useTransform(sy, (v) => v * -18 * k);
+  const midX = useTransform(sx, (v) => v * -90 * k), lateX = useTransform(sx, (v) => v * -150 * k);
+  const farX = useTransform(sx, (v) => v * 36 * k);
+
+  const pick = (next: string, el?: Element | null) => {
+    if (next === a.id) return;
+    if (el && stage.current) {
+      const r = el.getBoundingClientRect(), s = stage.current.getBoundingClientRect();
+      from.current = [(r.left + r.width / 2 - s.left) / s.width, 1 - (r.top - s.top) / s.height];
+    }
+    setId(next);
+    window.history.replaceState(null, "", `/valorant?agent=${next}`);
+  };
+  // Fetch the big artwork while the pointer is still on its way to the click.
+  const warm = (x: Agent) => { new window.Image().src = viaNext(x.portrait, window.innerWidth * window.devicePixelRatio * (window.innerWidth <= 1024 ? 1.2 : 0.75), 90); };
+  const step = (d: number) => {
+    const list = role ? agents.filter((x) => x.role === role) : agents;
+    const next = list[(list.findIndex((x) => x.id === a.id) + d + list.length) % list.length];
+    const el = roster.current?.querySelector<HTMLElement>(`[data-id="${next.id}"]`);
+    pick(next.id, el);
+    el?.focus({ preventScroll: true });
+  };
+  useEffect(() => {
+    const el = roster.current, b = el?.querySelector<HTMLElement>(`[data-id="${a.id}"]`);
+    if (el && b) el.scrollTo({ left: b.offsetLeft - el.clientWidth / 2 + b.clientWidth / 2, behavior: "smooth" });
+  }, [a.id]);
+
+  const size = (narrow: boolean) => `min(${((narrow ? 92 : 95) / (Math.max(a.name.length, 4) * 0.735)).toFixed(2)}cqw, ${narrow ? 24 : 51}svh)`;
+
+  return (
+    <section ref={stage} aria-label="Agents" className="relative flex min-h-[calc(100svh-64px)] flex-col overflow-hidden text-white lg:h-[calc(100svh-64px)] lg:min-h-[700px]"
+      style={{ background: css(tones[1]), containerType: "inline-size" }}
+      onPointerMove={(e) => { px.set(e.clientX / window.innerWidth - 0.5); py.set(e.clientY / window.innerHeight - 0.5); }}>
+      <Smoke tones={tones} from={from} />
+
+      {/* Name fills the width and stands behind the agent */}
+      <motion.div style={{ x: farX, "--n": size(false), "--nm": size(true) } as unknown as React.CSSProperties} className="pointer-events-none absolute inset-x-0 top-[7svh] flex justify-center lg:top-[5svh]">
+        <KineticText key={a.id} rest={105} max={118} reach={260} className="d pointer-events-auto whitespace-nowrap leading-[.86] text-[length:var(--nm)] lg:text-[length:var(--n)]">{a.name}</KineticText>
+      </motion.div>
+
+      {/* The agent, with two flat afterimages trailing behind */}
+      <div aria-hidden className="pointer-events-none relative h-[58svh] lg:absolute lg:inset-x-0 lg:top-[3%] lg:h-[128%]">
+        <AnimatePresence initial={false}>
+          <motion.div key={a.id} className="absolute inset-0" exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.18 }}>
+            {[{ x: lateX, tone: tones[2], d: 0.16, shift: "7%" }, { x: midX, tone: tones[4], d: 0.08, shift: "3.2%" }].map((e, i) => (
+              <motion.div key={i} style={{ x: e.x }} className="absolute inset-0">
+                <motion.div className="absolute inset-0" initial={still ? false : { x: "-45%", opacity: 0 }} animate={{ x: i ? `-${e.shift}` : e.shift, opacity: 1 }} transition={{ duration: 0.75, delay: e.d, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                  <div className="absolute inset-0" style={{ background: css(e.tone), ...cutout(a.portrait) }} />
+                </motion.div>
+              </motion.div>
+            ))}
+            <motion.div style={{ x: nearX, y: nearY }} className="absolute inset-0">
+              <motion.div className="absolute inset-0" initial={still ? false : { x: "-30%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+                <Image src={a.portrait} alt="" fill priority quality={90} sizes="(max-width:1024px) 120vw, 75vw" className="object-contain" />
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]" style={{ background: `linear-gradient(to top, ${css(tones[0], 0.96)} 18%, ${css(tones[0], 0.55)} 52%, transparent)` }} />
+
+      <div className="wrap relative mt-auto grid gap-x-10 gap-y-8 pb-6 lg:grid-cols-[minmax(0,430px)_1fr_minmax(0,430px)] lg:items-end">
+        <motion.div key={a.id} initial={still ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.5 }}>
+          <p className="d inline-block -skew-x-[10deg] px-4 py-2 text-xl text-ink" style={{ background: accent }}><span className="inline-block skew-x-[10deg]">{a.role}</span></p>
+          <p className="mt-4 text-lg leading-snug">{a.about}</p>
+        </motion.div>
+        <div className="lg:col-start-3">
+          <div aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={a.id + ability.slot} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.18 }} className="lg:flex lg:min-h-[210px] lg:flex-col lg:justify-end">
+                <h2 className="d text-[clamp(1.7rem,2.2vw,2.5rem)]" style={{ color: accent }}>{ability.name}</h2>
+                <p className="mt-2 line-clamp-6 whitespace-pre-line leading-snug">{ability.about.replace(/\n{2,}/g, "\n")}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div role="group" aria-label={`${a.name}'s abilities`} className="mt-5 flex gap-1.5">
+            {abilities.map((x) => {
+              const on = x.slot === ability.slot;
+              return (
+                <button key={x.slot} onClick={() => setSlot(x.slot)} aria-pressed={on} aria-label={x.name}
+                  className={cn("flex h-20 flex-1 -skew-x-[10deg] items-center justify-center gap-3 transition-colors", on ? "text-ink" : "bg-white/10 backdrop-blur-sm hover:bg-white/25")} style={on ? { background: accent } : undefined}>
+                  <Image unoptimized src={x.icon} alt="" width={40} height={40} className={cn("size-9 skew-x-[10deg]", on && "brightness-0")} />
+                  <kbd className="d hidden skew-x-[10deg] text-lg sm:block">{KEY[x.slot]}</kbd>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="relative pb-5" style={{ background: css(tones[0], 0.96) }}>
+        <div role="group" aria-label="Role" className="wrap flex gap-x-6 overflow-x-auto pb-1">
+          {[null, ...ROLES].map((r) => (
+            <button key={r ?? "all"} aria-pressed={role === r} onClick={() => setRole(r)} className={cn("shrink-0 border-b-[3px] py-1.5 font-semibold", role === r ? "" : "border-transparent text-white/70 hover:text-white")} style={role === r ? { borderColor: accent } : undefined}>
+              {r ? `${r}s` : `All ${agents.length}`}
+            </button>
+          ))}
+        </div>
+        <div ref={roster} role="group" aria-label="Choose an agent" className="flex h-[96px] items-end gap-1 overflow-x-auto overflow-y-hidden px-5 pt-3 lg:gap-[3px] lg:overflow-visible lg:px-8"
+          onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } }}>
+          {agents.map((x) => {
+            const on = x.id === a.id, dim = role && x.role !== role, t = tonesFor(x);
+            return (
+              <button key={x.id} data-id={x.id} onPointerEnter={() => warm(x)} onClick={(e) => pick(x.id, e.currentTarget)} aria-pressed={on} aria-label={x.name} title={x.name}
+                className={cn("group relative h-[62px] w-14 shrink-0 -skew-x-[10deg] overflow-hidden transition-all duration-300 ease-out lg:w-0 lg:flex-1", on ? "h-[82px] w-20 lg:flex-[2.1]" : "hover:h-[78px] lg:hover:flex-[1.7]", dim && "opacity-20 grayscale")}
+                style={{ background: on ? accent : css(t[2]) }}>
+                <Image unoptimized src={x.icon} alt="" width={128} height={128} className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 skew-x-[10deg] scale-110 object-cover" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

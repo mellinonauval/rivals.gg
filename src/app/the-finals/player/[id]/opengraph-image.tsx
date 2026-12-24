@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 /** The card people see when a profile is pasted into Discord or X. */
 export default async function Image({ params }: { params: { id: string } }) {
-  const font = await fetch(new URL("../../fonts/og-display.ttf", import.meta.url)).then((r) => r.arrayBuffer());
+  const font = await fetch(new URL("../../../fonts/og-display.ttf", import.meta.url)).then((r) => r.arrayBuffer());
   const full = decodeName(params.id);
   const played = (await getCareer(full))?.filter((c) => c.entry) ?? [];
   const latest = played.at(-1);

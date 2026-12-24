@@ -1,0 +1,3755 @@
+{
+ "patch": "13.11",
+ "synced": "2026-12-24",
+ "agents": [
+  {
+   "id": "astra",
+   "name": "Astra",
+   "role": "Controller",
+   "about": "Ghanaian Agent Astra harnesses the energies of the cosmos to reshape battlefields to her whim. With full command of her astral form and a talent for deep strategic foresight, she's always eons ahead of her enemy's next move.",
+   "portrait": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/background.png",
+   "colors": [
+    "#26146c",
+    "#0f1923",
+    "#5210c6",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Nova Pulse",
+     "about": "ACTIVATE a Star to detonate it, concussing all players hit.",
+     "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Nebula",
+     "about": "ACTIVATE a Star to transform it into a smoke.",
+     "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Gravity Well",
+     "about": "ACTIVATE a Star to create a zone that pulls all players to the center, exploding and applying vulnerable to all players.",
+     "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Cosmic Divide",
+     "about": "ENTER Astral Form. ALT FIRE to EQUIP Cosmic Divide. FIRE to set, pivot and FIRE again to create an indestructible wall that blocks audio.",
+     "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "breach",
+   "name": "Breach",
+   "role": "Initiator",
+   "about": "The bionic Swede Breach fires powerful, targeted kinetic blasts to aggressively clear a path through enemy ground. The damage and disruption he inflicts ensures no fight is ever fair.",
+   "portrait": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/background.png",
+   "colors": [
+    "#81331a",
+    "#0f1923",
+    "#523a23",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Flashpoint",
+     "about": "EQUIP a Flashpoint. FIRE to send it through a wall, exploding to flash all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Fault Line",
+     "about": "EQUIP Fault Line. HOLD FIRE to increase distance. RELEASE to detonate a zone that concusses all players.",
+     "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Aftershock",
+     "about": "EQUIP Aftershock. FIRE to send a zone through a wall, exploding to repeatedly deal damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Rolling Thunder",
+     "about": "EQUIP Rolling Thunder. FIRE to send forward a wave that concusses and knocks up all players.",
+     "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "brimstone",
+   "name": "Brimstone",
+   "role": "Controller",
+   "about": "Joining from the U.S.A., Brimstone's orbital arsenal ensures his squad always has the advantage. His ability to deliver utility precisely and safely make him the unmatched boots-on-the-ground commander.",
+   "portrait": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/background.png",
+   "colors": [
+    "#363c4f",
+    "#0f1923",
+    "#211d21",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "Stim Beacon",
+     "about": "INSTANTLY throw a Stim Beacon. On landing, create a zone that grants combat stim and haste to allies.",
+     "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Incendiary",
+     "about": "EQUIP Incendiary. FIRE to launch. On landing, create a zone that deals damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Sky Smoke",
+     "about": "EQUIP a tactical map. FIRE to set smoke locations. ALT FIRE to cast smokes.",
+     "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Orbital Strike",
+     "about": "EQUIP a tactical map. FIRE to cast an Orbital Strike at a location, dealing high damage over time to all players.",
+     "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "chamber",
+   "name": "Chamber",
+   "role": "Sentinel",
+   "about": "Well-dressed and well-armed, French weapons designer Chamber expels aggressors with deadly precision. He leverages his custom arsenal to hold the line and pick off enemies from afar, with a contingency built for every plan.",
+   "portrait": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/background.png",
+   "colors": [
+    "#20435b",
+    "#0f1923",
+    "#372d2b",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability2",
+     "name": "Rendezvous",
+     "about": "EQUIP a destructible Rendezvous. FIRE to place. While in range, REACTIVATE to instantly teleport to it.\n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Trademark",
+     "about": "EQUIP a destructible Trademark. FIRE to place. Triggers on nearby visible enemies in range, creating a zone that slows all players.\n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Headhunter",
+     "about": "EQUIP Headhunter. FIRE to shoot. ALT FIRE to aim down sights.",
+     "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Tour De Force",
+     "about": "ACTIVATE to access a sniper rifle that deals lethal damage with direct hits to the upper body.\n\nFIRE to shoot. ALT FIRE to aim down sights. On kills, create a zone that slows all players.",
+     "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "role": "Controller",
+   "about": "Scottish troublemaker Clove makes mischief for enemies in both the heat of combat and the cold of death. The young immortal keeps foes guessing, even from beyond the grave, their return to the living only ever a moment away.",
+   "portrait": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/background.png",
+   "colors": [
+    "#4b1d80",
+    "#0f1923",
+    "#c347c7",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "Pick-me-up",
+     "about": "ACTIVATE on a targeted dead enemy that you damaged or killed to gain haste and overheal.",
+     "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Ruse",
+     "about": "EQUIP a tactical map. FIRE to set smoke locations. ALT FIRE to cast smokes.\n\nWhile dead, Clove can access Ruse to cast brief smokes.",
+     "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Not Dead Yet",
+     "about": "On death, ACTIVATE to channel a self-resurrect. During the channel, Clove is intangible. REACTIVATE to end the channel early. Once resurrected, secure a kill or damaging assist to stay alive.",
+     "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ultimate/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Meddle",
+     "about": "EQUIP Meddle. FIRE to throw. Explodes on landing, decaying all players.",
+     "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ability1/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "cypher",
+   "name": "Cypher",
+   "role": "Sentinel",
+   "about": "The Moroccan information broker, Cypher is a one-man surveillance network who keeps tabs on the enemy's every move. No secret is safe. No maneuver goes unseen. Cypher is always watching.",
+   "portrait": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/background.png",
+   "colors": [
+    "#2f5078",
+    "#0f1923",
+    "#3f3f6c",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Cyber Cage",
+     "about": "INSTANTLY throw a Cyber Cage. INTERACT to create a vision-blocking cylinder that plays an audio cue when enemies come in contact.\n\nCan be picked up during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Spycam",
+     "about": "EQUIP a destructible Spycam. FIRE to place. Spycam stealths after placement. REACTIVATE to control it. FIRE to shoot a dart that snapshots enemies hit until they remove it.\n\nCan be picked up.",
+     "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Trapwire",
+     "about": "EQUIP a destructible Trapwire. FIRE to place a wire between surfaces. Trapwire stealths after placement. Triggers when enemies come in contact, tethering enemies, and after a delay, revealing them if Trapwire is not destroyed.\n\nCan be picked up.",
+     "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Neural Theft",
+     "about": "ACTIVATE on a targeted dead enemy. After a delay, snapshot living enemies twice.",
+     "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "deadlock",
+   "name": "Deadlock",
+   "role": "Sentinel",
+   "about": "Norwegian operative Deadlock deploys an array of cutting-edge nanowire to secure the battlefield from even the most lethal assault. No one escapes her vigilant watch, nor survives her unyielding ferocity.",
+   "portrait": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/background.png",
+   "colors": [
+    "#425495",
+    "#0f1923",
+    "#221c3d",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Sonic Sensor",
+     "about": "EQUIP a destructible Sonic Sensor. FIRE to place. Triggers on nearby detected enemy noise, creating a zone that concusses all players. Sonic Sensor stealths after placement.\n\nCan be picked up.",
+     "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Barrier Mesh",
+     "about": "EQUIP Barrier Mesh. FIRE to throw. On landing, create destructible markers that fortify after a delay. These markers form barriers that block player movement.",
+     "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "GravNet",
+     "about": "EQUIP GravNet. FIRE to throw. ALT FIRE to lob. Explodes on landing, forcing all players to crouch and move slowly until they remove the net.",
+     "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Annihilation",
+     "about": "EQUIP Annihilation. FIRE to launch a zone, forcing the first enemy caught into a destructible cocoon that pulls them along a path for lethal damage unless the cocoon is destroyed.",
+     "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "fade",
+   "name": "Fade",
+   "role": "Initiator",
+   "about": "Turkish bounty hunter Fade unleashes the power of raw nightmare to seize enemy secrets. Attuned with terror itself, she hunts down targets and reveals their deepest fears - before crushing them in the dark.",
+   "portrait": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/background.png",
+   "colors": [
+    "#1d2846",
+    "#0f1923",
+    "#18344c",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Seize",
+     "about": "EQUIP Seize. FIRE to throw. REACTIVATE to drop early. On landing, deafen, decay, and tether enemies.",
+     "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Haunt",
+     "about": "EQUIP a destructible Haunt. FIRE to throw. REACTIVATE to drop early. On landing, mark and reveal enemies in range and line of sight.",
+     "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Prowler",
+     "about": "EQUIP a destructible Prowler. FIRE to send it forward. HOLD FIRE to steer towards your crosshair. Chases the first enemy or Terror Trail it sees, nearsighting on impact.",
+     "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Nightfall",
+     "about": "EQUIP Nightfall. FIRE to send forward a wave that deafens, decays, and marks enemies.",
+     "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "gekko",
+   "name": "Gekko",
+   "role": "Initiator",
+   "about": "Gekko the Angeleno leads a tight-knit crew of calamitous creatures. His buddies bound forward, scattering enemies out of the way, with Gekko chasing them down to regroup and go again.",
+   "portrait": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/background.png",
+   "colors": [
+    "#371c5c",
+    "#0f1923",
+    "#3a2656",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Wingman",
+     "about": "EQUIP a destructible Wingman. FIRE to send it forward. Chases the first enemy it sees, concussing on impact. ALT FIRE to have Wingman plant or defuse at a targeted bomb site.\n\nReverts to a Globule.",
+     "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Dizzy",
+     "about": "EQUIP a destructible Dizzy. FIRE to throw. Fires plasma at enemies in line of sight, blinding them.\n\nReverts to a Globule.",
+     "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Mosh Pit",
+     "about": "EQUIP Mosh. FIRE to throw. ALT FIRE to lob. On landing, create a zone that deals low damage over time before exploding, dealing high damage to all players.\n\nReverts to a Globule.",
+     "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Thrash",
+     "about": "EQUIP a destructible Thrash. FIRE to take control. FIRE again to lunge and explode, detaining all players. FIRE while lunging to explode early.\n\nReverts to a Globule only once.",
+     "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "harbor",
+   "name": "Harbor",
+   "role": "Controller",
+   "about": "Hailing from India’s coast, Harbor storms the field wielding ancient technology with dominion over water. He unleashes frothing rapids and crushing waves to shield his allies, or pummel those that oppose him.",
+   "portrait": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/background.png",
+   "colors": [
+    "#275146",
+    "#0f1923",
+    "#11434e",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "High Tide",
+     "about": "EQUIP High Tide. FIRE to send forward a vision-blocking wall that slows all players who come in contact. HOLD FIRE to steer towards your crosshair. ALT FIRE to stop early.",
+     "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Storm Surge",
+     "about": "EQUIP Storm Surge. FIRE to throw. Explodes on landing, nearsighting and slowing all players.",
+     "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Cove",
+     "about": "ENTER The Deep. REACTIVATE to cast a smoke. HOLD FIRE/ALT FIRE to adjust distance. RELOAD to toggle view. After casting, REACTIVATE to transform the smoke into a destructible shield.",
+     "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Reckoning",
+     "about": "EQUIP Reckoning. FIRE to push forward a vision-blocking wall that nearsights and slows all players who come in contact. REACTIVATE to stop the wall early.",
+     "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "hush",
+   "name": "Hush",
+   "role": "Duelist",
+   "about": "Chinese operative Hush uses her telekinesis to close the most classified cases. Fighting with precision and finesse, she redirects her combat utility in midair to disrupt and displace the enemy team before suspending them helplessly for the killing blow.",
+   "portrait": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/background.png",
+   "colors": [
+    "#3d2c44",
+    "#0f1923",
+    "#f47ac7",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Flashbulb",
+     "about": "EQUIP Flashbulb. FIRE to throw. ALT FIRE to prepare it instead. REACTIVATE to direct it towards your crosshair. Explodes on any surface or after a delay, flashing all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Displacement",
+     "about": "EQUIP Displacement. FIRE to throw. ALT FIRE to prepare it instead. REACTIVATE to direct it towards your crosshair. Explodes on any surface or after a delay, pulling all players towards the center and concussing them if they collide with any surface or another player.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Flow",
+     "about": "INSTANTLY create an anchor. If Hush is in the air, briefly levitate in place. After a delay, propel towards it.",
+     "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Suspension",
+     "about": "INSTANTLY prepare Suspension. FIRE to send it forward, steering with your crosshair. REACTIVATE or press FIRE again to detonate, levitating all players.",
+     "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "iso",
+   "name": "Iso",
+   "role": "Duelist",
+   "about": "Chinese fixer for hire Iso falls into a flow state to dismantle the opposition. Reconfiguring ambient energy into bulletproof protection, he advances with focus towards his next duel to the death.",
+   "portrait": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/background.png",
+   "colors": [
+    "#30336e",
+    "#0f1923",
+    "#20155d",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Undercut",
+     "about": "EQUIP Undercut. FIRE to send it forward. Applies suppress and vulnerable to all players.",
+     "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Kill Contract",
+     "about": "EQUIP Kill Contract. FIRE to send forward a zone that pulls you and the first enemy hit into a duel.\n\nChannel Focus at the start of a duel.",
+     "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ultimate/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Double Tap",
+     "about": "INSTANTLY channel Focus. Gain a shield that blocks one instance of damage.",
+     "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Contingency",
+     "about": "EQUIP Contingency. FIRE to push forward an indestructible vision-blocking wall. ALT FIRE for a slower wall.",
+     "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/grenade/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "jett",
+   "name": "Jett",
+   "role": "Duelist",
+   "about": "Representing her home country of South Korea, Jett's agile and evasive fighting style lets her take risks no one else can. She runs circles around every skirmish, cutting enemies up before they even know what hit them.",
+   "portrait": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/background.png",
+   "colors": [
+    "#25607a",
+    "#0f1923",
+    "#0f1923",
+    "#25607a"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Updraft",
+     "about": "INSTANTLY propel high into the air.",
+     "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Tailwind",
+     "about": "INSTANTLY prepare a dash. REACTIVATE to dash forward or in your movement direction.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Cloudburst",
+     "about": "INSTANTLY throw a cloud. Forms into a brief smoke on any surface or after a delay. HOLD ACTIVATE to steer towards your crosshair.",
+     "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Blade Storm",
+     "about": "INSTANTLY access five accurate throwing knives that deal lethal damage with direct hits to the head.\n\nFIRE to shoot. On kills, refresh your knives. ALT FIRE to throw all remaining knives without a refresh.",
+     "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "kayo",
+   "name": "KAY/O",
+   "role": "Initiator",
+   "about": "KAY/O is a machine of war built for a single purpose: neutralizing radiants. His power to Suppress enemy abilities dismantles his opponents' capacity to fight back, securing him and his allies the ultimate edge.",
+   "portrait": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/background.png",
+   "colors": [
+    "#1c2a69",
+    "#0f1923",
+    "#1a1e4b",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "FRAG/ment",
+     "about": "EQUIP FRAG/ment. FIRE to throw. ALT FIRE to lob. Explodes on landing, repeatedly dealing pulses of damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "FLASH/drive",
+     "about": "EQUIP a FLASH/drive. FIRE to throw. ALT FIRE to lob. After a delay, explode, flashing all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "ZERO/point",
+     "about": "EQUIP a destructible ZERO/point. FIRE to throw. Pulses on any surface, suppressing enemies within range.",
+     "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "NULL/cmd",
+     "about": "INSTANTLY gain overloaded and repeatedly send out a pulse that suppresses enemies within range.\n\nOverloaded grants combat stim. Upon taking lethal damage, KAY/O is downed and can be re-stabilized.",
+     "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "killjoy",
+   "name": "Killjoy",
+   "role": "Sentinel",
+   "about": "The genius of Germany, Killjoy effortlessly secures key battlefield positions with her arsenal of inventions. If their damage doesn't take her enemies out, the debuff her robots provide will make short work of them.",
+   "portrait": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/background.png",
+   "colors": [
+    "#522162",
+    "#0f1923",
+    "#413950",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "Nanoswarm",
+     "about": "EQUIP a destructible Nanoswarm. FIRE to throw. ALT FIRE to lob. Nanoswarm stealths after landing. INTERACT to create a zone that deals damage to all players.\n\nCan be picked up during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "ALARMBOT",
+     "about": "EQUIP a destructible Alarmbot. FIRE to place. Alarmbot stealths after placement. Triggers on nearby visible enemies in range. Chases the first enemy it sees, exploding and applying vulnerable.\n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "TURRET",
+     "about": "EQUIP a destructible Turret. While equipped, REACTIVATE to flip the direction or HOLD ALT FIRE to rotate. FIRE to place. Shoots at enemies in line of sight.\n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Lockdown",
+     "about": "EQUIP a destructible Lockdown. FIRE to prepare a zone. After a delay, detain enemies within range.",
+     "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "miks",
+   "name": "Miks",
+   "role": "Controller",
+   "about": "Straight from Croatia, Miks takes the stage channeling pure sound energy. With his infectious passion and sonic powers, he rallies his squad to move as one as they set the tempo on the battlefield together.",
+   "portrait": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/background.png",
+   "colors": [
+    "#462b75",
+    "#0f1923",
+    "#344673",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "M-pulse",
+     "about": "EQUIP a destructible M-Pulse. ALT FIRE to toggle between concuss or heal. FIRE to throw. Repeatedly pulses on landing, applying the selected effect on all players within range.",
+     "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Waveform",
+     "about": "EQUIP a tactical map. FIRE to set smoke locations. ALT FIRE to cast smokes.",
+     "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Harmonize",
+     "about": "EQUIP Harmonize. FIRE on a targeted ally to grant combat stim and haste to them and yourself. On kills while active, refresh the buff if both Harmonized players are still alive. ALT FIRE to self-cast with no refresh.",
+     "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Bassquake",
+     "about": "EQUIP Bassquake. FIRE to send forward a zone that deafens, knocks back, and slows all players.",
+     "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "neon",
+   "name": "Neon",
+   "role": "Duelist",
+   "about": "Filipino Agent Neon surges forward at shocking speeds, discharging bursts of bioelectric radiance as fast as her body generates it. She races ahead to catch enemies off guard then strikes them down quicker than lightning.",
+   "portrait": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/background.png",
+   "colors": [
+    "#413476",
+    "#0f1923",
+    "#38328e",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability2",
+     "name": "High Gear",
+     "about": "INSTANTLY consume fuel to gain haste. REACTIVATE to cancel. ALT FIRE to slide forward or in your movement direction.\n\nSlide resets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Relay Bolt",
+     "about": "INSTANTLY throw a bolt that bounces once. Explodes on each surface, concussing all players.",
+     "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Fast Lane",
+     "about": "INSTANTLY launch two vision-blocking walls that extend until they hit a surface.",
+     "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Overdrive",
+     "about": "INSTANTLY refresh High Gear. Access an accurate lightning beam that can be used while activating High Gear.\n\nFIRE to shoot. On kills, fully recharge fuel.",
+     "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "omen",
+   "name": "Omen",
+   "role": "Controller",
+   "about": "A phantom of a memory, Omen hunts in the shadows. He renders enemies blind, teleports across the field, then lets paranoia take hold as his foe scrambles to uncover where he might strike next.",
+   "portrait": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/background.png",
+   "colors": [
+    "#433178",
+    "#0f1923",
+    "#344673",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Paranoia",
+     "about": "EQUIP Paranoia. FIRE to send it forward. Applies nearsight and deafens all players.",
+     "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Dark Cover",
+     "about": "ENTER Shadow Vision. REACTIVATE to cast a smoke. HOLD FIRE/ALT FIRE to adjust distance. RELOAD to toggle view.",
+     "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Shrouded Step",
+     "about": "EQUIP a Shrouded Step. FIRE to briefly channel, then teleport to a targeted location.",
+     "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "From the Shadows",
+     "about": "EQUIP a tactical map. FIRE to begin a teleport to a selected location. While teleporting, Omen appears as a destructible shade at the destination. REACTIVATE to cancel.",
+     "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "role": "Duelist",
+   "about": "Hailing from the U.K., Phoenix's star power shines through in his fighting style, igniting the battlefield with flash and flare. Whether he's got backup or not, he's rushing in to fight on his own terms.",
+   "portrait": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/background.png",
+   "colors": [
+    "#74321c",
+    "#0f1923",
+    "#262423",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "Blaze",
+     "about": "EQUIP Blaze. FIRE to send forward a vision-blocking fire wall that deals damage to all players. HOLD FIRE to steer towards your crosshair.",
+     "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Hot Hands",
+     "about": "EQUIP Hot Hands. FIRE to throw. ALT FIRE to lob. On landing, create a fire zone that deals damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Curveball",
+     "about": "EQUIP a Curveball. FIRE to curve left, ALT FIRE to curve right. After a delay, explode, flashing all players looking at it.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Run it Back",
+     "about": "INSTANTLY place a marker at your location. Upon taking lethal damage or when Run it Back expires, return to the marker with full health and the amount of armor you had when the ability was activated.",
+     "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "raze",
+   "name": "Raze",
+   "role": "Duelist",
+   "about": "Raze explodes out of Brazil with her big personality and big guns. With her blunt-force-trauma playstyle, she excels at flushing entrenched enemies and clearing tight spaces with a generous dose of \"boom.\"",
+   "portrait": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/background.png",
+   "colors": [
+    "#742e1e",
+    "#0f1923",
+    "#2c5942",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Blast Pack",
+     "about": "INSTANTLY throw a destructible Blast Pack that sticks to surfaces and fully arms after a delay. REACTIVATE to detonate, knocking away anything hit.\n\nIf fully armed, Blast Pack will also deal damage to enemies.",
+     "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Paint Shells",
+     "about": "EQUIP Paint Shells. FIRE to throw. ALT FIRE to lob. After a delay, explode, dealing damage and creating sub-munitions, each also dealing damage to all players.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Boom Bot",
+     "about": "EQUIP a destructible Boom Bot. FIRE to send it forward. Chases the first enemy it sees, exploding and dealing damage to enemies on impact.",
+     "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Showstopper",
+     "about": "INSTANTLY prepare Showstopper. FIRE to launch. Explodes on any surface, dealing high damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "reyna",
+   "name": "Reyna",
+   "role": "Duelist",
+   "about": "Forged in the heart of Mexico, Reyna dominates single combat, popping off with each kill she scores. Her capability is only limited by her raw skill, making her sharply dependent on performance.",
+   "portrait": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/background.png",
+   "colors": [
+    "#662d62",
+    "#0f1923",
+    "#2f2664",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Devour",
+     "about": "INSTANTLY consume a Soul Orb to heal. Excess healing is converted into overheal.\n\nWhile ULTIMATE is active, Devour auto-casts.",
+     "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Dismiss",
+     "about": "INSTANTLY consume a Soul Orb to briefly become intangible. REACTIVATE to cancel early.\n\nWhile ULTIMATE is active, also gain invisibility.",
+     "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Leer",
+     "about": "EQUIP a destructible Leer. FIRE to send. After a delay, form, nearsighting enemies looking at it.",
+     "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Empress",
+     "about": "INSTANTLY gain empress.\n\nEmpress grants combat stim, endless Soul Orb consumption, and permanent overheal.",
+     "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "role": "Sentinel",
+   "about": "The bastion of China, Sage creates safety for herself and her team wherever she goes. Able to revive fallen friends and stave off forceful assaults, she provides a calm center to a hellish battlefield.",
+   "portrait": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/background.png",
+   "colors": [
+    "#1f5148",
+    "#0f1923",
+    "#102d23",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Slow Orb",
+     "about": "EQUIP a Slow Orb. FIRE to throw. On landing, create a zone that slows all players and plays an audio cue when enemies run through it.",
+     "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Healing Orb",
+     "about": "EQUIP Healing Orb. FIRE on a damaged ally to grant healing. ALT FIRE to self-cast.",
+     "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Barrier Orb",
+     "about": "EQUIP a destructible Barrier Orb. While equipped, REACTIVATE to pivot the wall or HOLD ALT FIRE to rotate. FIRE to place a destructible wall that fortifies after a delay.",
+     "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Resurrection",
+     "about": "EQUIP Resurrection. FIRE on a targeted dead ally to resurrect them.",
+     "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "skye",
+   "name": "Skye",
+   "role": "Initiator",
+   "about": "Hailing from Australia, Skye and her band of beasts trailblaze the way through hostile territory. With her creations hampering the enemy, and her power to heal others, the team is strongest and safest by Skye's side.",
+   "portrait": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/background.png",
+   "colors": [
+    "#436a51",
+    "#0f1923",
+    "#4f1413",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Trailblazer",
+     "about": "EQUIP a destructible Trailblazer. FIRE to take control. FIRE again to lunge and explode, concussing all players and dealing damage to enemies on direct hits.",
+     "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Guiding Light",
+     "about": "EQUIP a Guiding Light. FIRE to send it forward. HOLD FIRE to steer towards your crosshair. REACTIVATE to detonate, flashing all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Regrowth",
+     "about": "EQUIP Regrowth. HOLD FIRE to heal allies in range and line of sight. Uses a limited healing pool.\n\nCannot heal self.",
+     "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Seekers",
+     "about": "EQUIP destructible Seekers. FIRE to send out up to three Seekers. Chases the three closest enemies, nearsighting and slowing on impact.",
+     "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "sova",
+   "name": "Sova",
+   "role": "Initiator",
+   "about": "Born from the eternal winter of Russia's tundra, Sova tracks, finds, and eliminates enemies with ruthless efficiency and precision. His custom bow and incredible scouting abilities ensure that even if you run, you cannot hide.",
+   "portrait": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/background.png",
+   "colors": [
+    "#355285",
+    "#0f1923",
+    "#101c47",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Shock Bolt",
+     "about": "EQUIP a Shock Bolt. FIRE to shoot a bolt that explodes on any surface, dealing damage to all players. HOLD FIRE to increase the bolt’s velocity. ALT FIRE to add up to two bounces.",
+     "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Recon Bolt",
+     "about": "EQUIP a destructible Recon Bolt. FIRE to shoot a bolt that repeatedly reveals nearby enemies in range and line of sight. HOLD FIRE to increase the bolt’s velocity. ALT FIRE to add up to two bounces.",
+     "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Owl Drone",
+     "about": "EQUIP a destructible Owl Drone. FIRE to take control. FIRE again to shoot a dart that repeatedly reveals enemies.",
+     "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Hunter's Fury",
+     "about": "EQUIP Hunter’s Fury. FIRE to shoot a zone that deals damage. Can be fired up to two more times.\n\nEnemies hit are revealed to Sova.",
+     "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "tejo",
+   "name": "Tejo",
+   "role": "Initiator",
+   "about": "A veteran intelligence consultant from Colombia, Tejo’s ballistic guidance system pressures the enemy to relinquish their ground - or their lives. His targeted strikes keep opponents off balance and under his heel.",
+   "portrait": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/background.png",
+   "colors": [
+    "#80451b",
+    "#0f1923",
+    "#ffffff",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability2",
+     "name": "Guided Salvo",
+     "about": "EQUIP a tactical map. FIRE to set locations. ALT FIRE to launch missiles that travel to and repeatedly pulse, dealing damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Special Delivery",
+     "about": "EQUIP Special Delivery. FIRE to launch. ALT FIRE to launch with a bounce. Explodes on any surface, concussing and damaging all players.",
+     "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Armageddon",
+     "about": "EQUIP a tactical map. FIRE to set, pivot and FIRE again to cast a wave that deals high damage to all players. ALT FIRE to cancel targeting.",
+     "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ultimate/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Stealth Drone",
+     "about": "EQUIP a destructible Stealth Drone. FIRE to take control. FIRE again to reveal and suppress nearby enemies in range and line of sight.",
+     "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/grenade/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "veto",
+   "name": "Veto",
+   "role": "Sentinel",
+   "about": "Empowered by an unstoppable DNA mutation, Senegalese enforcer Veto defies the rules of engagement by nullifying his opponent's powers and technology. On Veto's battlefield, gunplay is your only guarantee.",
+   "portrait": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/background.png",
+   "colors": [
+    "#1a5d65",
+    "#0f1923",
+    "#0f1923",
+    "#1a5d65"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability2",
+     "name": "Interceptor",
+     "about": "EQUIP a destructible Interceptor. FIRE to place. REACTIVATE to activate. While active, destroy any enemy utility that can be shot or would bounce off players in range and line of sight.\n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Crosscut",
+     "about": "EQUIP a destructible Crosscut. FIRE to place. While in range, INTERACT to teleport to it.\n\nCan be recalled during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Evolution",
+     "about": "INSTANTLY gain evolution.\n\nEvolution grants combat stim, continuous healing, and immunity to all debuffs and damage, except weapons.",
+     "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ultimate/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Chokehold",
+     "about": "EQUIP a destructible Chokehold. FIRE to throw. Chokehold stealths after landing. Triggers on nearby visible enemies in range, deafening, decaying, and tethering enemies.\n\nCan be recalled during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ability1/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "viper",
+   "name": "Viper",
+   "role": "Controller",
+   "about": "The American Chemist, Viper deploys an array of poisonous chemical devices to control the battlefield and choke the enemy's vision. If the toxins don't kill her prey, her mindgames surely will.",
+   "portrait": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/background.png",
+   "colors": [
+    "#1a5f46",
+    "#0f1923",
+    "#2c4f5e",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Poison Cloud",
+     "about": "EQUIP Poison Cloud. FIRE to throw. ALT FIRE to lob. REACTIVATE to consume fuel to create a toxic smoke that decays enemies.\n\nCan be picked up during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Toxic Screen",
+     "about": "EQUIP Toxic Screen. FIRE to send forward and place a line of emitters. REACTIVATE to consume fuel to create a toxic vision-blocking wall that decays enemies.",
+     "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Snake Bite",
+     "about": "EQUIP Snake Bite. FIRE to launch. On landing, create a zone that grants vulnerable and deals low damage to all players.",
+     "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Viper's Pit",
+     "about": "EQUIP Viper’s Pit. FIRE to form a large toxic vision-blocking cloud that decays enemies inside.\n\nHOLD ACTIVATE to cancel the cloud.",
+     "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "vyse",
+   "name": "Vyse",
+   "role": "Sentinel",
+   "about": "Metallic mastermind Vyse unleashes liquid metal to isolate, trap, and disarm her enemies. Through cunning and manipulation, she forces all who oppose her to fear the battlefield itself.",
+   "portrait": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/background.png",
+   "colors": [
+    "#492280",
+    "#0f1923",
+    "#ffffff",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability1",
+     "name": "Shear",
+     "about": "EQUIP Shear. FIRE to place. Shear stealths after placement. Triggers when enemies walk on it, and after a delay, create a brief indestructible wall.\n\nCan be recalled during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "Arc Rose",
+     "about": "EQUIP a destructible Arc Rose. FIRE to place. ALT FIRE to place it through a wall. REACTIVATE to flash all players looking at it. \n\nCan be recalled.",
+     "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Razorvine",
+     "about": "EQUIP a destructible Razorvine. FIRE to throw. Razorvine stealths after landing. INTERACT to create a zone that slows and deals damage when players move through it.\n\nCan be recalled during BUY PHASE.",
+     "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Steel Garden",
+     "about": "EQUIP Steel Garden. FIRE to prepare a zone. After a delay, jam enemy primary weapons within range.",
+     "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "waylay",
+   "name": "Waylay",
+   "role": "Duelist",
+   "about": "Thailand's prismatic radiant Waylay transforms into light itself as she darts across the battlefield, striking down her targets through shards of light before flitting back to safety, all in the blink of an eye.",
+   "portrait": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/background.png",
+   "colors": [
+    "#482e61",
+    "#0f1923",
+    "#0f1923",
+    "#482e61"
+   ],
+   "abilities": [
+    {
+     "slot": "Ability2",
+     "name": "Refract",
+     "about": "INSTANTLY place a marker at your location. REACTIVATE to travel to it. While traveling, Waylay is immune but cannot see enemies.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Grenade",
+     "name": "Saturate",
+     "about": "EQUIP Saturate. FIRE to throw. Explodes on landing, hindering all players.",
+     "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "Lightspeed",
+     "about": "EQUIP Lightspeed. FIRE to dash forward twice. ALT FIRE to dash forward once.\n\nOnly the first dash can launch upward.",
+     "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "Convergent Paths",
+     "about": "EQUIP Convergent Paths. FIRE to gain haste and send forward a zone that hinders all players.",
+     "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ultimate/displayicon.png"
+    }
+   ]
+  },
+  {
+   "id": "yoru",
+   "name": "Yoru",
+   "role": "Duelist",
+   "about": "Japanese native Yoru rips holes straight through reality to infiltrate enemy lines unseen. Using deception and aggression in equal measure, he gets the drop on each target before they know where to look.",
+   "portrait": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/fullportrait.png",
+   "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png",
+   "art": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/background.png",
+   "colors": [
+    "#222b67",
+    "#0f1923",
+    "#261e4f",
+    "#0f1923"
+   ],
+   "abilities": [
+    {
+     "slot": "Grenade",
+     "name": "FAKEOUT",
+     "about": "EQUIP Fakeout. FIRE to send a destructible clone forward. ALT FIRE to place a marker at your location. INTERACT to transform the marker into a clone.\n\nClones continuously walk forward and will turn toward the first enemy that shoots it, flashing all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/grenade/displayicon.png"
+    },
+    {
+     "slot": "Ability1",
+     "name": "BLINDSIDE",
+     "about": "EQUIP Blindside. FIRE to throw. After bouncing off a surface, explode, flashing all players looking at it.",
+     "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ability1/displayicon.png"
+    },
+    {
+     "slot": "Ability2",
+     "name": "GATECRASH",
+     "about": "EQUIP a Gatecrash. FIRE to send it forward. ALT FIRE to place. REACTIVATE to teleport to it. INTERACT to fake a teleport.\n\nResets every two kills.",
+     "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ability2/displayicon.png"
+    },
+    {
+     "slot": "Ultimate",
+     "name": "DIMENSIONAL DRIFT",
+     "about": "EQUIP Dimensional Drift. FIRE to become intangible and invisible. Gatecrash is accessible during this state. REACTIVATE to exit early.",
+     "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ultimate/displayicon.png"
+    }
+   ]
+  }
+ ],
+ "weapons": [
+  {
+   "id": "odin",
+   "name": "Odin",
+   "category": "Heavy",
+   "cost": 3200,
+   "icon": "https://media.valorant-api.com/weapons/63e6c2b6-4a8e-869c-3d4c-e38355226584/displayicon.png",
+   "fireRate": 12,
+   "magazine": 100,
+   "reload": 5,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 30,
+     "head": 95,
+     "body": 38,
+     "legs": 32.3
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 77.5,
+     "body": 31,
+     "legs": 26.35
+    }
+   ]
+  },
+  {
+   "id": "ares",
+   "name": "Ares",
+   "category": "Heavy",
+   "cost": 1600,
+   "icon": "https://media.valorant-api.com/weapons/55d8a0f4-4274-ca67-fe2c-06ab45efdf58/displayicon.png",
+   "fireRate": 13,
+   "magazine": 50,
+   "reload": 3.25,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 30,
+     "head": 75,
+     "body": 30,
+     "legs": 25.5
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 70,
+     "body": 28,
+     "legs": 23.8
+    }
+   ]
+  },
+  {
+   "id": "vandal",
+   "name": "Vandal",
+   "category": "Rifle",
+   "cost": 2900,
+   "icon": "https://media.valorant-api.com/weapons/9c82e19d-4575-0200-1a81-3eacf00cf872/displayicon.png",
+   "fireRate": 9.75,
+   "magazine": 25,
+   "reload": 2.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 160,
+     "body": 40,
+     "legs": 34
+    }
+   ]
+  },
+  {
+   "id": "warden",
+   "name": "Warden",
+   "category": "Rifle",
+   "cost": 2900,
+   "icon": "https://media.valorant-api.com/weapons/8db0a1bf-4a50-832a-4566-faaaa6d250ca/displayicon.png",
+   "fireRate": 7,
+   "magazine": 18,
+   "reload": 2.5,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 200,
+     "body": 50,
+     "legs": 42
+    }
+   ]
+  },
+  {
+   "id": "bulldog",
+   "name": "Bulldog",
+   "category": "Rifle",
+   "cost": 2050,
+   "icon": "https://media.valorant-api.com/weapons/ae3de142-4d85-2547-dd26-4e90bed35cf7/displayicon.png",
+   "fireRate": 10,
+   "magazine": 24,
+   "reload": 2.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 115.5,
+     "body": 35,
+     "legs": 29.75
+    }
+   ]
+  },
+  {
+   "id": "phantom",
+   "name": "Phantom",
+   "category": "Rifle",
+   "cost": 2900,
+   "icon": "https://media.valorant-api.com/weapons/ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a/displayicon.png",
+   "fireRate": 11,
+   "magazine": 30,
+   "reload": 2.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 20,
+     "head": 156,
+     "body": 39,
+     "legs": 33.15
+    },
+    {
+     "from": 20,
+     "to": 50,
+     "head": 140,
+     "body": 35,
+     "legs": 29.75
+    }
+   ]
+  },
+  {
+   "id": "judge",
+   "name": "Judge",
+   "category": "Shotgun",
+   "cost": 1850,
+   "icon": "https://media.valorant-api.com/weapons/ec845bf4-4f79-ddda-a3da-0db3774b2794/displayicon.png",
+   "fireRate": 3.5,
+   "magazine": 5,
+   "reload": 2.2,
+   "wall": "Low",
+   "pellets": 12,
+   "damage": [
+    {
+     "from": 0,
+     "to": 10,
+     "head": 34,
+     "body": 17,
+     "legs": 14.45
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "head": 20,
+     "body": 10,
+     "legs": 8.5
+    },
+    {
+     "from": 15,
+     "to": 50,
+     "head": 14,
+     "body": 7,
+     "legs": 5.95
+    }
+   ]
+  },
+  {
+   "id": "bucky",
+   "name": "Bucky",
+   "category": "Shotgun",
+   "cost": 850,
+   "icon": "https://media.valorant-api.com/weapons/910be174-449b-c412-ab22-d0873436b21b/displayicon.png",
+   "fireRate": 1.1,
+   "magazine": 5,
+   "reload": 2.5,
+   "wall": "Low",
+   "pellets": 15,
+   "damage": [
+    {
+     "from": 0,
+     "to": 8,
+     "head": 34,
+     "body": 17,
+     "legs": 14
+    },
+    {
+     "from": 8,
+     "to": 12,
+     "head": 26,
+     "body": 13,
+     "legs": 11.05
+    },
+    {
+     "from": 12,
+     "to": 50,
+     "head": 18,
+     "body": 9,
+     "legs": 7.65
+    }
+   ]
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "category": "Sidearm",
+   "cost": 450,
+   "icon": "https://media.valorant-api.com/weapons/44d4e95c-4157-0037-81b2-17841bf2e8e3/displayicon.png",
+   "fireRate": 10,
+   "magazine": 15,
+   "reload": 1.5,
+   "wall": "Low",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 20,
+     "head": 78,
+     "body": 26,
+     "legs": 22.1
+    },
+    {
+     "from": 20,
+     "to": 50,
+     "head": 63,
+     "body": 21,
+     "legs": 17.85
+    }
+   ]
+  },
+  {
+   "id": "classic",
+   "name": "Classic",
+   "category": "Sidearm",
+   "cost": 0,
+   "icon": "https://media.valorant-api.com/weapons/29a0cfab-485b-f5d5-779a-b59f85e204a8/displayicon.png",
+   "fireRate": 6.75,
+   "magazine": 12,
+   "reload": 1.75,
+   "wall": "Low",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 30,
+     "head": 78,
+     "body": 26,
+     "legs": 22.1
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 66,
+     "body": 22,
+     "legs": 18.7
+    }
+   ]
+  },
+  {
+   "id": "bandit",
+   "name": "Bandit",
+   "category": "Sidearm",
+   "cost": 600,
+   "icon": "https://media.valorant-api.com/weapons/410b2e0b-4ceb-1321-1727-20858f7f3477/displayicon.png",
+   "fireRate": 5.1,
+   "magazine": 8,
+   "reload": 1.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 10,
+     "head": 152,
+     "body": 39,
+     "legs": 33
+    },
+    {
+     "from": 10,
+     "to": 30,
+     "head": 128,
+     "body": 39,
+     "legs": 33
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 112,
+     "body": 34,
+     "legs": 28
+    }
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "category": "Sidearm",
+   "cost": 500,
+   "icon": "https://media.valorant-api.com/weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/displayicon.png",
+   "fireRate": 6.75,
+   "magazine": 13,
+   "reload": 1.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 30,
+     "head": 105,
+     "body": 30,
+     "legs": 25.5
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 87.5,
+     "body": 25,
+     "legs": 21.25
+    }
+   ]
+  },
+  {
+   "id": "sheriff",
+   "name": "Sheriff",
+   "category": "Sidearm",
+   "cost": 800,
+   "icon": "https://media.valorant-api.com/weapons/e336c6b8-418d-9340-d77f-7a9e4cfe0702/displayicon.png",
+   "fireRate": 4,
+   "magazine": 6,
+   "reload": 2.25,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 30,
+     "head": 159.5,
+     "body": 55,
+     "legs": 46.75
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 145,
+     "body": 50,
+     "legs": 42.5
+    }
+   ]
+  },
+  {
+   "id": "shorty",
+   "name": "Shorty",
+   "category": "Sidearm",
+   "cost": 300,
+   "icon": "https://media.valorant-api.com/weapons/42da8ccc-40d5-affc-beec-15aa47b42eda/displayicon.png",
+   "fireRate": 3,
+   "magazine": 2,
+   "reload": 1.75,
+   "wall": "Low",
+   "pellets": 15,
+   "damage": [
+    {
+     "from": 0,
+     "to": 7,
+     "head": 22,
+     "body": 11,
+     "legs": 9.35
+    },
+    {
+     "from": 7,
+     "to": 15,
+     "head": 12,
+     "body": 6,
+     "legs": 5.1
+    },
+    {
+     "from": 15,
+     "to": 50,
+     "head": 6,
+     "body": 3,
+     "legs": 2.55
+    }
+   ]
+  },
+  {
+   "id": "operator",
+   "name": "Operator",
+   "category": "Sniper",
+   "cost": 4700,
+   "icon": "https://media.valorant-api.com/weapons/a03b24d3-4319-996d-0f8c-94bbfba1dfc7/displayicon.png",
+   "fireRate": 0.6,
+   "magazine": 5,
+   "reload": 3.7,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 255,
+     "body": 150,
+     "legs": 120
+    }
+   ]
+  },
+  {
+   "id": "guardian",
+   "name": "Guardian",
+   "category": "Rifle",
+   "cost": 2250,
+   "icon": "https://media.valorant-api.com/weapons/4ade7faa-4cf1-8376-95ef-39884480959b/displayicon.png",
+   "fireRate": 5.25,
+   "magazine": 12,
+   "reload": 2.5,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 195,
+     "body": 65,
+     "legs": 48.75
+    }
+   ]
+  },
+  {
+   "id": "outlaw",
+   "name": "Outlaw",
+   "category": "Sniper",
+   "cost": 2400,
+   "icon": "https://media.valorant-api.com/weapons/5f0aaf7a-4289-3998-d5ff-eb9a5cf7ef5c/displayicon.png",
+   "fireRate": 2.75,
+   "magazine": 2,
+   "reload": 3.8,
+   "wall": "High",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 238,
+     "body": 140,
+     "legs": 119
+    }
+   ]
+  },
+  {
+   "id": "marshal",
+   "name": "Marshal",
+   "category": "Sniper",
+   "cost": 950,
+   "icon": "https://media.valorant-api.com/weapons/c4883e50-4494-202c-3ec3-6b8a9284f00b/displayicon.png",
+   "fireRate": 1.5,
+   "magazine": 5,
+   "reload": 2.5,
+   "wall": "Medium",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 50,
+     "head": 202,
+     "body": 101,
+     "legs": 85.85
+    }
+   ]
+  },
+  {
+   "id": "spectre",
+   "name": "Spectre",
+   "category": "SMG",
+   "cost": 1600,
+   "icon": "https://media.valorant-api.com/weapons/462080d1-4035-2937-7c09-27aa2a5c27a7/displayicon.png",
+   "fireRate": 13.333,
+   "magazine": 30,
+   "reload": 2.25,
+   "wall": "Low",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 15,
+     "head": 78,
+     "body": 26,
+     "legs": 22.1
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "head": 66,
+     "body": 22,
+     "legs": 18.7
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "head": 60,
+     "body": 20,
+     "legs": 17
+    }
+   ]
+  },
+  {
+   "id": "stinger",
+   "name": "Stinger",
+   "category": "SMG",
+   "cost": 1100,
+   "icon": "https://media.valorant-api.com/weapons/f7e1b454-4ad4-1063-ec0a-159e56b58941/displayicon.png",
+   "fireRate": 16,
+   "magazine": 20,
+   "reload": 2.25,
+   "wall": "Low",
+   "pellets": 1,
+   "damage": [
+    {
+     "from": 0,
+     "to": 15,
+     "head": 67.5,
+     "body": 27,
+     "legs": 22.95
+    },
+    {
+     "from": 15,
+     "to": 50,
+     "head": 57,
+     "body": 23,
+     "legs": 19
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "id": "abyss",
+   "name": "Abyss",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "70° 50' AJ\" N, 9° 00' VX\" W",
+   "splash": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/displayicon.png",
+   "callouts": [
+    {
+     "name": "Bridge",
+     "area": "A",
+     "x": 0.469625,
+     "y": 0.0383
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.30155,
+     "y": 0.2732
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.7754,
+     "y": 0.23675
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.63365,
+     "y": 0.1922
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.4838,
+     "y": 0.1517
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.90095,
+     "y": 0.42305
+    },
+    {
+     "name": "Tower",
+     "area": "A",
+     "x": 0.489875,
+     "y": 0.254975
+    },
+    {
+     "name": "Bend",
+     "area": "Mid",
+     "x": 0.587075,
+     "y": 0.6377
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.30965,
+     "y": 0.662
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.826025,
+     "y": 0.79565
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.623525,
+     "y": 0.86045
+    },
+    {
+     "name": "Nest",
+     "area": "B",
+     "x": 0.67415,
+     "y": 0.902975
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.546575,
+     "y": 0.5324
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.404825,
+     "y": 0.858425
+    },
+    {
+     "name": "Catwalk",
+     "area": "Mid",
+     "x": 0.542525,
+     "y": 0.4514
+    },
+    {
+     "name": "Danger",
+     "area": "B",
+     "x": 0.5567,
+     "y": 0.97385
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.072725,
+     "y": 0.42305
+    },
+    {
+     "name": "Library",
+     "area": "Mid",
+     "x": 0.4514,
+     "y": 0.526325
+    },
+    {
+     "name": "Secret",
+     "area": "A",
+     "x": 0.18815,
+     "y": 0.194225
+    },
+    {
+     "name": "Security",
+     "area": "A",
+     "x": 0.259025,
+     "y": 0.1031
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.307625,
+     "y": 0.437225
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.2975,
+     "y": 0.817925
+    },
+    {
+     "name": "Vent",
+     "area": "A",
+     "x": 0.473675,
+     "y": 0.3623
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/listviewicontall.png",
+   "path": "/Game/Maps/Infinity/Infinity"
+  },
+  {
+   "id": "ascent",
+   "name": "Ascent",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "45°26'BF'N,12°20'Q'E",
+   "splash": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png",
+   "callouts": [
+    {
+     "name": "Tree",
+     "area": "A",
+     "x": 0.398182,
+     "y": 0.294579
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.602911,
+     "y": 0.25901
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.484186,
+     "y": 0.200729
+    },
+    {
+     "name": "Window",
+     "area": "A",
+     "x": 0.241247,
+     "y": 0.29163
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.35006,
+     "y": 0.142491
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.817395,
+     "y": 0.569042
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.716597,
+     "y": 0.677583
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.405038,
+     "y": 0.712099
+    },
+    {
+     "name": "Boat House",
+     "area": "B",
+     "x": 0.27046,
+     "y": 0.887176
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.397276,
+     "y": 0.494686
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.285499,
+     "y": 0.737327
+    },
+    {
+     "name": "Catwalk",
+     "area": "Mid",
+     "x": 0.524987,
+     "y": 0.411136
+    },
+    {
+     "name": "Cubby",
+     "area": "Mid",
+     "x": 0.454812,
+     "y": 0.33613
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.13175,
+     "y": 0.433576
+    },
+    {
+     "name": "Garden",
+     "area": "A",
+     "x": 0.2853,
+     "y": 0.309085
+    },
+    {
+     "name": "Market",
+     "area": "Mid",
+     "x": 0.298472,
+     "y": 0.497005
+    },
+    {
+     "name": "Courtyard",
+     "area": "Mid",
+     "x": 0.492833,
+     "y": 0.487653
+    },
+    {
+     "name": "Link",
+     "area": "Mid",
+     "x": 0.514277,
+     "y": 0.617489
+    },
+    {
+     "name": "Pizza",
+     "area": "Mid",
+     "x": 0.305543,
+     "y": 0.447132
+    },
+    {
+     "name": "Rafters",
+     "area": "A",
+     "x": 0.239195,
+     "y": 0.144149
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.664822,
+     "y": 0.380467
+    },
+    {
+     "name": "Wine",
+     "area": "A",
+     "x": 0.485646,
+     "y": 0.05813
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicontall.png",
+   "path": "/Game/Maps/Ascent/Ascent"
+  },
+  {
+   "id": "bind",
+   "name": "Bind",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "34°2'A'N,6°51'Z'W",
+   "splash": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/displayicon.png",
+   "callouts": [
+    {
+     "name": "Exit",
+     "area": "A",
+     "x": 0.923536,
+     "y": 0.522092
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.517527,
+     "y": 0.591994
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.763312,
+     "y": 0.606885
+    },
+    {
+     "name": "Short",
+     "area": "A",
+     "x": 0.624375,
+     "y": 0.496549
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.734143,
+     "y": 0.33344
+    },
+    {
+     "name": "Teleporter",
+     "area": "A",
+     "x": 0.605844,
+     "y": 0.41106
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.581514,
+     "y": 0.958029
+    },
+    {
+     "name": "Exit",
+     "area": "B",
+     "x": 0.47291,
+     "y": 0.441203
+    },
+    {
+     "name": "Hall",
+     "area": "B",
+     "x": 0.285377,
+     "y": 0.201635
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.422291,
+     "y": 0.592233
+    },
+    {
+     "name": "Fountain",
+     "area": "B",
+     "x": 0.258905,
+     "y": 0.629074
+    },
+    {
+     "name": "Long",
+     "area": "B",
+     "x": 0.192686,
+     "y": 0.515233
+    },
+    {
+     "name": "Short",
+     "area": "B",
+     "x": 0.39661,
+     "y": 0.529542
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.291885,
+     "y": 0.312188
+    },
+    {
+     "name": "Teleporter",
+     "area": "B",
+     "x": 0.150736,
+     "y": 0.434927
+    },
+    {
+     "name": "Window",
+     "area": "B",
+     "x": 0.322686,
+     "y": 0.446786
+    },
+    {
+     "name": "Bath",
+     "area": "A",
+     "x": 0.839471,
+     "y": 0.43028
+    },
+    {
+     "name": "Cave",
+     "area": "Attacker Side",
+     "x": 0.592101,
+     "y": 0.736263
+    },
+    {
+     "name": "Cubby",
+     "area": "A",
+     "x": 0.58726,
+     "y": 0.459861
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.516898,
+     "y": 0.103693
+    },
+    {
+     "name": "Elbow",
+     "area": "B",
+     "x": 0.158316,
+     "y": 0.306005
+    },
+    {
+     "name": "Garden",
+     "area": "B",
+     "x": 0.246651,
+     "y": 0.428064
+    },
+    {
+     "name": "Lamps",
+     "area": "A",
+     "x": 0.581655,
+     "y": 0.339247
+    },
+    {
+     "name": "Tower",
+     "area": "A",
+     "x": 0.72779,
+     "y": 0.208084
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/listviewicontall.png",
+   "path": "/Game/Maps/Duality/Duality"
+  },
+  {
+   "id": "breeze",
+   "name": "Breeze",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "26°11'AG\"N 71°10'WY\"W",
+   "splash": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/displayicon.png",
+   "callouts": [
+    {
+     "name": "Hall",
+     "area": "Mid",
+     "x": 0.639496,
+     "y": 0.535118
+    },
+    {
+     "name": "Bridge",
+     "area": "A",
+     "x": 0.711873,
+     "y": 0.245078
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.711873,
+     "y": 0.210078
+    },
+    {
+     "name": "Arches",
+     "area": "Defender Side",
+     "x": 0.374123,
+     "y": 0.175078
+    },
+    {
+     "name": "Wood Doors",
+     "area": "Mid",
+     "x": 0.643623,
+     "y": 0.495328
+    },
+    {
+     "name": "Pillar",
+     "area": "Mid",
+     "x": 0.498373,
+     "y": 0.540828
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.501873,
+     "y": 0.400828
+    },
+    {
+     "name": "Nest",
+     "area": "Mid",
+     "x": 0.484373,
+     "y": 0.227578
+    },
+    {
+     "name": "Window",
+     "area": "B",
+     "x": 0.172873,
+     "y": 0.677328
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.153623,
+     "y": 0.584578
+    },
+    {
+     "name": "Elbow",
+     "area": "B",
+     "x": 0.262123,
+     "y": 0.505828
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.069623,
+     "y": 0.381578
+    },
+    {
+     "name": "Tunnel",
+     "area": "B",
+     "x": 0.363623,
+     "y": 0.381578
+    },
+    {
+     "name": "Ramp",
+     "area": "A",
+     "x": 0.655873,
+     "y": 0.322078
+    },
+    {
+     "name": "Back",
+     "area": "B",
+     "x": 0.067873,
+     "y": 0.304578
+    },
+    {
+     "name": "Wall",
+     "area": "B",
+     "x": 0.255123,
+     "y": 0.234578
+    },
+    {
+     "name": "Cannon",
+     "area": "Mid",
+     "x": 0.335623,
+     "y": 0.630078
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.498373,
+     "y": 0.722828
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.703123,
+     "y": 0.920578
+    },
+    {
+     "name": "Shop",
+     "area": "A",
+     "x": 0.762623,
+     "y": 0.682578
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.907873,
+     "y": 0.495328
+    },
+    {
+     "name": "Pyramids",
+     "area": "A",
+     "x": 0.846623,
+     "y": 0.469078
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.433623,
+     "y": 0.873328
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/listviewicontall.png",
+   "path": "/Game/Maps/Foxtrot/Foxtrot"
+  },
+  {
+   "id": "corrode",
+   "name": "Corrode",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "48° 38' FH\" N8, 1° 33' YV\" W8",
+   "splash": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/displayicon.png",
+   "callouts": [
+    {
+     "name": "Crane",
+     "area": "A",
+     "x": 0.243008,
+     "y": 0.203473
+    },
+    {
+     "name": "Elbow",
+     "area": "A",
+     "x": 0.380943,
+     "y": 0.10917
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.452692,
+     "y": 0.37517
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.708193,
+     "y": 0.19667
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.611943,
+     "y": 0.08467
+    },
+    {
+     "name": "Pocket",
+     "area": "A",
+     "x": 0.470193,
+     "y": 0.10917
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.398443,
+     "y": 0.25792
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.923408,
+     "y": 0.50175
+    },
+    {
+     "name": "Yard",
+     "area": "A",
+     "x": 0.470193,
+     "y": 0.19667
+    },
+    {
+     "name": "Arch",
+     "area": "B",
+     "x": 0.218192,
+     "y": 0.716899
+    },
+    {
+     "name": "Elbow",
+     "area": "B",
+     "x": 0.321442,
+     "y": 0.891421
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.398442,
+     "y": 0.59042
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.720442,
+     "y": 0.616671
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.578692,
+     "y": 0.690171
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.538442,
+     "y": 0.490671
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.443942,
+     "y": 0.690171
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.321442,
+     "y": 0.746171
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.123693,
+     "y": 0.49942
+    },
+    {
+     "name": "Stairs",
+     "area": "Mid",
+     "x": 0.422942,
+     "y": 0.49067
+    },
+    {
+     "name": "Window",
+     "area": "Mid",
+     "x": 0.309192,
+     "y": 0.49067
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.398442,
+     "y": 0.49067
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/listviewicontall.png",
+   "path": "/Game/Maps/Rook/Rook"
+  },
+  {
+   "id": "fracture",
+   "name": "Fracture",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "35°48'BI\"N 106°08'YQ\"W",
+   "splash": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
+   "callouts": [
+    {
+     "name": "Bridge",
+     "area": "Attacker Side",
+     "x": 0.497984,
+     "y": 0.125974
+    },
+    {
+     "name": "Bench",
+     "area": "B",
+     "x": 0.330986,
+     "y": 0.260992
+    },
+    {
+     "name": "Arcade",
+     "area": "B",
+     "x": 0.23099,
+     "y": 0.361768
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.120074,
+     "y": 0.441796
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.093476,
+     "y": 0.518002
+    },
+    {
+     "name": "Generator",
+     "area": "B",
+     "x": 0.293312,
+     "y": 0.50365
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.343154,
+     "y": 0.438442
+    },
+    {
+     "name": "Canteen",
+     "area": "B",
+     "x": 0.312188,
+     "y": 0.601228
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.658508,
+     "y": 0.486802
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.504146,
+     "y": 0.441718
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.140198,
+     "y": 0.69046
+    },
+    {
+     "name": "Tree",
+     "area": "B",
+     "x": 0.23645,
+     "y": 0.768616
+    },
+    {
+     "name": "Tunnel",
+     "area": "B",
+     "x": 0.240428,
+     "y": 0.57853
+    },
+    {
+     "name": "Hall",
+     "area": "A",
+     "x": 0.71745,
+     "y": 0.760929
+    },
+    {
+     "name": "Door",
+     "area": "A",
+     "x": 0.708308,
+     "y": 0.702873
+    },
+    {
+     "name": "Rope",
+     "area": "A",
+     "x": 0.639058,
+     "y": 0.638057
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.826127,
+     "y": 0.69734
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.820107,
+     "y": 0.522077
+    },
+    {
+     "name": "Drop",
+     "area": "A",
+     "x": 0.777393,
+     "y": 0.429955
+    },
+    {
+     "name": "Dish",
+     "area": "A",
+     "x": 0.665506,
+     "y": 0.274746
+    },
+    {
+     "name": "Gate",
+     "area": "A",
+     "x": 0.679022,
+     "y": 0.14485
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.482973,
+     "y": 0.816933
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/listviewicontall.png",
+   "path": "/Game/Maps/Canyon/Canyon"
+  },
+  {
+   "id": "haven",
+   "name": "Haven",
+   "sites": "A/B/C Sites",
+   "about": "",
+   "coordinates": "27°28'A'N,89°38'WZ'E",
+   "splash": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
+   "callouts": [
+    {
+     "name": "Garden",
+     "area": "A",
+     "x": 0.74218,
+     "y": 0.410208
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.289774,
+     "y": 0.324396
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.623919,
+     "y": 0.384838
+    },
+    {
+     "name": "Long",
+     "area": "A",
+     "x": 0.575864,
+     "y": 0.177001
+    },
+    {
+     "name": "Sewer",
+     "area": "A",
+     "x": 0.499771,
+     "y": 0.383762
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.401522,
+     "y": 0.16953
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.895241,
+     "y": 0.512096
+    },
+    {
+     "name": "Back",
+     "area": "B",
+     "x": 0.293592,
+     "y": 0.495266
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.4011,
+     "y": 0.501375
+    },
+    {
+     "name": "Link",
+     "area": "C",
+     "x": 0.343119,
+     "y": 0.64931
+    },
+    {
+     "name": "Lobby",
+     "area": "C",
+     "x": 0.664424,
+     "y": 0.765892
+    },
+    {
+     "name": "Long",
+     "area": "C",
+     "x": 0.644135,
+     "y": 0.894489
+    },
+    {
+     "name": "Garage",
+     "area": "C",
+     "x": 0.493481,
+     "y": 0.629222
+    },
+    {
+     "name": "Window",
+     "area": "C",
+     "x": 0.418957,
+     "y": 0.643488
+    },
+    {
+     "name": "Site",
+     "area": "C",
+     "x": 0.417658,
+     "y": 0.821088
+    },
+    {
+     "name": "Cubby",
+     "area": "C",
+     "x": 0.60133,
+     "y": 0.801711
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.139847,
+     "y": 0.421755
+    },
+    {
+     "name": "Doors",
+     "area": "Mid",
+     "x": 0.623731,
+     "y": 0.631394
+    },
+    {
+     "name": "Courtyard",
+     "area": "Mid",
+     "x": 0.589998,
+     "y": 0.506068
+    },
+    {
+     "name": "Window",
+     "area": "Mid",
+     "x": 0.675857,
+     "y": 0.496461
+    },
+    {
+     "name": "Tower",
+     "area": "A",
+     "x": 0.308011,
+     "y": 0.138623
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/listviewicontall.png",
+   "path": "/Game/Maps/Triad/Triad"
+  },
+  {
+   "id": "icebox",
+   "name": "Icebox",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "76°44' A\"N 149°30' Z\"E",
+   "splash": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/displayicon.png",
+   "callouts": [
+    {
+     "name": "Garage",
+     "area": "B",
+     "x": 0.357614,
+     "y": 0.394687
+    },
+    {
+     "name": "Belt",
+     "area": "A",
+     "x": 0.399014,
+     "y": 0.823087
+    },
+    {
+     "name": "Nest",
+     "area": "A",
+     "x": 0.525014,
+     "y": 0.783487
+    },
+    {
+     "name": "Pipes",
+     "area": "A",
+     "x": 0.492614,
+     "y": 0.747487
+    },
+    {
+     "name": "Rafters",
+     "area": "A",
+     "x": 0.766214,
+     "y": 0.769087
+    },
+    {
+     "name": "Screen",
+     "area": "A",
+     "x": 0.699614,
+     "y": 0.671887
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.690614,
+     "y": 0.765487
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.139814,
+     "y": 0.587287
+    },
+    {
+     "name": "Yellow",
+     "area": "B",
+     "x": 0.458414,
+     "y": 0.157087
+    },
+    {
+     "name": "Back",
+     "area": "B",
+     "x": 0.767582,
+     "y": 0.286615
+    },
+    {
+     "name": "Cubby",
+     "area": "B",
+     "x": 0.390014,
+     "y": 0.229087
+    },
+    {
+     "name": "Green",
+     "area": "B",
+     "x": 0.409814,
+     "y": 0.337087
+    },
+    {
+     "name": "Hall",
+     "area": "B",
+     "x": 0.679814,
+     "y": 0.283087
+    },
+    {
+     "name": "Hut",
+     "area": "B",
+     "x": 0.777014,
+     "y": 0.407287
+    },
+    {
+     "name": "Kitchen",
+     "area": "B",
+     "x": 0.705277,
+     "y": 0.464625
+    },
+    {
+     "name": "Orange",
+     "area": "B",
+     "x": 0.582614,
+     "y": 0.350191
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.645614,
+     "y": 0.180487
+    },
+    {
+     "name": "Snowman",
+     "area": "B",
+     "x": 0.745357,
+     "y": 0.142687
+    },
+    {
+     "name": "Snow Pile",
+     "area": "B",
+     "x": 0.640214,
+     "y": 0.432487
+    },
+    {
+     "name": "Tube",
+     "area": "B",
+     "x": 0.552014,
+     "y": 0.470287
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.969614,
+     "y": 0.574687
+    },
+    {
+     "name": "Blue",
+     "area": "Mid",
+     "x": 0.530414,
+     "y": 0.508087
+    },
+    {
+     "name": "Boiler",
+     "area": "Mid",
+     "x": 0.670814,
+     "y": 0.547687
+    },
+    {
+     "name": "Pallet",
+     "area": "Mid",
+     "x": 0.588014,
+     "y": 0.625087
+    },
+    {
+     "name": "Fence",
+     "area": "B",
+     "x": 0.719054,
+     "y": 0.278551
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/listviewicontall.png",
+   "path": "/Game/Maps/Port/Port"
+  },
+  {
+   "id": "lotus",
+   "name": "Lotus",
+   "sites": "A/B/C Sites",
+   "about": "",
+   "coordinates": "14°07'AD.4\"N8 74°53'XY\"E8",
+   "splash": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
+   "callouts": [
+    {
+     "name": "Top",
+     "area": "A",
+     "x": 0.818071,
+     "y": 0.25101
+    },
+    {
+     "name": "Drop",
+     "area": "A",
+     "x": 0.893477,
+     "y": 0.232573
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.854915,
+     "y": 0.360793
+    },
+    {
+     "name": "Hut",
+     "area": "A",
+     "x": 0.854915,
+     "y": 0.347695
+    },
+    {
+     "name": "Tree",
+     "area": "A",
+     "x": 0.854915,
+     "y": 0.474986
+    },
+    {
+     "name": "Door",
+     "area": "A",
+     "x": 0.829471,
+     "y": 0.513922
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.754292,
+     "y": 0.536994
+    },
+    {
+     "name": "Rubble",
+     "area": "A",
+     "x": 0.808899,
+     "y": 0.600875
+    },
+    {
+     "name": "Root",
+     "area": "A",
+     "x": 0.691968,
+     "y": 0.600875
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.665546,
+     "y": 0.724364
+    },
+    {
+     "name": "Lobby",
+     "area": "C",
+     "x": 0.341275,
+     "y": 0.816695
+    },
+    {
+     "name": "Pillars",
+     "area": "B",
+     "x": 0.502898,
+     "y": 0.661045
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.451342,
+     "y": 0.56662
+    },
+    {
+     "name": "Door",
+     "area": "C",
+     "x": 0.328587,
+     "y": 0.570808
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.502898,
+     "y": 0.459254
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.6051,
+     "y": 0.484955
+    },
+    {
+     "name": "Upper",
+     "area": "B",
+     "x": 0.564039,
+     "y": 0.36458
+    },
+    {
+     "name": "Waterfall",
+     "area": "C",
+     "x": 0.3112,
+     "y": 0.433926
+    },
+    {
+     "name": "Link",
+     "area": "C",
+     "x": 0.355581,
+     "y": 0.377456
+    },
+    {
+     "name": "Stairs",
+     "area": "A",
+     "x": 0.732776,
+     "y": 0.323185
+    },
+    {
+     "name": "Mound",
+     "area": "C",
+     "x": 0.341275,
+     "y": 0.639564
+    },
+    {
+     "name": "Main",
+     "area": "C",
+     "x": 0.228121,
+     "y": 0.535341
+    },
+    {
+     "name": "Bend",
+     "area": "C",
+     "x": 0.074525,
+     "y": 0.51041
+    },
+    {
+     "name": "Site",
+     "area": "C",
+     "x": 0.147646,
+     "y": 0.437032
+    },
+    {
+     "name": "Hall",
+     "area": "C",
+     "x": 0.147646,
+     "y": 0.348804
+    },
+    {
+     "name": "Gravel",
+     "area": "C",
+     "x": 0.328624,
+     "y": 0.274297
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.577032,
+     "y": 0.220305
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.510754,
+     "y": 0.816859
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/listviewicontall.png",
+   "path": "/Game/Maps/Jam/Jam"
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "38°42'ED\"N8 9°08'XS\"W8",
+   "splash": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
+   "callouts": [
+    {
+     "name": "Hall",
+     "area": "B",
+     "x": 0.094046,
+     "y": 0.331358
+    },
+    {
+     "name": "Doors",
+     "area": "Mid",
+     "x": 0.527053,
+     "y": 0.549319
+    },
+    {
+     "name": "Connector",
+     "area": "Mid",
+     "x": 0.620872,
+     "y": 0.444346
+    },
+    {
+     "name": "Water",
+     "area": "Defender Side",
+     "x": 0.620872,
+     "y": 0.306991
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.510015,
+     "y": 0.050804
+    },
+    {
+     "name": "Flowers",
+     "area": "A",
+     "x": 0.676042,
+     "y": 0.193426
+    },
+    {
+     "name": "Secret",
+     "area": "A",
+     "x": 0.779327,
+     "y": 0.100281
+    },
+    {
+     "name": "Dugout",
+     "area": "A",
+     "x": 0.937086,
+     "y": 0.318485
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.914892,
+     "y": 0.400136
+    },
+    {
+     "name": "Records",
+     "area": "Defender Side",
+     "x": 0.365788,
+     "y": 0.21611
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.537019,
+     "y": 0.754166
+    },
+    {
+     "name": "Tunnel",
+     "area": "B",
+     "x": 0.312369,
+     "y": 0.21611
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.258064,
+     "y": 0.250409
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.778819,
+     "y": 0.419267
+    },
+    {
+     "name": "Restaurant",
+     "area": "A",
+     "x": 0.699893,
+     "y": 0.570441
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.434321,
+     "y": 0.564754
+    },
+    {
+     "name": "Art",
+     "area": "A",
+     "x": 0.746206,
+     "y": 0.560184
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.77552,
+     "y": 0.44371
+    },
+    {
+     "name": "Plaza",
+     "area": "Mid",
+     "x": 0.455119,
+     "y": 0.701516
+    },
+    {
+     "name": "Shops",
+     "area": "Mid",
+     "x": 0.367369,
+     "y": 0.853616
+    },
+    {
+     "name": "Club",
+     "area": "B",
+     "x": 0.367369,
+     "y": 0.853616
+    },
+    {
+     "name": "Ramp",
+     "area": "B",
+     "x": 0.184069,
+     "y": 0.779516
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.139219,
+     "y": 0.600116
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.258169,
+     "y": 0.463616
+    },
+    {
+     "name": "Screen",
+     "area": "B",
+     "x": 0.090396,
+     "y": 0.427702
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.433669,
+     "y": 0.958916
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/listviewicontall.png",
+   "path": "/Game/Maps/Pitt/Pitt"
+  },
+  {
+   "id": "split",
+   "name": "Split",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "35°41'CD'N,139°41'WX'E",
+   "splash": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
+   "callouts": [
+    {
+     "name": "Back",
+     "area": "A",
+     "x": 0.229261,
+     "y": 0.124664
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.650484,
+     "y": 0.166069
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.491747,
+     "y": 0.20774
+    },
+    {
+     "name": "Rafters",
+     "area": "A",
+     "x": 0.35403,
+     "y": 0.273669
+    },
+    {
+     "name": "Ramps",
+     "area": "A",
+     "x": 0.471688,
+     "y": 0.359838
+    },
+    {
+     "name": "Screens",
+     "area": "A",
+     "x": 0.150436,
+     "y": 0.256978
+    },
+    {
+     "name": "Sewer",
+     "area": "A",
+     "x": 0.657542,
+     "y": 0.318295
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.31482,
+     "y": 0.183663
+    },
+    {
+     "name": "Tower",
+     "area": "A",
+     "x": 0.315826,
+     "y": 0.335908
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.846836,
+     "y": 0.549224
+    },
+    {
+     "name": "Alley",
+     "area": "B",
+     "x": 0.213017,
+     "y": 0.787902
+    },
+    {
+     "name": "Back",
+     "area": "B",
+     "x": 0.263642,
+     "y": 0.939938
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.657345,
+     "y": 0.699736
+    },
+    {
+     "name": "Garage",
+     "area": "B",
+     "x": 0.542042,
+     "y": 0.868459
+    },
+    {
+     "name": "Rafters",
+     "area": "B",
+     "x": 0.36868,
+     "y": 0.747275
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.353536,
+     "y": 0.866623
+    },
+    {
+     "name": "Stairs",
+     "area": "B",
+     "x": 0.314832,
+     "y": 0.614782
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.429553,
+     "y": 0.684404
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.687465,
+     "y": 0.796766
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.14292,
+     "y": 0.530474
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.61603,
+     "y": 0.547611
+    },
+    {
+     "name": "Mail",
+     "area": "Mid",
+     "x": 0.467114,
+     "y": 0.607462
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.483627,
+     "y": 0.539865
+    },
+    {
+     "name": "Vent",
+     "area": "Mid",
+     "x": 0.425783,
+     "y": 0.451475
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/listviewicontall.png",
+   "path": "/Game/Maps/Bonsai/Bonsai"
+  },
+  {
+   "id": "summit",
+   "name": "Summit",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "29° 18' FC\" N, 110° 25' ZQ\" E",
+   "splash": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/displayicon.png",
+   "callouts": [
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.484276,
+     "y": 0.416391
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.536776,
+     "y": 0.677016
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.694276,
+     "y": 0.740766
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.694276,
+     "y": 0.566391
+    },
+    {
+     "name": "Garden",
+     "area": "A",
+     "x": 0.791776,
+     "y": 0.403266
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.917401,
+     "y": 0.403266
+    },
+    {
+     "name": "Art",
+     "area": "A",
+     "x": 0.791776,
+     "y": 0.264516
+    },
+    {
+     "name": "Cave",
+     "area": "A",
+     "x": 0.956776,
+     "y": 0.264516
+    },
+    {
+     "name": "Hall",
+     "area": "A",
+     "x": 0.692401,
+     "y": 0.264516
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.651151,
+     "y": 0.360141
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.289276,
+     "y": 0.594516
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.510526,
+     "y": 0.073266
+    },
+    {
+     "name": "Window",
+     "area": "Mid",
+     "x": 0.484276,
+     "y": 0.326391
+    },
+    {
+     "name": "Gym",
+     "area": "B",
+     "x": 0.279901,
+     "y": 0.189516
+    },
+    {
+     "name": "Trophy",
+     "area": "B",
+     "x": 0.323026,
+     "y": 0.298266
+    },
+    {
+     "name": "Tower",
+     "area": "B",
+     "x": 0.156151,
+     "y": 0.215766
+    },
+    {
+     "name": "Drop",
+     "area": "B",
+     "x": 0.053026,
+     "y": 0.240141
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.150526,
+     "y": 0.337641
+    },
+    {
+     "name": "Link",
+     "area": "B",
+     "x": 0.330526,
+     "y": 0.416391
+    },
+    {
+     "name": "Fountain",
+     "area": "Mid",
+     "x": 0.510526,
+     "y": 0.553266
+    },
+    {
+     "name": "Bend",
+     "area": "Mid",
+     "x": 0.636151,
+     "y": 0.493266
+    },
+    {
+     "name": "Tiles",
+     "area": "Mid",
+     "x": 0.364919,
+     "y": 0.606821
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.186151,
+     "y": 0.491391
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.039901,
+     "y": 0.896391
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/listviewicontall.png",
+   "path": "/Game/Maps/Plummet/Plummet"
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset",
+   "sites": "A/B Sites",
+   "about": "",
+   "coordinates": "34° 2′ C″ N, 118° 12′ YT″ W",
+   "splash": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
+   "minimap": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
+   "callouts": [
+    {
+     "name": "Boba",
+     "area": "B",
+     "x": 0.1256,
+     "y": 0.344025
+    },
+    {
+     "name": "Tiles",
+     "area": "Mid",
+     "x": 0.5312,
+     "y": 0.656025
+    },
+    {
+     "name": "Market",
+     "area": "B",
+     "x": 0.2348,
+     "y": 0.531225
+    },
+    {
+     "name": "Site",
+     "area": "B",
+     "x": 0.0437,
+     "y": 0.562425
+    },
+    {
+     "name": "Main",
+     "area": "B",
+     "x": 0.0593,
+     "y": 0.671625
+    },
+    {
+     "name": "Lobby",
+     "area": "B",
+     "x": 0.2972,
+     "y": 0.780825
+    },
+    {
+     "name": "Bottom",
+     "area": "Mid",
+     "x": 0.34205,
+     "y": 0.656025
+    },
+    {
+     "name": "Courtyard",
+     "area": "Mid",
+     "x": 0.4064,
+     "y": 0.562425
+    },
+    {
+     "name": "Lobby",
+     "area": "A",
+     "x": 0.656,
+     "y": 0.656025
+    },
+    {
+     "name": "Main",
+     "area": "A",
+     "x": 0.6716,
+     "y": 0.546825
+    },
+    {
+     "name": "Link",
+     "area": "A",
+     "x": 0.734,
+     "y": 0.344025
+    },
+    {
+     "name": "Site",
+     "area": "A",
+     "x": 0.7496,
+     "y": 0.437625
+    },
+    {
+     "name": "Elbow",
+     "area": "A",
+     "x": 0.8276,
+     "y": 0.500025
+    },
+    {
+     "name": "Alley",
+     "area": "A",
+     "x": 0.7808,
+     "y": 0.250425
+    },
+    {
+     "name": "Spawn",
+     "area": "Defender Side",
+     "x": 0.34485,
+     "y": 0.218798
+    },
+    {
+     "name": "Top",
+     "area": "Mid",
+     "x": 0.344,
+     "y": 0.359625
+    },
+    {
+     "name": "Spawn",
+     "area": "Attacker Side",
+     "x": 0.4688,
+     "y": 0.985575
+    }
+   ],
+   "strip": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/listviewicontall.png",
+   "path": "/Game/Maps/Juliett/Juliett"
+  }
+ ]
+}

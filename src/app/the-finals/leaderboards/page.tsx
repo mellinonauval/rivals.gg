@@ -37,7 +37,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
     if (q) p.set("q", q);
     if ((next.page ?? 1) > 1) p.set("page", String(next.page));
     const qs = p.toString();
-    return qs ? `/leaderboards?${qs}` : "/leaderboards";
+    return qs ? `/the-finals/leaderboards?${qs}` : "/the-finals/leaderboards";
   };
 
   const podiumRows = podium ? rows.slice(0, 3) : [];
@@ -55,7 +55,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
                 {cutoff ? ` Ruby ${live ? "takes" : "took"} ${num(cutoff)}.` : ""}
               </p>
             </div>
-            <form action="/leaderboards" className="flex w-full">
+            <form action="/the-finals/leaderboards" className="flex w-full">
               {!live && <input type="hidden" name="season" value={season} />}
               <label htmlFor="q" className="sr-only">Filter by name</label>
               <input id="q" name="q" defaultValue={q} placeholder={`Name in Season ${season}`} className="h-14 min-w-0 flex-1 bg-white px-4 text-ink placeholder:text-mute" />
@@ -86,7 +86,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
           {!rows.length ? (
             <div className="py-16">
               <h2 className="h2">No match for “{q}”</h2>
-              <p className="mt-4 text-mute">They may have missed the top 10,000 in Season {season}. <Link href={`/leaderboards${live ? "" : `?season=${season}`}`} className="link text-ink">Clear the filter</Link> or pick another season.</p>
+              <p className="mt-4 text-mute">They may have missed the top 10,000 in Season {season}. <Link href={`/the-finals/leaderboards${live ? "" : `?season=${season}`}`} className="link text-ink">Clear the filter</Link> or pick another season.</p>
             </div>
           ) : (
             <table className="w-full table-fixed border-collapse text-left">
