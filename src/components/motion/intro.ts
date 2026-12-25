@@ -6,7 +6,8 @@ export const INTRO_SCRIPT = `(function(){try{
 if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("rivals-in"))return;
 sessionStorage.setItem("rivals-in","1");
 var d=document.documentElement;d.setAttribute("data-intro","");
-d.style.setProperty("--cut-x",(65-30*innerHeight/Math.max(560,innerHeight-148))+"%");
+var w=innerWidth,h=innerHeight,f=w>1920?Math.max(16,Math.min(w/120,h/62)):16,s=h<=500&&w>h?h:Math.max(35*f,h-9.25*f);
+d.style.setProperty("--cut-x",(65-30*h/s)+"%");
 setTimeout(function(){if(d.hasAttribute("data-intro")){d.removeAttribute("data-intro");dispatchEvent(new Event("rivals:in"))}},9000);
 }catch(e){}})()`;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion } from "framer-motion";
+import * as M from "framer-motion/m";
 import { calm, gsap, useGSAP } from "@/components/motion/gsap";
 import type { Weapon } from "@/lib/meta";
 
@@ -11,7 +11,7 @@ const TARGETS = [
   { at: "20 m", left: 65, bottom: 27, h: 44 },
   { at: "30 m+", left: 85, bottom: 34, h: 34 },
 ];
-const MASK = "url(/images/contestant-medium-hd.webp)";
+const MASK = "url(/images/contestant-medium-hd-489.webp)";
 
 /** A shooting range: each target fills up with the share of damage that still lands at that distance. */
 export function Range({ w }: { w: Weapon }) {
@@ -27,7 +27,7 @@ export function Range({ w }: { w: Weapon }) {
 
   return (
     <div ref={ref} role="img" aria-label={`Damage kept: ${w.falloff.map((v, i) => `${v}% at ${TARGETS[i].at}`).join(", ")}`}
-      className="relative h-[300px] overflow-hidden bg-[#0C0918] md:h-[380px]">
+      className="relative h-[18.75rem] overflow-hidden bg-[#0C0918] md:h-[23.75rem]">
       {/* Back wall and floor meet at the horizon */}
       <div aria-hidden className="led absolute inset-x-0 top-0 h-[52%] bg-studio" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[48%] [perspective:420px]">
@@ -38,7 +38,7 @@ export function Range({ w }: { w: Weapon }) {
         <div key={t.at} aria-hidden className="absolute -translate-x-1/2" style={{ left: `${t.left}%`, bottom: `${t.bottom}%`, height: `${t.h}%`, aspectRatio: "416/893" }}>
           <div data-target className="relative h-full w-full">
             <div className="absolute inset-0 bg-ink" style={{ maskImage: MASK, WebkitMaskImage: MASK, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}>
-              <motion.div className="absolute inset-x-0 bottom-0 bg-cash" initial={false} animate={{ height: `${w.falloff[i]}%` }} transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.18 + i * 0.06 }} />
+              <M.div className="absolute inset-x-0 bottom-0 bg-cash" initial={false} animate={{ height: `${w.falloff[i]}%` }} transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.18 + i * 0.06 }} />
             </div>
           </div>
           <span className="absolute bottom-[8%] left-[96%] whitespace-nowrap text-white">

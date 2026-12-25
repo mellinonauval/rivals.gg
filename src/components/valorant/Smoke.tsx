@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { lite, pace } from "@/lib/pace";
 import type { Tones } from "@/lib/smoke";
 
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -45,23 +46,29 @@ export function Smoke({ tones, from, scale = 1.7, className = "" }: { tones: Ton
     const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!gl || !gl.getExtension("OES_standard_derivatives")) return; // the CSS colour behind stays
     const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    let L = {} as Record<"res" | "ptr" | "from" | "time" | "t" | "scale" | "a" | "b", WebGLUniformLocation | null>;
+    const boot = () => {
     const prog = gl.createProgram()!;
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, "#extension GL_OES_standard_derivatives : enable\n" + FRAG));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.style.display = "none"; return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "p");
     gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
-    const L = { res: u("uRes"), ptr: u("uPtr"), from: u("uFrom"), time: u("uTime"), t: u("uT"), scale: u("uScale"), a: u("uA"), b: u("uB") };
-
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let a = next.current, b = next.current, t = 1, time = 20, last = 0, raf = 0, seen = true;
-    let px = -1, py = -1, tx = -1, ty = -1;
+    L = { res: u("uRes"), ptr: u("uPtr"), from: u("uFrom"), time: u("uTime"), t: u("uT"), scale: u("uScale"), a: u("uA"), b: u("uB") };
     gl.uniform1f(L.scale, scale);
+    return true;
+    };
+    if (!boot()) { cv.style.display = "none"; return; }
+
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || lite();
+    let a = next.current, b = next.current, t = 1, time = 20, last = 0, raf = 0, seen = true;
+    let quality = 1, prev = 0;
+    let px = -1, py = -1, tx = -1, ty = -1;
     const send = () => { gl.uniform3fv(L.a, a.flat()); gl.uniform3fv(L.b, b.flat()); };
     send();
 
@@ -70,13 +77,15 @@ export function Smoke({ tones, from, scale = 1.7, className = "" }: { tones: Ton
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const size = () => {
-      const k = Math.min(1, 1100 / Math.max(1, cv.clientWidth)); // smoke doesn't need every pixel
+      const k = Math.min(1, 1000 / Math.max(1, cv.clientWidth)) * quality; // smoke doesn't need every pixel
       cv.width = Math.max(1, Math.round(cv.clientWidth * k)); cv.height = Math.max(1, Math.round(cv.clientHeight * k));
       gl.viewport(0, 0, cv.width, cv.height); draw();
     };
+    const tune = pace((q) => { quality = q; size(); });
     const loop = (now: number) => {
       raf = 0;
       if (!seen || document.hidden) return;
+      tune(now - prev); prev = now;
       const dt = Math.min(0.06, (now - last) / 1000);
       if (dt >= 0.03 || t < 1) {
         last = now; time += dt; t = Math.min(1, t + dt / 0.95);
@@ -85,7 +94,7 @@ export function Smoke({ tones, from, scale = 1.7, className = "" }: { tones: Ton
       }
       raf = requestAnimationFrame(loop);
     };
-    const wake = () => { if (!raf && !still && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    const wake = () => { if (!raf && !still && seen) { last = prev = performance.now(); raf = requestAnimationFrame(loop); } };
     change.current = () => {
       if (next.current === b) return;
       a = b; b = next.current; t = still ? 1 : 0;
@@ -100,11 +109,17 @@ export function Smoke({ tones, from, scale = 1.7, className = "" }: { tones: Ton
     };
     const ro = new ResizeObserver(size); ro.observe(cv);
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }); io.observe(cv);
+    // Phones may take the GPU away from a background tab; start over when it comes back.
+    const lost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; };
+    const back = () => { if (boot()) { send(); size(); wake(); } };
+    cv.addEventListener("webglcontextlost", lost);
+    cv.addEventListener("webglcontextrestored", back);
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("visibilitychange", wake);
     wake();
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); change.current = () => {};
+      cv.removeEventListener("webglcontextlost", lost); cv.removeEventListener("webglcontextrestored", back);
       window.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", wake);
     };
   }, [scale, from]);

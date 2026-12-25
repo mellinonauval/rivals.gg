@@ -51,7 +51,7 @@ export function Header({ valorantBoard = false }: { valorantBoard?: boolean }) {
   return (
     <header className={cn("top-0 z-50 w-full text-white transition-colors", home ? "fixed" : "sticky", home && overStage ? "bg-gradient-to-b from-[#17060F]/85 to-transparent" : "bg-ink")}>
       <div className="wrap flex h-16 items-center gap-3 md:gap-8">
-        <Link href="/" aria-label="rivals.gg home" className="shrink-0"><Logo /></Link>
+        <Link href="/" aria-label="rivals.gg home" className="shrink-0"><Logo className="h-[1.4rem] min-[360px]:h-7 md:h-[1.875rem]" /></Link>
         <nav aria-label="Game" className="hidden md:flex">
           {GAMES.map((g) => (
             <Link key={g.id} href={g.home} aria-current={g.id === game?.id ? "true" : undefined}

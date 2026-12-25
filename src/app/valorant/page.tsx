@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AgentStage } from "@/components/valorant/AgentStage";
 import { Doors } from "@/components/valorant/Doors";
-import { VALORANT } from "@/lib/valorant";
+import { VALORANT } from "@/lib/valdata";
 
 export const metadata: Metadata = { title: "VALORANT agents", description: "Every VALORANT agent and ability, plus damage by distance for every weapon and callouts for every map." };
 

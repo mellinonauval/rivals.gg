@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GunRange } from "@/components/valorant/GunRange";
-import { VALORANT } from "@/lib/valorant";
+import { VALORANT } from "@/lib/valdata";
 
 export const metadata: Metadata = { title: "VALORANT weapons", description: "Damage, shots to kill and time to kill for every VALORANT weapon at any distance." };
 

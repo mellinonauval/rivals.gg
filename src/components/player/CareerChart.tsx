@@ -11,8 +11,8 @@ export function CareerChart({ career }: { career: CareerSeason[] }) {
   return (
     // rtl makes a narrow screen open on the latest season instead of the first
     <div dir="rtl" className="flex-1 overflow-x-auto pb-2">
-      <div dir="ltr" className="flex h-full min-w-[640px] flex-col pl-16 pr-2">
-        <div className="relative mb-8 mt-10 min-h-[380px] flex-1">
+      <div dir="ltr" className="flex h-full min-w-[40rem] flex-col pl-16 pr-2">
+        <div className="relative mb-8 mt-10 min-h-[23.75rem] flex-1">
           {LINES.map((r) => (
             <div key={r} className={`absolute inset-x-0 border-t ${r === 500 ? "border-t-2 border-studio" : "border-ink-soft"}`} style={{ top: `${y(r)}%` }}>
               <span className={`absolute right-full -translate-y-1/2 pr-3 text-sm ${r === 500 ? "font-semibold text-white" : "text-haze"}`}>

@@ -1,5 +1,3 @@
-import * as THREE from "three";
-
 /**
  * The LED wall. One instanced mesh of square panels; every bit of motion happens in the
  * vertex shader from a single 0..1 progress value, so it costs the same on a phone.
@@ -11,8 +9,10 @@ const DOTS = 14; // LEDs along one panel edge
 const TEXT_H = 38; // LED rows the marquee occupies
 
 const vert = /* glsl */ `
-attribute vec2 aCell;
+attribute vec3 position, normal;
+attribute vec2 uv, aCell;
 attribute vec4 aRnd;
+uniform mat4 uProj, uView;
 uniform float uP, uTime, uSize, uPtrS;
 uniform vec2 uGrid, uPtr, uImpact;
 uniform vec3 uHit; // xy, age in seconds
@@ -53,10 +53,10 @@ void main(){
   p+=vec3(home,z)+off*k;
   vUv=uv; vCell=aCell; vFront=step(.5,normal.z); vBuild=bld; vLoose=k;
   vShade=mix(1., .5+.5*max(n.z,0.)+.25*max(dot(n,normalize(vec3(-.5,.8,.4))),0.), smoothstep(0.,.12,k));
-  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+  gl_Position=uProj*uView*vec4(p,1.);
 }`;
 
-const frag = /* glsl */ `
+const frag = /* glsl */ `#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform sampler2D uText; uniform vec2 uTextSize; uniform float uScroll, uBand;
 varying vec2 vUv; varying vec2 vCell; varying float vFront, vShade, vBuild, vLoose;
@@ -103,11 +103,7 @@ function marquee(segments: Segment[], family: string, minWidth: number, stretch 
       x += ctx.measureText(s.text).width;
     }
   }
-  const tex = new THREE.CanvasTexture(c);
-  tex.minFilter = tex.magFilter = THREE.NearestFilter;
-  tex.generateMipmaps = false;
-  tex.premultiplyAlpha = false;
-  return tex;
+  return c;
 }
 
 export interface Wall {
@@ -121,98 +117,151 @@ export interface Wall {
   dispose(): void;
 }
 
-export function createWall(canvas: HTMLCanvasElement, family: string): Wall {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
-  camera.position.z = 10;
+/** Unit box, 0.16 deep, as [position, normal, uv] per corner. */
+function box() {
+  const faces = [
+    [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
+    [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
+    [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+  ];
+  const data: number[] = [], index: number[] = [], half = [0.5, 0.5, 0.08];
+  faces.forEach(([n, u, v], f) => {
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      data.push(...n.map((_, k) => (n[k] + a * u[k] + b * v[k]) * half[k]), ...n, (a + 1) / 2, (b + 1) / 2);
+    }
+    index.push(...[0, 1, 2, 0, 2, 3].map((k) => f * 4 + k));
+  });
+  return { data: new Float32Array(data), index: new Uint16Array(index) };
+}
 
-  const u = {
-    uP: { value: 0 }, uTime: { value: 0 }, uSize: { value: 1 }, uPtrS: { value: 0 },
-    uGrid: { value: new THREE.Vector2() }, uPtr: { value: new THREE.Vector2() },
-    uImpact: { value: new THREE.Vector2() }, uHit: { value: new THREE.Vector3(0, 0, 9) },
-    uText: { value: null as THREE.Texture | null }, uTextSize: { value: new THREE.Vector2(1, TEXT_H) },
-    uScroll: { value: 0 }, uBand: { value: 0 },
+const FOV = Math.tan((35 * Math.PI) / 360), NEAR = 0.1, FAR = 60;
+const UNIFORMS = ["uP", "uTime", "uSize", "uPtrS", "uGrid", "uPtr", "uImpact", "uHit", "uText", "uTextSize", "uScroll", "uBand", "uProj", "uView"] as const;
+
+/** Plain WebGL 1 with two extensions every phone since 2014 has. Throws when there is no WebGL. */
+export function createWall(canvas: HTMLCanvasElement, family: string): Wall {
+  const gl = canvas.getContext("webgl", { antialias: true, alpha: true, powerPreference: "high-performance" });
+  const inst = gl?.getExtension("ANGLE_instanced_arrays");
+  if (!gl || !inst || !gl.getExtension("OES_standard_derivatives")) throw new Error("no webgl");
+
+  const cube = box();
+  let at = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
+  let cells: WebGLBuffer | null = null, tex: WebGLTexture | null = null, prog: WebGLProgram | null = null;
+  let quality = 1, count = 0, cols = 0, size = 1, band = 0, textW = 1, scroll = 0, time = 0, lost = false;
+  let ptrTarget = 0, ptrS = 0;
+  const rows = 14;
+  let view = { w: 1, h: 1 }, aspect = 1;
+  let text: { segments: Segment[]; stretch?: string } | null = null;
+  const ptr = [0, 0], impact = [0, 0], hit = [0, 0, 9], tilt = [0, 0], eye = [0, 0];
+
+  const attr = (name: string, n: number, stride: number, offset: number, per: number) => {
+    const l = gl.getAttribLocation(prog!, name);
+    if (l < 0) return;
+    gl.enableVertexAttribArray(l);
+    gl.vertexAttribPointer(l, n, gl.FLOAT, false, stride * 4, offset * 4);
+    inst.vertexAttribDivisorANGLE(l, per);
   };
-  const mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: u });
-  const box = new THREE.BoxGeometry(1, 1, 0.16);
-  let quality = 1;
-  let mesh: THREE.Mesh | null = null;
-  let scroll = 0;
-  let ptrTarget = 0;
-  let view = { w: 1, h: 1 };
-  const tilt = new THREE.Vector2();
+
+  // Everything the GPU holds. Runs again if a phone takes the context away and gives it back.
+  const boot = () => {
+    const shader = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    prog = gl.createProgram()!;
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, vert));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, frag));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("wall shader");
+    gl.useProgram(prog);
+    at = Object.fromEntries(UNIFORMS.map((u) => [u, gl.getUniformLocation(prog!, u)])) as typeof at;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, cube.index, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, cube.data, gl.STATIC_DRAW);
+    attr("position", 3, 8, 0, 0); attr("normal", 3, 8, 3, 0); attr("uv", 2, 8, 6, 0);
+    cells = gl.createBuffer();
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    gl.clearColor(0, 0, 0, 0);
+    cols = 0;
+  };
+  boot();
+
+  const onLost = (e: Event) => { e.preventDefault(); lost = true; };
+  const onBack = () => { lost = false; boot(); api.resize(); if (text) api.setText(text.segments, text.stretch); api.render(lastP, 0); };
+  canvas.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextrestored", onBack);
+  let lastP = 0;
 
   const api: Wall = {
     resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!w || !h) return;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, w < 768 ? 2 : 1.5) * quality);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      const vh = 2 * 10 * Math.tan((35 * Math.PI) / 360);
-      view = { w: vh * camera.aspect, h: vh };
-
-      const rows = 14, size = (vh * 1.16) / rows, cols = Math.ceil((view.w * 1.16) / size);
-      const portrait = w < h;
-      u.uSize.value = size;
-      u.uImpact.value.set(portrait ? 0 : view.w * 0.2, 0.3);
+      if (!w || !h || lost) return;
+      const ratio = Math.min(devicePixelRatio, w < 768 ? 2 : 1.5) * quality;
+      canvas.width = Math.floor(w * ratio); canvas.height = Math.floor(h * ratio);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      aspect = w / h;
+      const vh = 20 * FOV, portrait = w < h;
+      view = { w: vh * aspect, h: vh };
+      size = (vh * 1.16) / rows;
+      impact[0] = portrait ? 0 : view.w * 0.2; impact[1] = 0.3;
       // Marquee sits behind the contestants' heads.
-      u.uBand.value = Math.round(rows * DOTS * (portrait ? 0.39 : 0.63));
-      if (u.uGrid.value.x === cols && mesh) return;
+      band = Math.round(rows * DOTS * (portrait ? 0.39 : 0.63));
+      const across = Math.ceil((view.w * 1.16) / size);
+      if (across === cols) return;
 
-      u.uGrid.value.set(cols, rows);
-      if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
-      const geo = new THREE.InstancedBufferGeometry();
-      geo.index = box.index;
-      for (const k of ["position", "normal", "uv"]) geo.setAttribute(k, box.getAttribute(k));
-      const n = cols * rows, cell = new Float32Array(n * 2), rnd = new Float32Array(n * 4);
+      cols = across; count = cols * rows;
+      const data = new Float32Array(count * 6);
       let seed = 7;
       const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < n; i++) {
-        cell.set([i % cols, Math.floor(i / cols)], i * 2);
-        rnd.set([rand(), rand(), rand(), rand()], i * 4);
-      }
-      geo.setAttribute("aCell", new THREE.InstancedBufferAttribute(cell, 2));
-      geo.setAttribute("aRnd", new THREE.InstancedBufferAttribute(rnd, 4));
-      geo.instanceCount = n;
-      mesh = new THREE.Mesh(geo, mat);
-      mesh.frustumCulled = false;
-      scene.add(mesh);
+      for (let i = 0; i < count; i++) data.set([i % cols, Math.floor(i / cols), rand(), rand(), rand(), rand()], i * 6);
+      gl.bindBuffer(gl.ARRAY_BUFFER, cells);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      attr("aCell", 2, 6, 0, 1); attr("aRnd", 4, 6, 2, 1);
     },
     setText(segments, stretch) {
-      u.uText.value?.dispose();
-      const tex = marquee(segments, family, u.uGrid.value.x * DOTS, stretch);
-      u.uText.value = tex;
-      u.uTextSize.value.set((tex.image as HTMLCanvasElement).width, TEXT_H);
+      text = { segments, stretch };
+      if (lost) return;
+      const c = marquee(segments, family, cols * DOTS, stretch);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      textW = c.width;
       scroll = 0;
     },
     pointer(x, y, on) {
       ptrTarget = on ? 1 : 0;
-      if (on) { u.uPtr.value.set(x * view.w * 0.5, y * view.h * 0.5); tilt.set(x, y); }
+      if (on) { ptr[0] = x * view.w * 0.5; ptr[1] = y * view.h * 0.5; tilt[0] = x; tilt[1] = y; }
     },
-    hit(x, y) { u.uHit.value.set(x * view.w * 0.5, y * view.h * 0.5, 0); },
+    hit(x, y) { hit[0] = x * view.w * 0.5; hit[1] = y * view.h * 0.5; hit[2] = 0; },
     render(p, dt) {
-      u.uP.value = p;
-      u.uTime.value += dt;
-      u.uHit.value.z += dt;
-      u.uPtrS.value += (ptrTarget - u.uPtrS.value) * Math.min(1, dt * 6);
-      scroll += dt * 34;
-      u.uScroll.value = Math.floor(scroll); // whole LEDs, like the real thing
-      camera.position.x += (tilt.x * 0.35 - camera.position.x) * Math.min(1, dt * 3);
-      camera.position.y += (tilt.y * 0.2 - camera.position.y) * Math.min(1, dt * 3);
-      camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
+      lastP = p;
+      if (lost) return;
+      time += dt; hit[2] += dt; scroll += dt * 34;
+      ptrS += (ptrTarget - ptrS) * Math.min(1, dt * 6);
+      eye[0] += (tilt[0] * 0.35 - eye[0]) * Math.min(1, dt * 3);
+      eye[1] += (tilt[1] * 0.2 - eye[1]) * Math.min(1, dt * 3);
+
+      // Camera at (eye, 10) looking at the middle of the wall
+      const [ex, ey] = eye, d = Math.hypot(ex, ey, 10), z = [ex / d, ey / d, 10 / d], g = Math.hypot(z[2], z[0]);
+      const x = [z[2] / g, 0, -z[0] / g], y = [z[1] * x[2], z[2] * x[0] - z[0] * x[2], -z[1] * x[0]];
+      gl.uniformMatrix4fv(at.uView, false, [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, 0, 0, -d, 1]);
+      gl.uniformMatrix4fv(at.uProj, false, [1 / (FOV * aspect), 0, 0, 0, 0, 1 / FOV, 0, 0, 0, 0, (FAR + NEAR) / (NEAR - FAR), -1, 0, 0, (2 * FAR * NEAR) / (NEAR - FAR), 0]);
+      gl.uniform1f(at.uP, p); gl.uniform1f(at.uTime, time); gl.uniform1f(at.uSize, size); gl.uniform1f(at.uPtrS, ptrS);
+      gl.uniform2f(at.uGrid, cols, rows); gl.uniform2f(at.uPtr, ptr[0], ptr[1]); gl.uniform2f(at.uImpact, impact[0], impact[1]);
+      gl.uniform3f(at.uHit, hit[0], hit[1], hit[2]);
+      gl.uniform2f(at.uTextSize, textW, TEXT_H); gl.uniform1f(at.uBand, band);
+      gl.uniform1f(at.uScroll, Math.floor(scroll)); // whole LEDs, like the real thing
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      inst.drawElementsInstancedANGLE(gl.TRIANGLES, cube.index.length, gl.UNSIGNED_SHORT, 0, count);
     },
     setQuality(q) {
       quality = q;
       api.resize();
     },
     dispose() {
-      u.uText.value?.dispose();
-      mesh?.geometry.dispose();
-      box.dispose(); mat.dispose(); renderer.dispose();
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onBack);
+      gl.deleteTexture(tex); gl.deleteBuffer(cells); gl.deleteProgram(prog);
     },
   };
   return api;

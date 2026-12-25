@@ -1,4 +1,5 @@
-import { VALORANT, uuidOf, type Agent, type ValMap } from "./valorant";
+import { VALORANT } from "./valdata";
+import { uuidOf, type Agent, type ValMap } from "./valorant";
 
 /** The parts of Riot's VAL-MATCH-V1 MatchDto that the profile needs, same names and shape. */
 export interface RiotMatch {
@@ -66,4 +67,3 @@ export function buildProfile(puuid: string, matches: RiotMatch[]): Profile {
 const TIERS = ["Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ascendant", "Immortal"];
 export const tierName = (t: number) => (t < 3 ? "Unranked" : t >= 27 ? "Radiant" : `${TIERS[Math.floor((t - 3) / 3)]} ${((t - 3) % 3) + 1}`);
 export const tierIcon = (t: number) => `https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/${t < 3 ? 0 : t}/largeicon.png`;
-export const valPlayerHref = (name: string, tag: string) => `/valorant/player/${encodeURIComponent(`${name}#${tag}`)}`;

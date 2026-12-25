@@ -7,7 +7,8 @@ import { KineticText } from "@/components/motion/KineticText";
 import { Reveal } from "@/components/motion/Reveal";
 import { CURRENT_SEASON, getBoard, num, playerHref, scoreOf, splitName } from "@/lib/finals";
 import { GAMES } from "@/lib/games";
-import { VALORANT, shotsToKill, timeToKill } from "@/lib/valorant";
+import { VALORANT } from "@/lib/valdata";
+import { shotsToKill, timeToKill } from "@/lib/valorant";
 
 export const revalidate = 600;
 export const metadata: Metadata = { title: { absolute: "rivals.gg: know your rivals" }, description: "Live ranks for THE FINALS. Agents, weapon damage and map callouts for VALORANT." };
@@ -25,7 +26,7 @@ export default async function Front() {
     <>
       <Clash agents={agents} live={top.map((e) => ({ rank: e.rank, name: splitName(e.name).name, score: num(scoreOf(e) ?? 0) }))} />
       <div className="relative z-10 bg-ink text-white">
-        <div className="wrap grid items-center gap-x-14 gap-y-5 py-7 md:h-[148px] md:py-0 lg:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="wrap grid items-center gap-x-14 gap-y-5 py-7 lg:h-[9.25rem] lg:py-0 lg:grid-cols-[auto_minmax(0,1fr)]">
           <h1 className="d whitespace-nowrap text-[clamp(1.9rem,3.6vw,4rem)]">Know your rivals</h1>
           <HubSearch />
         </div>

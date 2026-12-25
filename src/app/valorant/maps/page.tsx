@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MapAtlas } from "@/components/valorant/MapAtlas";
-import { VALORANT } from "@/lib/valorant";
+import { VALORANT } from "@/lib/valdata";
 
 export const metadata: Metadata = { title: "VALORANT maps", description: "Every VALORANT map from above with its callouts." };
 

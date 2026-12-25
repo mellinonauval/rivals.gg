@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import * as M from "framer-motion/m";
 import { cn } from "@/lib/utils";
 import { KineticText } from "@/components/motion/KineticText";
+import { Art } from "@/components/site/Art";
 import type { ValMap } from "@/lib/valorant";
 
 const TONE: Record<string, string> = { A: "#FFC700", B: "#FF5A70", C: "#5ED6C4", Mid: "#A79FCB" };
@@ -29,14 +31,14 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
 
   return (
     <>
-      <div role="group" aria-label="Choose a map" className="flex h-auto snap-x overflow-x-auto bg-ink md:h-[66svh] md:min-h-[460px] md:overflow-hidden md:gap-1 md:px-0">
+      <div role="group" aria-label="Choose a map" className="flex h-auto snap-x overflow-x-auto bg-ink md:h-[66svh] md:min-h-[28.75rem] md:overflow-hidden md:gap-1 md:px-[3.5svh]">
         {maps.map((x) => {
           const on = x.id === m.id;
           return (
             <button key={x.id} onClick={() => pick(x.id)} aria-pressed={on}
               className={cn("group relative h-56 w-40 shrink-0 snap-center overflow-hidden text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] md:h-full md:w-auto md:shrink md:basis-0 md:-skew-x-[6deg]", on ? "w-72 md:grow-[9]" : "md:grow md:hover:grow-[1.8]")}>
-              {on && <Image unoptimized key="wide" src={x.splash} alt="" fill priority sizes="(max-width:768px) 80vw, 50vw" className="z-[1] object-cover md:skew-x-[6deg] md:scale-[1.12]" />}
-              <Image unoptimized src={x.strip} alt="" fill className={cn("object-cover transition duration-700 md:skew-x-[6deg] md:scale-[1.35]", on ? "" : "brightness-50 saturate-50 group-hover:brightness-90 group-hover:saturate-100")} />
+              {on && <Art key="wide" src={x.splash} alt="" fill priority sizes="(max-width:767px) 400px, 85vw" className="z-[1] object-cover md:skew-x-[6deg] md:scale-[1.12]" />}
+              <Image src={x.strip} alt="" fill sizes="(max-width:767px) 160px, 320px" className={cn("object-cover transition duration-700 md:skew-x-[6deg] md:scale-[1.35]", on ? "" : "brightness-50 saturate-50 group-hover:brightness-90 group-hover:saturate-100")} />
               <span className={cn("d absolute bottom-4 left-4 z-[2] whitespace-nowrap transition-all duration-500 md:bottom-6", on ? "text-4xl md:left-10 md:text-[clamp(3rem,5.6vw,6.8rem)] md:[font-stretch:120%]" : "text-2xl md:left-1/2 md:origin-left md:-rotate-90 md:text-[clamp(1.2rem,1.9vw,2.1rem)]", "[text-shadow:0_4px_24px_rgba(0,0,0,.55)]")}>{x.name}</span>
             </button>
           );
@@ -45,7 +47,7 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
 
       <div className="relative isolate grid overflow-hidden bg-[#120E22] text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width - 0.5); py.set((e.clientY - r.top) / r.height - 0.5); }}>
-        <Image unoptimized key={m.id + "bg"} src={m.splash} alt="" fill sizes="30vw" className="-z-10 scale-110 object-cover opacity-30 blur-2xl" />
+        <Art key={m.id + "bg"} src={m.splash} alt="" fill sizes="1px" className="-z-10 scale-110 object-cover opacity-30 blur-2xl" />
         <div className="bleed-l order-2 py-8 pr-4 md:py-14 lg:order-1">
           <KineticText key={m.id} as="h2" rest={100} className="d text-[clamp(2rem,3.4vw,4rem)]">{`${m.callouts.length} callouts`}</KineticText>
           <p className="mt-3 text-xl">{m.sites.replace(" Sites", " sites")} on {m.name}</p>
@@ -69,11 +71,11 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
 
         <div className="order-1 flex items-center justify-center p-4 md:p-10 lg:order-2">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={m.id} initial={{ opacity: 0, y: 90, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="relative aspect-square w-full max-w-[1000px] [perspective:1500px]">
-              <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX, rotateY }}>
-              <Image unoptimized src={m.minimap} alt="" aria-hidden fill className="object-contain opacity-60 brightness-0 [transform:translateZ(-46px)]" />
-              <Image unoptimized src={m.minimap} alt={`${m.name} from above`} fill sizes="(max-width:1024px) 100vw, 60vw" className="object-contain brightness-125" />
+            <M.div key={m.id} initial={{ opacity: 0, y: 90, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative aspect-square w-full max-w-[62.5rem] [perspective:1500px]">
+              <M.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX, rotateY }}>
+              <Image src={m.minimap} alt="" aria-hidden fill sizes="(max-width:1024px) 100vw, 60vw" className="object-contain opacity-60 brightness-0 [transform:translateZ(-46px)]" />
+              <Image src={m.minimap} alt={`${m.name} from above`} fill sizes="(max-width:1024px) 100vw, 60vw" className="object-contain brightness-125" />
               {m.callouts.map((c) => {
                 const key = c.area + c.name, on = spot === key, dim = (area && area !== c.area) || (spot && !on);
                 return (
@@ -83,8 +85,8 @@ export function MapAtlas({ maps, start }: { maps: ValMap[]; start: string }) {
                   </span>
                 );
               })}
-              </motion.div>
-            </motion.div>
+              </M.div>
+            </M.div>
           </AnimatePresence>
         </div>
       </div>

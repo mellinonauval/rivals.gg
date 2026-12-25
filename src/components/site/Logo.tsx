@@ -1,7 +1,7 @@
 import { LOGO } from "@/lib/logo";
 
 /** Hover the logo and the two blades of the V pull apart, then strike again. */
-export function Logo({ className = "h-7 md:h-[30px]" }: { className?: string }) {
+export function Logo({ className = "h-7 md:h-[1.875rem]" }: { className?: string }) {
   return (
     <svg role="img" aria-label="rivals.gg" viewBox={LOGO.viewBox} className={`logo w-auto overflow-visible ${className}`}>
       <g transform="skewX(-10)">

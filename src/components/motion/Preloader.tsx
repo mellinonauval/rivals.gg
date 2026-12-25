@@ -31,8 +31,9 @@ export function Preloader() {
     // Same line as .clash in globals.css, carried on to the bottom of the window.
     const measure = () => {
       const w = html.clientWidth, h = innerHeight;
-      stage = Math.max(560, h - 148);
-      phone = w < 768;
+      const rem = parseFloat(getComputedStyle(html).fontSize);
+      stage = document.querySelector<HTMLElement>(".clash")?.offsetHeight || (h <= 500 && w > h ? h : Math.max(35 * rem, h - 9.25 * rem));
+      phone = h >= w;
       if (phone) { a = [0, stage * 0.56]; b = [w, stage * 0.44]; edge = stage * 0.008; }
       else { a = [w * 0.65, 0]; b = [w * (0.65 - (0.3 * h) / stage), h]; edge = w * 0.009; }
       const A = `${a[0]}px ${a[1]}px`, B = `${b[0]}px ${b[1]}px`;
@@ -116,7 +117,7 @@ export function Preloader() {
         <span data-count className="intro-count text-white">0</span>
       </div>
       <div data-cover="blade" className="absolute inset-0 bg-cash" />
-      <div className="wrap absolute inset-x-0 top-0 flex h-16 items-center"><Logo /></div>
+      <div className="wrap absolute inset-x-0 top-0 flex h-16 items-center"><Logo className="h-[1.4rem] min-[360px]:h-7 md:h-[1.875rem]" /></div>
     </div>
   );
 }

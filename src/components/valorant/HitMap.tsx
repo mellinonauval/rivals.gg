@@ -1,3 +1,4 @@
+import { artAt } from "@/lib/art";
 import { cutout } from "@/lib/valorant";
 
 /** Share of hits by body part, drawn on the practice target. Brighter means more hits. */
@@ -7,7 +8,7 @@ export function HitMap({ portrait, head, body, legs }: { portrait: string; head:
     { name: "Head", v: head, top: 8, end: 20 }, { name: "Body", v: body, top: 20, end: 52 }, { name: "Legs", v: legs, top: 52, end: 99 },
   ].map((r) => ({ ...r, pct: (r.v / all) * 100 }));
   const most = Math.max(...rows.map((r) => r.pct));
-  const mask = cutout(portrait, "auto 100%", "46% 50%");
+  const mask = cutout(artAt(portrait, 800), "auto 100%", "46% 50%");
   return (
     // Everything inside is placed in percent, so the height is set here rather than left to a class.
     <div className="relative mt-8" style={{ height: "clamp(380px, 28vw, 540px)" }}>

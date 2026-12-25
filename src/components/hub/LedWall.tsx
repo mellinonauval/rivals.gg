@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { MIN_FRAME, lite, pace } from "@/lib/pace";
 import { calm } from "@/components/motion/gsap";
 import type { Segment, Wall } from "@/components/home/wall";
 
@@ -10,9 +11,12 @@ export function LedWall({ segments }: { segments: Segment[] }) {
   useEffect(() => {
     const cv = ref.current!;
     let wall: Wall | null = null, raf = 0, last = 0, seen = true, dead = false;
+    const tune = pace((q) => wall?.setQuality(q)), least = lite() ? 48 : MIN_FRAME;
     const loop = (now: number) => {
       raf = 0;
       if (dead || !seen || document.hidden) return;
+      if (now - last < least) { raf = requestAnimationFrame(loop); return; }
+      tune(now - last);
       wall?.render(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       raf = requestAnimationFrame(loop);
@@ -32,7 +36,7 @@ export function LedWall({ segments }: { segments: Segment[] }) {
       await document.fonts.load(`800 40px ${family}`).catch(() => {});
       const { createWall } = await import("@/components/home/wall");
       if (dead) return;
-      try { wall = createWall(cv, family); wall.resize(); wall.setText(segments); wall.render(0, 0); wake(); } catch { /* the red behind stays */ }
+      try { wall = createWall(cv, family); if (lite()) wall.setQuality(0.62); else wall.resize(); wall.setText(segments); wall.render(0, 0); wake(); } catch { /* the red behind stays */ }
     })();
     return () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", wake); window.removeEventListener("pointermove", move); wall?.dispose(); };
   }, [segments]);

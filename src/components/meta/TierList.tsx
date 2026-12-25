@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup } from "framer-motion";
+import * as M from "framer-motion/m";
 import { cn } from "@/lib/utils";
 import { CLASS_NAME, WEAPONS, type ClassId, type Tier, type Weapon } from "@/lib/meta";
 import { Roll } from "@/components/motion/Roll";
@@ -32,7 +33,7 @@ export function TierList() {
   };
 
   return (
-    <div className="on-paper grid lg:grid-cols-[minmax(0,1.35fr)_minmax(420px,1fr)]">
+    <div className="on-paper grid lg:grid-cols-[minmax(0,1.35fr)_minmax(26.25rem,1fr)]">
       <div ref={detail} className="led-light scroll-mt-16 bg-ink text-white lg:order-2">
         <Detail w={chosen} />
       </div>
@@ -51,7 +52,7 @@ export function TierList() {
           const list = shown.filter((w) => w.tier === t.id);
           if (!list.length) return null;
           return (
-            <motion.section layout="position" key={t.id} aria-label={`${t.id} tier`} className="mb-3 flex">
+            <M.section layout="position" key={t.id} aria-label={`${t.id} tier`} className="mb-3 flex">
               <div className={cn("flex w-16 shrink-0 flex-col justify-between p-3 md:w-40 md:p-5", t.tone)}>
                 <span className="d text-4xl md:text-7xl">{t.id}</span>
                 <span className="hidden font-semibold md:block">{t.note}</span>
@@ -61,8 +62,8 @@ export function TierList() {
                   const on = chosen.name === w.name;
                   return (
                     <button key={w.name} aria-pressed={on} onClick={() => choose(w.name)}
-                      className={cn("relative isolate grid min-h-[88px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-4 py-3 text-left md:grid-cols-[minmax(0,1fr)_120px_110px] md:px-6", on ? "bg-white text-white" : "bg-white transition-[padding] duration-300 hover:bg-cash md:hover:pl-10")}>
-                      {on && <motion.span layoutId="picked" aria-hidden className="absolute inset-0 -z-10 bg-ink" transition={{ type: "spring", stiffness: 420, damping: 38 }} />}
+                      className={cn("relative isolate grid min-h-[5.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-4 py-3 text-left md:grid-cols-[minmax(0,1fr)_120px_110px] md:px-6", on ? "bg-white text-white" : "bg-white transition-[padding] duration-300 hover:bg-cash md:hover:pl-10")}>
+                      {on && <M.span layoutId="picked" aria-hidden className="absolute inset-0 -z-10 bg-ink" transition={{ type: "spring", stiffness: 420, damping: 38 }} />}
                       <span>
                         <span className={`d w-${w.class} block text-[clamp(1.35rem,2.1vw,2.3rem)]`}>{w.name}</span>
                         <span className={cn("mt-1 block", on ? "text-haze" : "text-mute")}>{w.type}</span>
@@ -73,7 +74,7 @@ export function TierList() {
                   );
                 })}
               </div>
-            </motion.section>
+            </M.section>
           );
         })}
         </LayoutGroup>
@@ -105,9 +106,9 @@ function Detail({ w }: { w: Weapon }) {
         <div className="overflow-hidden" style={{ containerType: "inline-size" }}>
           <p className="text-xl">{CLASS_NAME[w.class]} {w.type.toLowerCase()}, {w.tier} tier</p>
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.h2 key={w.name} initial={{ y: "70%", opacity: 0, fontStretch: "50%" }} animate={{ y: 0, opacity: 1, fontStretch: STRETCH[w.class] }} exit={{ y: "-60%", opacity: 0 }}
+            <M.h2 key={w.name} initial={{ y: "70%", opacity: 0, fontStretch: "50%" }} animate={{ y: 0, opacity: 1, fontStretch: STRETCH[w.class] }} exit={{ y: "-60%", opacity: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} className="d mt-1 whitespace-nowrap pb-[.1em]"
-              style={{ fontSize: `min(6.5rem, ${(100 / (Math.max(w.name.length, 4) * (w.class === "HEAVY" ? 1 : 0.76))).toFixed(1)}cqw)` }}>{w.name}</motion.h2>
+              style={{ fontSize: `min(6.5rem, ${(100 / (Math.max(w.name.length, 4) * (w.class === "HEAVY" ? 1 : 0.76))).toFixed(1)}cqw)` }}>{w.name}</M.h2>
           </AnimatePresence>
         </div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">

@@ -1,8 +1,11 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   safelist: ["w-LIGHT", "w-MEDIUM", "w-HEAVY", "w-ALL"],
+  // Hover styles only where there is a real pointer: on touch they would stick after a tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -20,6 +23,14 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      addVariant("upright", "@media (orientation: portrait)");
+      // Side-by-side layouts: any wide screen, plus a phone held sideways
+      addVariant("side", "@media (min-width: 1024px), (max-height: 500px) and (orientation: landscape)");
+      // Wide, and not a portrait tablet
+      addVariant("desk", "@media (min-width: 1024px) and (orientation: landscape)");
+    }),
+  ],
 };
 export default config;

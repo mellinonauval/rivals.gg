@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import * as M from "framer-motion/m";
 
 /** A card that leans toward the pointer, with a light that follows it. Children can use translateZ. */
 export function Tilt({ children, className = "", amount = 9 }: { children: React.ReactNode; className?: string; amount?: number }) {
@@ -14,7 +15,7 @@ export function Tilt({ children, className = "", amount = 9 }: { children: React
 
   return (
     <div className={`[perspective:1100px] ${className}`}>
-      <motion.div
+      <M.div
         className="group/tilt relative h-full [transform-style:preserve-3d]"
         style={still ? undefined : { rotateX, rotateY }}
         whileHover={still ? undefined : { z: 30 }}
@@ -25,8 +26,8 @@ export function Tilt({ children, className = "", amount = 9 }: { children: React
         }}
         onPointerLeave={() => { x.set(0.5); y.set(0.5); }}>
         {children}
-        <motion.span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100" style={{ background: light }} />
-      </motion.div>
+        <M.span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100" style={{ background: light }} />
+      </M.div>
     </div>
   );
 }

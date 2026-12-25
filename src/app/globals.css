@@ -3,10 +3,15 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; --svh: 1vh; }
+  @supports (height: 1svh) { html { --svh: 1svh; } }
+  /* Beyond a normal monitor everything grows with the screen instead of shrinking into the middle */
+  @media (min-width: 1921px) { html { font-size: max(16px, min(100vw / 120, 100vh / 62)); } }
+  /* One column by default, and never wider than its parent */
+  :where(main .grid) { grid-template-columns: minmax(0, 1fr); }
   body {
     @apply bg-paper font-body text-ink antialiased;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 500;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
@@ -18,7 +23,7 @@
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1840px] px-4 md:px-10 2xl:px-14; }
+  .wrap { @apply mx-auto w-full max-w-[115rem] px-4 md:px-10 2xl:px-14; }
 
   /* Display type. Width carries meaning: narrow = Light, normal = Medium, wide = Heavy. */
   .d {
@@ -39,8 +44,8 @@
 
   /* Full-bleed panels that still line up with .wrap */
   @media (min-width: 768px) {
-    .bleed-l { padding-left: max(2.5rem, calc((100vw - 1840px) / 2 + 3.5rem)) !important; }
-    .bleed-r { padding-right: max(2.5rem, calc((100vw - 1840px) / 2 + 3.5rem)) !important; }
+    .bleed-l { padding-left: max(2.5rem, calc((100vw - 115rem) / 2 + 3.5rem)) !important; }
+    .bleed-r { padding-right: max(2.5rem, calc((100vw - 115rem) / 2 + 3.5rem)) !important; }
   }
   @media (max-width: 767px) { .bleed-l { padding-left: 1rem !important; } .bleed-r { padding-right: 1rem !important; } }
 
@@ -74,13 +79,14 @@ html.lenis { height: auto; }
 /* The same split before the script has measured anything */
 .intro [data-cover="blade"] { clip-path: polygon(0 0, 0 0, 0 0); }
 .intro [data-cover="left"] { clip-path: polygon(0 0, 65% 0, var(--cut-x, 28%) 100%, 0 100%); }
-@media (max-width: 767px) {
-  .intro [data-cover="left"] { --s: max(560px, 100svh - 148px); clip-path: polygon(0 0, 100% 0, 100% calc(var(--s) * .44), 0 calc(var(--s) * .56)); }
+@media (orientation: portrait) {
+  .intro [data-cover="left"] { --s: max(35rem, 100svh - 9.25rem); clip-path: polygon(0 0, 100% 0, 100% calc(var(--s) * .44), 0 calc(var(--s) * .56)); }
 }
 
 /* Front page: two worlds divided by the logo's blade -------------------------
    --x is moved by script; the polygons all read it, so nothing re-renders. */
-.clash { --x: 50; --tilt: 15; --edge: .9; }
+.clash { --x: 50; --tilt: 15; --edge: .9; height: calc(100svh - 9.25rem); min-height: 35rem; }
+@media (max-height: 500px) and (orientation: landscape) { .clash { height: 100svh; min-height: 18rem; } }
 .clash-left { clip-path: polygon(0 0, calc((var(--x) + var(--tilt)) * 1%) 0, calc((var(--x) - var(--tilt)) * 1%) 100%, 0 100%); }
 .clash-blade {
   --cut: 1;
@@ -93,7 +99,8 @@ html.lenis { height: auto; }
 /* Each title grows and shrinks with its side, so neither is ever cut by the blade */
 .clash-title-l { font-size: calc((var(--x) - 17) * .172vw); }
 .clash-title-r { font-size: calc((100 - var(--x)) * .124vw); }
-@media (max-width: 767px) {
+/* Upright screens, phone or tablet: one world above the other */
+@media (orientation: portrait) {
   .clash { --tilt: 6; }
   .clash-left { clip-path: polygon(0 0, 100% 0, 100% calc((var(--x) - var(--tilt)) * 1%), 0 calc((var(--x) + var(--tilt)) * 1%)); }
   .clash-blade { clip-path: polygon(0 calc((var(--x) + var(--tilt) - .8) * 1%), calc(var(--cut) * 100%) calc((var(--x) + var(--tilt) - .8 - var(--tilt) * 2 * var(--cut)) * 1%), calc(var(--cut) * 100%) calc((var(--x) + var(--tilt) + .8 - var(--tilt) * 2 * var(--cut)) * 1%), 0 calc((var(--x) + var(--tilt) + .8) * 1%)); }

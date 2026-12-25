@@ -46,7 +46,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
   return (
     <div className="on-paper">
       <div className="led bg-studio text-white">
-        <div className="wrap grid grid-cols-1 gap-x-16 gap-y-8 pt-10 md:pt-14 xl:grid-cols-[minmax(360px,1fr)_1.9fr]">
+        <div className="wrap grid grid-cols-1 gap-x-16 gap-y-8 pt-10 md:pt-14 xl:grid-cols-[minmax(22.5rem,1fr)_1.9fr]">
           <div className="flex flex-col justify-between gap-8 pb-10">
             <div>
               <KineticText rest={100} max={130} className="d text-[clamp(2.3rem,4.4vw,5.2rem)]">Leaderboard</KineticText>
@@ -98,7 +98,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: { s
                   <th className="hidden w-[16%] py-3 font-medium md:table-cell">Club</th>
                   <th className="hidden w-36 py-3 font-medium sm:table-cell md:w-[16%]">League</th>
                   {live && <th className="w-16 py-3 text-right font-medium md:w-[12%]"><abbr title="Places gained or lost in 24 hours" className="no-underline">24h</abbr></th>}
-                  {scored && <th className="w-[84px] py-3 text-right font-medium md:w-[14%]">{season === 1 ? "Fame" : "Score"}</th>}
+                  {scored && <th className="w-[5.25rem] py-3 text-right font-medium md:w-[14%]">{season === 1 ? "Fame" : "Score"}</th>}
                 </tr>
               </thead>
               <tbody>

@@ -45,7 +45,7 @@ export default function GadgetsPage() {
         </section>
 
         <section className="grid lg:grid-cols-[1fr_2.4fr]">
-          <div className="flex min-h-[420px] flex-col text-white">
+          <div className="flex min-h-[26.25rem] flex-col text-white">
             <div className="led-light bg-ink px-4 py-8 md:px-10 bleed-l"><KineticText as="h2" rest={100} className="d text-[clamp(1.9rem,2.8vw,3.2rem)]">Who uses gadgets most</KineticText></div>
             {GADGET_USE.map((u) => (
               <div key={u.class} className={`led flex items-center justify-between px-4 md:px-10 bleed-l ${u.class === "LIGHT" ? "text-ink" : "text-white"}`} style={{ flexGrow: u.share, minHeight: 64, background: u.class === "HEAVY" ? "#2A2347" : CLASS_COLOR[u.class] }}>
@@ -75,8 +75,8 @@ export default function GadgetsPage() {
 function Tile({ g, big = false }: { g: (typeof GADGETS)[number]; big?: boolean }) {
   return (
     <Tilt className="h-full" amount={big ? 5 : 8}>
-      <div className={`led relative flex h-full flex-col justify-between gap-6 overflow-hidden p-5 [transform-style:preserve-3d] md:p-8 ${TONE[g.class]} ${big ? "min-h-[420px] lg:min-h-[600px]" : "min-h-[260px]"}`}>
-        <div className="flex items-start justify-between gap-4">
+      <div className={`led relative flex h-full flex-col justify-between gap-6 overflow-hidden p-5 [transform-style:preserve-3d] md:p-8 ${TONE[g.class]} ${big ? "min-h-[26.25rem] lg:min-h-[37.5rem]" : "min-h-[16.25rem]"}`}>
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <h3 className={`d w-${g.class} ${big ? "text-[clamp(2.2rem,5vw,6rem)]" : "text-[clamp(1.7rem,2.6vw,3rem)]"}`}>{g.name}</h3>
           <span className="shrink-0 font-semibold">{g.type}</span>
         </div>

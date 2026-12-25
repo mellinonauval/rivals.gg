@@ -1,4 +1,5 @@
-import { VALORANT, uuidOf } from "./valorant";
+import { VALORANT } from "./valdata";
+import { uuidOf } from "./valorant";
 import type { RiotMatch } from "./valstats";
 
 /** An invented player, in Riot's match format, so the profile can be shown before real accounts can link. */

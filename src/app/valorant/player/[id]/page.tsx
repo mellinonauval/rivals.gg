@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Art } from "@/components/site/Art";
 import { Roll } from "@/components/motion/Roll";
 import { Reveal } from "@/components/motion/Reveal";
 import { HitMap } from "@/components/valorant/HitMap";
 import { PlayerHero } from "@/components/valorant/PlayerHero";
 import { PlayerLookup } from "@/components/valorant/PlayerLookup";
 import { DEMO, demoMatches } from "@/lib/valdemo";
-import { acs, adr, buildProfile, hsRate, kd, tierIcon, tierName, valPlayerHref, winRate } from "@/lib/valstats";
-import { VALORANT } from "@/lib/valorant";
+import { acs, adr, buildProfile, hsRate, kd, tierIcon, tierName, winRate } from "@/lib/valstats";
+import { VALORANT } from "@/lib/valdata";
+import { valPlayerHref } from "@/lib/valorant";
 import { decodeName, splitName } from "@/lib/finals";
 
 interface Props { params: { id: string } }
@@ -60,7 +62,7 @@ export default function Player({ params }: Props) {
           {[...p.matches].reverse().map((m) => (
             <li key={m.id} className="group relative flex h-full flex-1 items-end" title={`${m.map?.name}, ${m.ours} to ${m.theirs}, ${acs(m.line).toFixed(0)} combat score`}>
               <span className={`relative w-full overflow-hidden ${m.won ? "bg-cash" : "bg-white/25"}`} style={{ height: `${(acs(m.line) / best) * 100}%` }}>
-                {m.agent && <Image unoptimized src={m.agent.icon} alt="" width={96} height={96} className="absolute inset-x-0 bottom-0 w-full opacity-90" />}
+                {m.agent && <Image src={m.agent.icon} alt="" width={96} height={96} className="absolute inset-x-0 bottom-0 w-full opacity-90" />}
               </span>
             </li>
           ))}
@@ -74,7 +76,7 @@ export default function Player({ params }: Props) {
             <ul className="mt-8 flex flex-col gap-2">
               {p.agents.map(({ agent, line }, i) => (
                 <li key={agent.id} data-draw className={`relative flex items-center gap-3 overflow-hidden bg-white/[.06] pr-3 md:gap-5 md:pr-5 ${i ? "h-24" : "h-44"}`}>
-                  <span className={`relative h-full shrink-0 ${i ? "w-20 md:w-24" : "w-28 md:w-56"}`}><Image unoptimized src={i ? agent.icon : agent.portrait} alt="" fill sizes="240px" className={i ? "object-cover" : "origin-top scale-[2.1] object-contain object-top"} /></span>
+                  <span className={`relative h-full shrink-0 ${i ? "w-20 md:w-24" : "w-28 md:w-56"}`}>{i ? <Image src={agent.icon} alt="" fill sizes="96px" className="object-cover" /> : <Art src={agent.portrait} alt="" fill sizes="400px" className="origin-top scale-[2.1] object-contain object-top" />}</span>
                   <span className="min-w-0 flex-1"><span className={`d block ${i ? "text-xl md:text-2xl" : "text-2xl md:text-5xl"}`}>{agent.name}</span><span className="text-haze">{line.games} games</span></span>
                   <Cell v={`${winRate(line).toFixed(0)}%`} k="wins" /><Cell v={kd(line).toFixed(2)} k="K/D" /><Cell v={acs(line).toFixed(0)} k="score" hide />
                 </li>
@@ -90,10 +92,10 @@ export default function Player({ params }: Props) {
 
       <section>
         <h2 className="wrap d pb-8 pt-16 text-[clamp(2rem,4.4vw,5rem)] md:pt-24">Maps</h2>
-        <ul className="grid sm:grid-cols-2 lg:flex lg:h-[420px]">
+        <ul className="grid sm:grid-cols-2 lg:flex lg:h-[26.25rem]">
           {p.maps.map(({ map, line }) => (
             <li key={map.id} className="group relative flex h-52 items-end overflow-hidden p-5 transition-[flex-grow] duration-500 lg:h-full lg:flex-1 lg:hover:grow-[1.8]">
-              <Image unoptimized src={map.splash} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover brightness-[.55] transition duration-500 group-hover:brightness-90" />
+              <Art src={map.splash} alt="" fill sizes="(max-width:1023px) 50vw, 33vw" className="object-cover brightness-[.55] transition duration-500 group-hover:brightness-90" />
               <span className="relative [text-shadow:0_2px_14px_rgba(0,0,0,.8)]"><span className="d block text-6xl [font-stretch:88%]">{winRate(line).toFixed(0)}%</span><span className="mt-2 block text-xl font-bold">{map.name}</span><span>{line.wins} of {line.games} won</span></span>
             </li>
           ))}
@@ -105,7 +107,7 @@ export default function Player({ params }: Props) {
           <h2 className="d text-[clamp(2rem,4.4vw,5rem)]">Kills by gun</h2>
           <ul className="flex flex-col gap-4">
             {p.guns.slice(0, 6).map((g) => (
-              <li key={g.name} className="grid grid-cols-[110px_1fr_auto] items-center gap-5 md:grid-cols-[190px_1fr_auto]">
+              <li key={g.name} className="grid grid-cols-[6.875rem_1fr_auto] items-center gap-5 md:grid-cols-[11.875rem_1fr_auto]">
                 <Image src={g.icon} alt={g.name} width={420} height={128} className="h-12 w-full object-contain object-left brightness-0 invert" />
                 <span data-grow className="h-9 bg-ink" style={{ width: `${(g.kills / p.guns[0].kills) * 100}%` }} />
                 <span className="d w-14 text-right text-3xl [font-stretch:88%]">{g.kills}</span>
@@ -119,8 +121,8 @@ export default function Player({ params }: Props) {
         <h2 className="d text-[clamp(2rem,4.4vw,5rem)]">Match history</h2>
         <ol className="mt-8 flex flex-col gap-1.5">
           {p.matches.slice(0, 12).map((m) => (
-            <li key={m.id} className="relative isolate grid grid-cols-[56px_1fr_auto] items-center gap-x-4 overflow-hidden bg-white/[.06] pr-4 md:grid-cols-[72px_190px_120px_1fr_150px_90px] md:gap-x-6 md:pr-6">
-              {m.agent && <Image unoptimized src={m.agent.icon} alt={m.agent.name} width={96} height={96} className={`size-14 md:size-[72px] ${m.won ? "bg-cash" : "bg-white/25"}`} />}
+            <li key={m.id} className="relative isolate grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-4 overflow-hidden bg-white/[.06] pr-4 md:grid-cols-[4.5rem_190px_120px_1fr_150px_90px] md:gap-x-6 md:pr-6">
+              {m.agent && <Image src={m.agent.icon} alt={m.agent.name} width={96} height={96} className={`size-14 md:size-[4.5rem] ${m.won ? "bg-cash" : "bg-white/25"}`} />}
               <span><span className="block text-lg font-bold">{m.map?.name}</span><span className="text-sm text-haze">{new Date(m.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}, {tierName(m.tier)}</span></span>
               <span className={`d text-2xl md:text-3xl ${m.won ? "text-cash" : ""}`}><span className="sr-only">{m.won ? "Won" : "Lost"} </span>{m.ours} : {m.theirs}</span>
               <span aria-hidden className="col-span-3 hidden h-6 gap-[3px] md:col-span-1 md:flex">{m.rounds.map((w, i) => <span key={i} className={`max-w-4 flex-1 ${w ? "bg-cash" : "bg-white/20"}`} />)}</span>

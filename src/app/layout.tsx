@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Stinger } from "@/components/motion/Stinger";
+import { Motion } from "@/components/motion/Motion";
 import { Preloader } from "@/components/motion/Preloader";
 import { INTRO_SCRIPT } from "@/components/motion/intro";
 import "./globals.css";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header valorantBoard={!!process.env.RIOT_API_KEY} />
-        <main id="main" className="flex-1 overflow-x-clip">{children}</main>
+        <main id="main" className="flex-1 overflow-x-clip"><Motion>{children}</Motion></main>
         <Footer />
         <SmoothScroll />
         <Stinger />

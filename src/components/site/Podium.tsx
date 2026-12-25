@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { artAt } from "@/lib/art";
 import { calm, gsap, useGSAP } from "@/components/motion/gsap";
 import { Roll } from "@/components/motion/Roll";
 import { cn } from "@/lib/utils";
@@ -10,9 +11,9 @@ export interface Place { rank: number; name: string; href: string; club?: string
 
 /** Boxes are real CSS 3D: a front and a lid. Figures are anonymous silhouettes. */
 const BOX = [
-  { order: "md:order-2", h: "md:h-[270px]", front: "bg-cash text-ink", top: "bg-[#FFE07A]", who: "medium", ar: "416/893" },
-  { order: "md:order-1", h: "md:h-[215px]", front: "bg-ink text-white", top: "bg-[#453B70]", who: "light", ar: "315/911" },
-  { order: "md:order-3", h: "md:h-[180px]", front: "bg-white text-ink", top: "bg-white", who: "heavy", ar: "552/1003" },
+  { order: "md:order-2", h: "md:h-[16.875rem]", front: "bg-cash text-ink", top: "bg-[#FFE07A]", who: "medium", ar: "416/893" },
+  { order: "md:order-1", h: "md:h-[13.4375rem]", front: "bg-ink text-white", top: "bg-[#453B70]", who: "light", ar: "315/911" },
+  { order: "md:order-3", h: "md:h-[11.25rem]", front: "bg-white text-ink", top: "bg-white", who: "heavy", ar: "552/1003" },
 ];
 
 export function Podium({ places }: { places: Place[] }) {
@@ -31,12 +32,12 @@ export function Podium({ places }: { places: Place[] }) {
     <ol ref={ref} className="grid grid-cols-1 items-end gap-2 overflow-hidden md:grid-cols-3 md:gap-5 md:px-4 md:pt-4">
       {places.map((p, i) => {
         const b = BOX[i];
-        const mask = `url(/images/contestant-${b.who}-hd.webp)`;
+        const mask = `url(${artAt(`/images/contestant-${b.who}-hd.webp`, 300)})`;
         return (
           <li key={p.name} className={b.order}>
             <Link href={p.href} className="group block">
-              <span aria-hidden className="relative z-10 -mb-5 hidden h-[250px] items-end justify-center overflow-hidden md:flex">
-                <span data-fig={i} className="block h-[250px] bg-[#7A0818] transition-colors duration-300 group-hover:bg-ink"
+              <span aria-hidden className="relative z-10 -mb-5 hidden h-[15.625rem] items-end justify-center overflow-hidden md:flex">
+                <span data-fig={i} className="block h-[15.625rem] bg-[#7A0818] transition-colors duration-300 group-hover:bg-ink"
                   style={{ aspectRatio: b.ar, maskImage: mask, WebkitMaskImage: mask, maskSize: "100% 118%", WebkitMaskSize: "100% 118%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }} />
               </span>
               <span className="block [perspective-origin:50%_-260px] [perspective:700px]">

@@ -26,7 +26,7 @@ export default async function Player({ params }: Props) {
   if (!played.length) {
     return (
       <div className="on-paper wrap py-24">
-        <h1 className="h2">No ranks found for {full}</h1>
+        <h1 className="h2 [overflow-wrap:anywhere]">No ranks found for {full}</h1>
         <p className="mb-8 mt-4 max-w-[52ch] text-lg text-mute">Only the top 10,000 of each season is published. If they changed their name, search for the new one.</p>
         <div className="max-w-xl border-2 border-ink"><Search /></div>
       </div>
@@ -45,7 +45,7 @@ export default async function Player({ params }: Props) {
   return (
     <>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-        <section className="flex flex-col justify-between gap-12 led bg-studio px-4 py-10 text-white md:px-10 bleed-l lg:min-h-[calc(100svh-64px)] ">
+        <section className="flex flex-col justify-between gap-12 led bg-studio px-4 py-10 text-white md:px-10 bleed-l lg:min-h-[calc(100svh-4rem)] ">
           <div style={{ containerType: "inline-size" }}>
             <p className="text-xl font-semibold">
               {e.clubTag && <span className="mr-3 bg-ink px-2.5 py-1">{e.clubTag}</span>}

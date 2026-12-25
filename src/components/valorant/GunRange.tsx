@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup } from "framer-motion";
+import * as M from "framer-motion/m";
 import { cn } from "@/lib/utils";
 import { calm, gsap } from "@/components/motion/gsap";
+import { Art } from "@/components/site/Art";
+import { artAt } from "@/lib/art";
 import { cutout, hit, shotsToKill, timeToKill, bandAt, type Agent, type Gun, type Zone } from "@/lib/valorant";
 
 const CATEGORIES = [["Sidearm", "Sidearms"], ["SMG", "SMGs"], ["Shotgun", "Shotguns"], ["Rifle", "Rifles"], ["Sniper", "Snipers"], ["Heavy", "Machine guns"]] as const;
@@ -88,47 +91,47 @@ export function GunRange({ guns, target }: { guns: Gun[]; target: Agent }) {
 
   return (
     <div className="bg-[#120E22] text-white">
-      <div className="lg:grid lg:min-h-[calc(100svh-64px)] lg:grid-rows-[minmax(420px,1fr)_auto]">
+      <div className="lg:grid lg:min-h-[calc(100svh-4rem)] lg:grid-rows-[minmax(26.25rem,1fr)_auto]">
         <div ref={scene} onPointerDown={press} onPointerMove={(e) => { aim.current = { x: e.clientX, y: e.clientY }; }}
           className="relative h-[62svh] cursor-crosshair touch-manipulation select-none overflow-hidden lg:h-auto">
           {/* The practice range, pushed into one ink-and-red duotone so the target reads */}
-          <Image unoptimized src={RANGE} alt="" fill priority sizes="100vw" className="object-cover object-[50%_60%] grayscale" />
+          <Art src={RANGE} alt="" fill priority sizes="100vw" className="object-cover object-[50%_60%] grayscale" />
           <div aria-hidden className="absolute inset-0 bg-[#D3122B] mix-blend-multiply" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#120E22] via-[#120E22]/25 to-[#120E22]/70" />
 
           <div className="wrap pointer-events-none absolute inset-x-0 top-8 md:top-10">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={gun.id} initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.2 }}>
+              <M.div key={gun.id} initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.2 }}>
                 <h2 className="d text-[clamp(3rem,10vw,12rem)] leading-[.86] [font-stretch:112%]">{gun.name}</h2>
                 <p className="mt-3 text-xl font-semibold">{gun.cost ? `${gun.cost.toLocaleString("en-US")} credits` : "Free every round"}</p>
-              </motion.div>
+              </M.div>
             </AnimatePresence>
           </div>
 
-          <motion.div className="pointer-events-none absolute left-[64%] h-[76%] origin-bottom md:left-[70%] md:h-[104%]" initial={false} animate={{ scale: near, bottom: `${-6 + (1 - near) * 44}%` }} transition={{ type: "spring", stiffness: 130, damping: 20 }} style={{ aspectRatio: "2048/1860", x: "-50%" }}>
-            <motion.div ref={dummy} className="absolute inset-0" initial={false} animate={result ? { rotate: 78, y: "12%", opacity: 0.25 } : { rotate: 0, y: 0, opacity: 1 }} transition={result ? { duration: 0.45, ease: "easeIn" } : { duration: 0.25 }} style={{ originY: 1 }}>
+          <M.div className="pointer-events-none absolute left-[64%] h-[76%] origin-bottom md:left-[70%] md:h-[104%]" initial={false} animate={{ scale: near, bottom: `${-6 + (1 - near) * 44}%` }} transition={{ type: "spring", stiffness: 130, damping: 20 }} style={{ aspectRatio: "2048/1860", x: "-50%" }}>
+            <M.div ref={dummy} className="absolute inset-0" initial={false} animate={result ? { rotate: 78, y: "12%", opacity: 0.25 } : { rotate: 0, y: 0, opacity: 1 }} transition={result ? { duration: 0.45, ease: "easeIn" } : { duration: 0.25 }} style={{ originY: 1 }}>
               <div data-dummy className="absolute inset-0">
-                <Image unoptimized decoding="sync" src={target.portrait} alt={`Practice target at ${metres} metres`} fill sizes="60vw" className="object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" draggable={false} />
-                <motion.div aria-hidden className="absolute inset-0 bg-cash opacity-60 mix-blend-hard-light" initial={false} animate={{ clipPath: `inset(${BANDS[zone][0]}% 0% ${100 - BANDS[zone][1]}% 0%)` }} transition={{ duration: 0.2 }} style={cutout(target.portrait)} />
+                <Art decoding="sync" src={target.portrait} alt={`Practice target at ${metres} metres`} fill sizes="(max-width:767px) 66vw, 60vw" className="object-contain md:drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" draggable={false} />
+                <M.div aria-hidden className="absolute inset-0 bg-cash opacity-60 mix-blend-hard-light" initial={false} animate={{ clipPath: `inset(${BANDS[zone][0]}% 0% ${100 - BANDS[zone][1]}% 0%)` }} transition={{ duration: 0.2 }} style={cutout(artAt(target.portrait, 800))} />
               </div>
-            </motion.div>
+            </M.div>
             <div className="absolute left-[22%] right-[26%] top-[1%] origin-bottom" style={{ transform: `scale(${Math.min(1.6, 0.8 / near)})` }}>
-              <div className="h-3 -skew-x-[20deg] bg-black/60"><motion.div className="h-full bg-white" initial={false} animate={{ width: `${(left / hp) * 100}%` }} transition={{ duration: 0.1 }} /></div>
+              <div className="h-3 -skew-x-[20deg] bg-black/60"><M.div className="h-full bg-white" initial={false} animate={{ width: `${(left / hp) * 100}%` }} transition={{ duration: 0.1 }} /></div>
             </div>
-          </motion.div>
+          </M.div>
 
-          <div ref={barrel} aria-hidden className="pointer-events-none absolute -bottom-[2%] left-[1%] w-[46%] max-w-[720px] -rotate-[7deg]">
-            <Image key={gun.id} src={gun.icon} alt="" width={840} height={256} quality={90} priority className="h-auto w-full -scale-x-100 drop-shadow-[0_24px_24px_rgba(0,0,0,.6)] brightness-0 invert" />
+          <div ref={barrel} aria-hidden className="pointer-events-none absolute -bottom-[2%] left-[1%] w-[46%] max-w-[45rem] -rotate-[7deg]">
+            <Image key={gun.id} src={gun.icon} alt="" width={840} height={256} quality={90} priority sizes="(max-width:767px) 46vw, 720px" className="h-auto w-full -scale-x-100 md:drop-shadow-[0_24px_24px_rgba(0,0,0,.6)] brightness-0 invert" />
             <span data-flash className="absolute -right-[7%] top-[14%] size-24 opacity-0 [background:radial-gradient(circle,#fff_12%,#FFC700_30%,transparent_66%)] md:size-36" />
           </div>
 
           {pops.map((p) => (
-            <motion.span key={p.key} aria-hidden initial={{ opacity: 1, y: 0, scale: 1.3 }} animate={{ opacity: 0, y: -90, scale: 1 }} transition={{ duration: 0.75, ease: "easeOut" }}
-              className={cn("d pointer-events-none absolute text-4xl [text-shadow:0_3px_12px_rgba(0,0,0,.8)] md:text-6xl", p.crit && "text-cash")} style={{ left: p.x + 18, top: p.y - 50 }}>{p.text}</motion.span>
+            <M.span key={p.key} aria-hidden initial={{ opacity: 1, y: 0, scale: 1.3 }} animate={{ opacity: 0, y: -90, scale: 1 }} transition={{ duration: 0.75, ease: "easeOut" }}
+              className={cn("d pointer-events-none absolute text-4xl [text-shadow:0_3px_12px_rgba(0,0,0,.8)] md:text-6xl", p.crit && "text-cash")} style={{ left: p.x + 18, top: p.y - 50 }}>{p.text}</M.span>
           ))}
           <div role="status" className="pointer-events-none absolute left-[70%] top-[30%] -translate-x-1/2">
             <AnimatePresence>{result && (
-              <motion.p initial={{ scale: 1.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ type: "spring", stiffness: 500, damping: 26 }} className="d -skew-x-[10deg] whitespace-nowrap bg-cash px-6 py-3 text-2xl text-ink md:text-5xl">{result}</motion.p>
+              <M.p initial={{ scale: 1.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ type: "spring", stiffness: 500, damping: 26 }} className="d -skew-x-[10deg] whitespace-nowrap bg-cash px-6 py-3 text-2xl text-ink md:text-5xl">{result}</M.p>
             )}</AnimatePresence>
           </div>
         </div>
@@ -202,15 +205,15 @@ export function GunRange({ guns, target }: { guns: Gun[]; target: Agent }) {
                   {col.map((g, i) => {
                     const t = timeToKill(g, metres, zone, hp), on = g.id === id;
                     return (
-                      <motion.li layoutId={`rank-${g.id}`} key={g.id} transition={{ type: "spring", stiffness: 320, damping: 34 }}>
-                        <button onClick={() => pickGun(g.id)} aria-pressed={on} className={cn("relative isolate grid h-14 w-full grid-cols-[2.6rem_1fr_auto_5.5rem] items-center gap-3 overflow-hidden px-3 text-left", on ? "text-ink" : "hover:text-cash")}>
-                          <motion.span aria-hidden className={cn("absolute inset-y-1 left-0 -z-10", on ? "bg-cash" : "bg-white/10")} initial={false} animate={{ width: `${on ? 100 : 100 - (slowest ? (t / slowest) * 82 : 0)}%` }} />
+                      <M.li layoutId={`rank-${g.id}`} key={g.id} transition={{ type: "spring", stiffness: 320, damping: 34 }}>
+                        <button onClick={() => pickGun(g.id)} aria-pressed={on} className={cn("relative isolate grid h-14 w-full grid-cols-[2rem_minmax(0,1fr)_auto_4.6rem] sm:grid-cols-[2.6rem_minmax(0,1fr)_auto_5.5rem] items-center gap-3 overflow-hidden px-3 text-left", on ? "text-ink" : "hover:text-cash")}>
+                          <M.span aria-hidden className={cn("absolute inset-y-1 left-0 -z-10", on ? "bg-cash" : "bg-white/10")} initial={false} animate={{ width: `${on ? 100 : 100 - (slowest ? (t / slowest) * 82 : 0)}%` }} />
                           <span className="d text-lg [font-stretch:80%]">{ci * 10 + i + 1}</span>
                           <span className="d text-2xl">{g.name}</span>
                           <span className="hidden sm:block">{shotsToKill(g, metres, zone, hp) === 1 ? "one shot" : `${shotsToKill(g, metres, zone, hp)} shots`}</span>
                           <span className="d text-right text-2xl [font-stretch:88%]">{t === 0 ? "0 s" : `${t.toFixed(2)} s`}</span>
                         </button>
-                      </motion.li>
+                      </M.li>
                     );
                   })}
                 </ol></li>

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { valPlayerHref } from "@/lib/valstats";
+import { valPlayerHref } from "@/lib/valorant";
 
 /** Riot IDs only: name, then # and a 3 to 5 character tag. */
 export function PlayerLookup({ autoFocus = false, compact = false, onNavigate }: { autoFocus?: boolean; compact?: boolean; onNavigate?: () => void }) {

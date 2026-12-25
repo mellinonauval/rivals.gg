@@ -30,17 +30,17 @@ export function Doors({ guns, maps }: { guns: Gun[]; maps: ValMap[] }) {
           <p className="mt-6 max-w-[34ch] text-xl md:text-2xl">Pick a gun, move the target, pull the trigger. See how many hits it takes and how fast.</p>
           <div aria-hidden className="mt-12 flex flex-col gap-6 md:mt-6">
             {guns.map((g, i) => (
-              <Image key={g.id} data-gun src={g.icon} alt="" width={840} height={256} quality={90} className={`h-auto w-[78%] max-w-[760px] drop-shadow-[0_18px_24px_rgba(40,0,10,.5)] brightness-0 invert ${i % 2 ? "self-end" : "self-start md:ml-[24%]"}`} />
+              <Image key={g.id} data-gun src={g.icon} alt="" width={840} height={256} quality={90} className={`h-auto w-[78%] max-w-[47.5rem] drop-shadow-[0_18px_24px_rgba(40,0,10,.5)] brightness-0 invert ${i % 2 ? "self-end" : "self-start md:ml-[24%]"}`} />
             ))}
           </div>
         </div>
       </Link>
 
-      <Link href="/valorant/maps" className="group relative block h-[92svh] min-h-[560px] overflow-hidden bg-ink">
+      <Link href="/valorant/maps" className="group relative block h-[92svh] min-h-[35rem] overflow-hidden bg-ink">
         <div aria-hidden className="absolute -inset-x-[8%] inset-y-0 flex gap-2">
           {maps.map((m) => (
             <span key={m.id} className="relative h-full flex-1 -skew-x-[10deg] overflow-hidden transition-[flex-grow] duration-500 ease-out hover:grow-[3.2]">
-              <span data-strip className="absolute -inset-x-[80%] -inset-y-[12%] skew-x-[10deg]"><Image unoptimized src={m.strip} alt="" fill className="object-cover" /></span>
+              <span data-strip className="absolute -inset-x-[80%] -inset-y-[12%] skew-x-[10deg]"><Image src={m.strip} alt="" fill sizes="(max-width:767px) 200px, 420px" className="object-cover" /></span>
             </span>
           ))}
         </div>

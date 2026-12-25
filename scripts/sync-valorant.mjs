@@ -6,6 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
+import { artSizes } from "./art-sizes.mjs";
 
 const API = "https://valorant-api.com/v1";
 const get = async (p) => {
@@ -64,6 +65,8 @@ export async function sync(root = process.cwd()) {
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     await sharp(Buffer.from(await res.arrayBuffer())).resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(out, `${name}.webp`));
   }
+
+  await artSizes(root);
 
   const file = path.join(root, "src", "data", "valorant.json");
   await writeFile(file, JSON.stringify(data, null, 1));
